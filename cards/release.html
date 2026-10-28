@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 */
+  /* Release notes · big UPDATE wordmark: four outline-icon highlights */
+  :root { --ground-shadow: #59436e; }
+  .masthead { position: absolute; top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+  .edition { display: flex; align-items: center; gap: 12px; }
+  .edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+  .address { color: var(--violet-2); }
+
+  .lead { position: absolute; top: 160px; left: 72px; right: 72px; display: flex; align-items: center; gap: 14px; color: var(--violet-2); font-size: 34px; font-weight: 500; }
+  .lead svg { width: 34px; height: 34px; flex: none; }
+  .lead svg circle { fill: var(--bg); stroke: var(--live); stroke-width: 2.5; }
+  .lead svg path { fill: none; stroke: var(--live); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { position: absolute; top: 128px; left: 62px; right: 72px; font-size: 230px; line-height: 1; letter-spacing: -.04em; white-space: nowrap; }
+
+  .mascot { position: absolute; right: 72px; top: 150px; width: 200px; height: auto; }
+  .grid { position: absolute; left: 72px; right: 72px; top: 380px; height: 340px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .tile { padding: 30px 28px; border: 2px solid var(--line); border-radius: 18px; background: var(--bg);
+          box-shadow: 0 18px 30px -18px color-mix(in srgb, var(--ground-shadow) 30%, transparent); }
+  .tile svg { width: 72px; height: 72px; display: block; }
+  .tile svg.brandmark { width: 66px; height: 66px; margin: 3px; }
+  .tile svg.brandmark path { fill: var(--paper); }
+  .tile svg .o { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .tile svg .l { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .tile svg .t { font-family: var(--font-mono); font-size: 15px; font-weight: 700; fill: var(--violet); }
+  .tag { margin-top: 24px; font-family: var(--font-mono); font-size: 15px; font-weight: 500; letter-spacing: .04em; color: var(--dim); }
+  .what { margin-top: 10px; font-size: 32px; font-weight: 700; letter-spacing: -.015em; line-height: 1.12; color: var(--paper); }
+  .how { margin-top: 12px; font-size: 21px; line-height: 1.42; color: var(--dim); }
+
+  .horizon { position: absolute; left: 72px; right: 72px; top: 768px; border-top: 1px solid var(--line); }
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 43px; display: flex; justify-content: space-between; align-items: center; }
+  .footer p { font-size: 29px; font-weight: 500; }
+  .footer .signature { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+  .signature img { width: 25px; height: auto; }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">RELEASE NOTES</span><span class="address">memoh.ai</span></header>
+
+  <h1>UPDATE</h1>
+  <img class="mascot" src="../assets/logo-solid.png" alt="Memoh mascot">
+
+  <div class="grid">
+    <section class="tile">
+      <svg class="brandmark" viewBox="0 0 24 24" role="img" aria-label="Grok logo"><path fill-rule="evenodd" d="M9.27 15.29l7.978-5.897c.391-.29.95-.177 1.137.272.98 2.369.542 5.215-1.41 7.169-1.951 1.954-4.667 2.382-7.149 1.406l-2.711 1.257c3.889 2.661 8.611 2.003 11.562-.953 2.341-2.344 3.066-5.539 2.388-8.42l.006.007c-.983-4.232.242-5.924 2.75-9.383.06-.082.12-.164.179-.248l-3.301 3.305v-.01L9.267 15.292M7.623 16.723c-2.792-2.67-2.31-6.801.071-9.184 1.761-1.763 4.647-2.483 7.166-1.425l2.705-1.25a7.808 7.808 0 00-1.829-1A8.975 8.975 0 005.984 5.830c-2.533 2.536-3.33 6.436-1.962 9.764 1.022 2.487-.653 4.246-2.34 6.022-.599.63-1.199 1.259-1.682 1.925l7.62-6.815"/></svg>
+      <p class="tag">NEW AGENT</p>
+      <p class="what">Grok Build</p>
+      <p class="how">Now supported as a first&#8209;party agent.</p>
+    </section>
+    <section class="tile">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect class="o" x="14" y="10" width="44" height="54" rx="7"/><rect class="o" x="26" y="5" width="20" height="11" rx="4"/><path class="l" d="M24 30 H48 M24 40 H48 M24 50 H38"/></svg>
+      <p class="tag">CLOUD DESKTOP</p>
+      <p class="what">Copy, paste and type your way</p>
+      <p class="how">Clipboard and your local input method, now in VNC.</p>
+    </section>
+    <section class="tile">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><rect class="o" x="6" y="8" width="60" height="56" rx="8"/><rect class="o" x="15" y="19" width="12" height="12" rx="3"/><path class="l" d="M18 25 l3 3 l5 -6 M34 25 H56"/><rect class="o" x="15" y="41" width="12" height="12" rx="3"/><path class="l" d="M18 47 l3 3 l5 -6 M34 47 H56"/></svg>
+      <p class="tag">SCHEDULED TASKS</p>
+      <p class="what">Cleaner task sessions</p>
+      <p class="how">Select many sessions and delete them in one go.</p>
+    </section>
+    <section class="tile">
+      <svg viewBox="0 0 72 72" aria-hidden="true"><path class="o" d="M8 50 A28 28 0 0 1 64 50 Z"/><path class="l" d="M36 50 L52 30"/><circle class="o" cx="36" cy="50" r="4"/><path class="l" d="M15 50 H19 M53 50 H57 M36 26 V30 M21 35 l3 3 M51 35 l-3 3"/></svg>
+      <p class="tag">PERFORMANCE</p>
+      <p class="what">Far more cache hits</p>
+      <p class="how">Fixed two design flaws that were causing cache misses.</p>
+    </section>
+  </div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <footer class="footer"><p>Plus dozens of bug fixes and visual polish across the app.</p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 */
+  /* Product Q&A 7/7 · three Bots in three walled rooms, two yours and one another user's */
+  .rooms { position: absolute; left: 72px; right: 72px; top: 410px; height: 280px; display: grid; grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1fr) 72px minmax(0, 1fr); }
+  .room { display: flex; flex-direction: column; justify-content: center; padding: 0 32px; border: 2px solid var(--line); border-radius: 16px; background: var(--bg); }
+  .room.theirs { background: var(--raise); }
+  .owner { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--dim); }
+  .name { display: flex; align-items: center; gap: 16px; margin-top: 16px; font-size: 34px; font-weight: 600; color: var(--paper); }
+  .name img { width: 58px; height: auto; }
+  .own { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 18px; list-style: none; }
+  .own li { display: flex; align-items: center; gap: 12px; font-size: 26px; color: var(--dim); }
+  .own li::before { content: ''; width: 8px; height: 8px; background: var(--violet); }
+
+  .wall { position: relative; }
+  .wall::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; border-radius: 3px; background: var(--violet); }
+  .wall svg { position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; }
+  .wall .disc { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .wall .shackle { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; }
+  .wall .body { fill: var(--violet); }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">PRIVACY &amp; SECURITY</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">Can one Bot see another Bot's files?</p>
+  <h1 class="answer">No. Every Bot is walled off.</h1>
+
+  <div class="rooms" role="img" aria-label="Three Bots in separate rooms with locked walls between them: your Reminders Bot, your Dev Bot, and another user's Research Bot. Each has its own desktop, files, network and memory.">
+    <section class="room">
+      <p class="owner">YOUR BOT</p>
+      <p class="name"><img src="../assets/logo-solid.png" alt="">Reminders</p>
+      <ul class="own"><li>Desktop</li><li>Files</li><li>Network</li><li>Memory</li></ul>
+    </section>
+    <div class="wall" aria-hidden="true"><svg viewBox="0 0 56 56"><circle class="disc" cx="28" cy="28" r="26"/><path class="shackle" d="M21 26 v-5 a7 7 0 0 1 14 0 v5"/><rect class="body" x="17" y="26" width="22" height="16" rx="3"/></svg></div>
+    <section class="room">
+      <p class="owner">YOUR BOT</p>
+      <p class="name"><img src="../assets/logo-solid.png" alt="">Dev</p>
+      <ul class="own"><li>Desktop</li><li>Files</li><li>Network</li><li>Memory</li></ul>
+    </section>
+    <div class="wall" aria-hidden="true"><svg viewBox="0 0 56 56"><circle class="disc" cx="28" cy="28" r="26"/><path class="shackle" d="M21 26 v-5 a7 7 0 0 1 14 0 v5"/><rect class="body" x="17" y="26" width="22" height="16" rx="3"/></svg></div>
+    <section class="room theirs">
+      <p class="owner">ANOTHER USER'S BOT</p>
+      <p class="name"><img src="../assets/logo-solid.png" alt="">Research</p>
+      <ul class="own"><li>Desktop</li><li>Files</li><li>Network</li><li>Memory</li></ul>
+    </section>
+  </div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>That holds even between your own Bots.</p><span class="page">QUESTION 7 OF 7</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

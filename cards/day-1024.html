@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V5 */
+  /* 1024 Programmers' Day · four outline keycaps spell 1 0 2 4, the mascot leans on the last key */
+  :root { --ground-shadow: #59436e; }
+  .masthead { position: absolute; top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+  .edition { display: flex; align-items: center; gap: 12px; }
+  .edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+  .address { color: var(--violet-2); }
+
+  .lead { position: absolute; top: 166px; left: 72px; color: var(--violet-2); font-size: 44px; font-weight: 500; }
+  h1 { position: absolute; top: 224px; left: 72px; font-size: 104px; white-space: nowrap; }
+
+  .keys { position: absolute; left: 72px; top: 400px; width: 1000px; height: 330px; overflow: visible;
+          filter: drop-shadow(0 18px 20px color-mix(in srgb, var(--ground-shadow) 20%, transparent)); }
+  .keys .base { fill: var(--raise); stroke: var(--violet); stroke-width: 3; stroke-linejoin: round; }
+  .keys .top { fill: var(--bg); stroke: var(--violet); stroke-width: 3; stroke-linejoin: round; }
+  .keys .edge { fill: none; stroke: var(--violet); stroke-width: 2; stroke-linecap: round; opacity: .35; }
+  .keys .digit { font-family: var(--font-mono); font-size: 128px; font-weight: 700; fill: var(--paper); }
+  .keys .pow { font-family: var(--font-mono); font-size: 17px; font-weight: 700; fill: var(--violet-2); }
+  .keys .pressed .top { fill: var(--raise); }
+  .keys .pressed .digit { fill: var(--violet); }
+  .eq { position: absolute; left: 72px; top: 690px; font-family: var(--font-mono); font-size: 22px; font-weight: 500; color: var(--dim); }
+  .eq b { color: var(--paper); font-weight: 700; }
+  .eq sup { font-size: .62em; vertical-align: .55em; margin-left: 1px; }
+
+  .mascot { position: absolute; left: 1180px; top: 470px; width: 236px; height: auto; transform: rotate(-6deg); }
+  .mascot-shadow { position: absolute; left: 1186px; top: 690px; width: 230px; height: 18px; border-radius: 50%; background: var(--ground-shadow); filter: blur(12px); opacity: .2; }
+
+  .horizon { position: absolute; left: 72px; right: 72px; top: 744px; border-top: 1px solid var(--line); }
+  .stage-label { position: absolute; top: 762px; font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--dim); }
+  .stage-label.left { left: 72px; }
+  .stage-label.right { right: 72px; }
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 43px; display: flex; justify-content: space-between; align-items: center; }
+  .footer p { font-size: 29px; font-weight: 500; }
+  .footer .signature { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+  .signature img { width: 25px; height: auto; }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">OCTOBER 24</span><span class="address">memoh.ai</span></header>
+
+  <p class="lead">Happy Programmers' Day</p>
+  <h1>To everyone who builds.</h1>
+
+  <svg class="keys" viewBox="0 0 1000 330" role="img" aria-label="Four keyboard keys spelling 1 0 2 4; the last key is pressed">
+    <g transform="translate(0 40)"><rect class="base" x="0" y="0" width="216" height="216" rx="30"/><rect class="top" x="18" y="10" width="180" height="168" rx="22"/><path class="edge" d="M18 32 L0 30 M198 32 L216 30 M18 160 L2 196 M198 160 L214 196"/><text class="digit" x="108" y="140" text-anchor="middle">1</text></g>
+    <g transform="translate(240 40)"><rect class="base" x="0" y="0" width="216" height="216" rx="30"/><rect class="top" x="18" y="10" width="180" height="168" rx="22"/><path class="edge" d="M18 32 L0 30 M198 32 L216 30 M18 160 L2 196 M198 160 L214 196"/><text class="digit" x="108" y="140" text-anchor="middle">0</text></g>
+    <g transform="translate(480 40)"><rect class="base" x="0" y="0" width="216" height="216" rx="30"/><rect class="top" x="18" y="10" width="180" height="168" rx="22"/><path class="edge" d="M18 32 L0 30 M198 32 L216 30 M18 160 L2 196 M198 160 L214 196"/><text class="digit" x="108" y="140" text-anchor="middle">2</text></g>
+    <g class="pressed" transform="translate(720 52)"><rect class="base" x="0" y="0" width="216" height="216" rx="30"/><rect class="top" x="18" y="10" width="180" height="168" rx="22"/><path class="edge" d="M18 32 L0 30 M198 32 L216 30 M18 160 L2 196 M198 160 L214 196"/><text class="digit" x="108" y="140" text-anchor="middle">4</text></g>
+  </svg>
+
+  <div class="mascot-shadow" aria-hidden="true"></div>
+  <img class="mascot" src="../assets/logo-solid.png" alt="Memoh mascot">
+
+  <div class="horizon" aria-hidden="true"></div>
+  <span class="stage-label left">1024 PROGRAMMERS' DAY</span>
+  <span class="stage-label right">KEEP SHIPPING</span>
+
+  <footer class="footer"><p></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

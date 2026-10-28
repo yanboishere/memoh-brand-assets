@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V5 */
+  /* Product Q&A · watch or take over the desktop: one outline screen in three states (agent → you → agent), the hand-offs on the arrows */
+  :root { --ground-shadow: #59436e; }
+  h1.answer { font-size: 92px; }
+
+  .flow { position: absolute; left: 72px; top: 386px; width: 1456px; height: 340px; display: grid; grid-template-columns: 392px 140px 392px 140px 392px; }
+  .step { min-width: 0; }
+
+  .screen { display: block; width: 392px; height: 212px; overflow: visible;
+            filter: drop-shadow(0 16px 18px color-mix(in srgb, var(--ground-shadow) 20%, transparent)); }
+  .screen .bezel { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .screen .glass { fill: none; stroke: var(--violet); stroke-width: 1.5; stroke-opacity: .3; }
+  .screen .bar { fill: var(--line); }
+  .screen .o { fill: var(--bg); stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .screen .field { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+  .screen .trail { fill: none; stroke: var(--violet); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .7; }
+  .screen .ripple { fill: none; stroke: var(--violet); stroke-width: 1.5; opacity: .45; }
+  .screen .chip { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+  .screen .chip-t { font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+  .screen .live { fill: var(--live); }
+  .screen .live-t { font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--live); }
+  .screen .btn-t { font-family: var(--font-display); font-size: 15px; font-weight: 600; fill: var(--violet); }
+  .screen .txt { font-family: var(--font-display); font-size: 16px; font-weight: 600; fill: var(--paper); }
+  .screen .cur-agent { fill: var(--bg); stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; }
+  .screen .cur-you { fill: var(--paper); stroke: var(--bg); stroke-width: 1.5; stroke-linejoin: round; }
+  .screen .mouse { fill: var(--bg); stroke: var(--paper); stroke-width: 1.6; }
+  .screen .mouse-l { stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; }
+  .screen .dots { fill: var(--paper); }
+  .screen .caret { stroke: var(--paper); stroke-width: 2; stroke-linecap: round; }
+  .screen .ok { fill: var(--bg); stroke: var(--live); stroke-width: 2; }
+  .screen .ok-mark { fill: none; stroke: var(--live); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .screen .todo { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+  .screen .spin { fill: none; stroke: var(--violet); stroke-width: 2.2; stroke-linecap: round; }
+
+  .hand svg { display: block; width: 140px; height: 212px; }
+  .hand .arrow { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .hand .pill { fill: var(--bg); stroke: var(--violet); stroke-width: 2; }
+  .hand .pill-t { font-family: var(--font-display); font-size: 17px; font-weight: 600; fill: var(--violet); }
+  .hand .lbl { font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+
+  .cap { margin-top: 22px; }
+  .cap .t { display: flex; align-items: baseline; gap: 14px; font-size: 28px; font-weight: 700; letter-spacing: -.01em; color: var(--paper); }
+  .cap .n { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--violet-2); }
+  .cap .d { margin-top: 8px; font-size: 20px; line-height: 1.42; color: var(--dim); }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">CLOUD COMPUTER &amp; WORKSPACE</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">How do I watch or take over the agent's desktop?</p>
+  <h1 class="answer">Watch it work. Take over anytime.</h1>
+
+  <div class="flow">
+    <section class="step" aria-label="Step 1, watch it work: the desktop view shows the agent live as it opens a site and clicks Sign in">
+      <svg class="screen" viewBox="0 0 392 212" aria-hidden="true">
+        <rect class="bezel" x="2" y="2" width="388" height="208" rx="16"/>
+        <rect class="glass" x="12" y="12" width="368" height="188" rx="9"/>
+        <rect class="chip" x="24" y="24" width="98" height="28" rx="14"/>
+        <image href="../assets/logo-solid.png" x="33" y="29" width="20" height="18"/>
+        <text class="chip-t" x="60" y="43">AGENT</text>
+        <circle class="live" cx="322" cy="38" r="5"/>
+        <text class="live-t" x="332" y="43">LIVE</text>
+        <rect class="bar" x="40" y="72" width="150" height="12" rx="6"/>
+        <rect class="bar" x="40" y="96" width="214" height="8" rx="4" opacity=".7"/>
+        <rect class="bar" x="40" y="112" width="186" height="8" rx="4" opacity=".7"/>
+        <rect class="o" x="40" y="136" width="112" height="32" rx="9"/>
+        <text class="btn-t" x="80" y="157" text-anchor="middle">Sign in</text>
+        <path class="trail" d="M338 66 C 300 112, 222 140, 136 153"/>
+        <circle class="ripple" cx="130" cy="155" r="10"/>
+        <circle class="ripple" cx="130" cy="155" r="18"/>
+        <path class="cur-agent" transform="translate(130 155)" d="M0 0 V22 L6 16.5 L10 25 L13.5 23.5 L9.5 15 H17 Z"/>
+        <image href="../assets/logo-solid.png" x="150" y="166" width="27" height="24"/>
+      </svg>
+      <div class="cap">
+        <p class="t"><span class="n">1</span>Watch it work</p>
+        <p class="d">See the sites it opens, what it clicks,<br>what it runs in the terminal.</p>
+      </div>
+    </section>
+
+    <div class="hand" aria-label="Hit Take over">
+      <svg viewBox="0 0 140 212" aria-hidden="true">
+        <rect class="pill" x="11" y="66" width="118" height="36" rx="18"/>
+        <text class="pill-t" x="70" y="90" text-anchor="middle">Take over</text>
+        <path class="arrow" d="M16 126 H124 M114 117 L124 126 L114 135"/>
+      </svg>
+    </div>
+
+    <section class="step" aria-label="Step 2, take over: you drive the cloud desktop with your own mouse and keyboard to clear a login challenge">
+      <svg class="screen" viewBox="0 0 392 212" aria-hidden="true">
+        <rect class="bezel" x="2" y="2" width="388" height="208" rx="16"/>
+        <rect class="glass" x="12" y="12" width="368" height="188" rx="9"/>
+        <rect class="chip" x="24" y="24" width="80" height="28" rx="14"/>
+        <rect class="mouse" x="34" y="29" width="12" height="18" rx="6"/>
+        <line class="mouse-l" x1="40" y1="30" x2="40" y2="35"/>
+        <text class="chip-t" x="56" y="43">YOU</text>
+        <rect class="o" x="126" y="30" width="168" height="160" rx="14"/>
+        <path class="o" d="M203 58 v-6 a7 7 0 0 1 14 0 v6"/>
+        <rect class="o" x="199" y="56" width="22" height="17" rx="4"/>
+        <rect class="field" x="146" y="88" width="128" height="24" rx="7"/>
+        <rect class="bar" x="156" y="96" width="72" height="8" rx="4"/>
+        <rect class="o" x="146" y="120" width="128" height="24" rx="7"/>
+        <circle class="dots" cx="160" cy="132" r="3.3"/><circle class="dots" cx="171" cy="132" r="3.3"/><circle class="dots" cx="182" cy="132" r="3.3"/><circle class="dots" cx="193" cy="132" r="3.3"/><circle class="dots" cx="204" cy="132" r="3.3"/><circle class="dots" cx="215" cy="132" r="3.3"/>
+        <line class="caret" x1="225" y1="126" x2="225" y2="138"/>
+        <rect class="o" x="146" y="154" width="128" height="24" rx="7"/>
+        <text class="btn-t" x="210" y="171" text-anchor="middle">Continue</text>
+        <path class="cur-you" transform="translate(258 163)" d="M0 0 V22 L6 16.5 L10 25 L13.5 23.5 L9.5 15 H17 Z"/>
+      </svg>
+      <div class="cap">
+        <p class="t"><span class="n">2</span>Take over</p>
+        <p class="d">Clear a login or check a critical step<br>with your own mouse and keyboard.</p>
+      </div>
+    </section>
+
+    <div class="hand" aria-label="Hand control back">
+      <svg viewBox="0 0 140 212" aria-hidden="true">
+        <text class="lbl" x="70" y="91" text-anchor="middle">HAND BACK</text>
+        <path class="arrow" d="M16 126 H124 M114 117 L124 126 L114 135"/>
+      </svg>
+    </div>
+
+    <section class="step" aria-label="Step 3, hand it back: you are signed in, and the agent carries on with the next step from where things stand">
+      <svg class="screen" viewBox="0 0 392 212" aria-hidden="true">
+        <rect class="bezel" x="2" y="2" width="388" height="208" rx="16"/>
+        <rect class="glass" x="12" y="12" width="368" height="188" rx="9"/>
+        <rect class="chip" x="24" y="24" width="98" height="28" rx="14"/>
+        <image href="../assets/logo-solid.png" x="33" y="29" width="20" height="18"/>
+        <text class="chip-t" x="60" y="43">AGENT</text>
+        <circle class="ok" cx="52" cy="84" r="11"/>
+        <path class="ok-mark" d="M46.5 84.5 l3.8 3.8 l7 -7.6"/>
+        <text class="txt" x="74" y="90">Signed in</text>
+        <circle class="todo" cx="52" cy="122" r="11"/>
+        <path class="spin" d="M52 111 A11 11 0 1 1 41 122"/>
+        <rect class="bar" x="74" y="118" width="170" height="8" rx="4"/>
+        <circle class="todo" cx="52" cy="160" r="11"/>
+        <rect class="bar" x="74" y="156" width="128" height="8" rx="4" opacity=".7"/>
+        <path class="trail" d="M168 92 C 200 98, 236 104, 262 118"/>
+        <path class="cur-agent" transform="translate(262 120)" d="M0 0 V22 L6 16.5 L10 25 L13.5 23.5 L9.5 15 H17 Z"/>
+        <image href="../assets/logo-solid.png" x="282" y="132" width="27" height="24"/>
+      </svg>
+      <div class="cap">
+        <p class="t"><span class="n">3</span>Hand it back</p>
+        <p class="d">The agent continues from exactly<br>where things stand.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>Open the desktop view in any session to watch.</p><span class="page">IN REAL TIME</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 */
+  /* Product Q&A 2/7 · laptop closed, agent on · overnight two-lane timeline, 20:00 to 12:00 (example times) */
+  .night { position: absolute; left: 72px; top: 400px; width: 1456px; height: 320px; }
+  .night .band { fill: var(--raise); }
+  .night .bound { stroke: var(--line); stroke-width: 1.5; }
+  .night .laptop { stroke: var(--dim); stroke-width: 3; stroke-linecap: round; }
+  .night .off { stroke: var(--dim); stroke-width: 3; stroke-dasharray: 3 9; stroke-linecap: round; opacity: .55; }
+  .night .agent { stroke: var(--violet); stroke-width: 5; }
+  .night .event { fill: var(--violet); stroke: var(--raise); stroke-width: 5; }
+  .night .axis { stroke: var(--line); stroke-width: 1.5; }
+  .night text { font-family: var(--font-mono); font-size: 15px; font-weight: 500; fill: var(--dim); }
+  .night text.tick { font-size: 17px; }
+  .night text.time { font-size: 17px; fill: var(--violet-2); }
+  .night text.what { font-family: var(--font-display); font-size: 27px; fill: var(--paper); }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">SCHEDULED TASKS</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">Does my agent stop when I close my laptop?</p>
+  <h1 class="answer">No. It runs in the cloud.</h1>
+
+  <!-- x = hours after 20:00 × 91 px -->
+  <svg class="night" viewBox="0 0 1456 320" role="img" aria-label="Overnight timeline: the laptop lid is closed from 23:30 to 08:30 while the agent keeps running, tidying the inbox at 01:00, flagging a new release at 04:00 and writing the morning brief at 07:00">
+    <rect class="band" x="318.5" y="0" width="819" height="250"/>
+    <line class="bound" x1="318.5" y1="0" x2="318.5" y2="250"/>
+    <line class="bound" x1="1137.5" y1="0" x2="1137.5" y2="250"/>
+
+    <text x="0" y="34">YOUR LAPTOP</text>
+    <text x="728" y="34" text-anchor="middle">LID CLOSED</text>
+    <text x="1456" y="34" text-anchor="end">AN EXAMPLE NIGHT</text>
+    <line class="laptop" x1="2" y1="56" x2="318.5" y2="56"/>
+    <line class="off" x1="332" y1="56" x2="1124" y2="56"/>
+    <line class="laptop" x1="1137.5" y1="56" x2="1454" y2="56"/>
+
+    <text x="0" y="122">YOUR AGENT</text>
+    <line class="agent" x1="0" y1="144" x2="1456" y2="144"/>
+
+    <circle class="event" cx="455" cy="144" r="10"/>
+    <text class="time" x="455" y="188" text-anchor="middle">01:00</text>
+    <text class="what" x="455" y="222" text-anchor="middle">Tidies your inbox</text>
+
+    <circle class="event" cx="728" cy="144" r="10"/>
+    <text class="time" x="728" y="188" text-anchor="middle">04:00</text>
+    <text class="what" x="728" y="222" text-anchor="middle">Flags a new release</text>
+
+    <circle class="event" cx="1001" cy="144" r="10"/>
+    <text class="time" x="1001" y="188" text-anchor="middle">07:00</text>
+    <text class="what" x="1001" y="222" text-anchor="middle">Writes your brief</text>
+
+    <line class="axis" x1="0" y1="266" x2="1456" y2="266"/>
+    <text class="tick" x="0" y="298">20:00</text>
+    <text class="tick" x="364" y="298" text-anchor="middle">00:00</text>
+    <text class="tick" x="728" y="298" text-anchor="middle">04:00</text>
+    <text class="tick" x="1092" y="298" text-anchor="middle">08:00</text>
+    <text class="tick" x="1456" y="298" text-anchor="end">12:00</text>
+  </svg>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>Results reach you on the channel you choose.</p><span class="page">QUESTION 2 OF 7</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

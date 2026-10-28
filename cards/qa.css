@@ -1,0 +1,40 @@
+/* Memoh Product Q&A · shared frame for cards/qa-*.html
+   Builds on brand.css (tokens + fonts). Every colour and font-family below is a token.
+   Anatomy follows cards 9-15: mono masthead, violet lead (= the question),
+   big black headline (= the short answer), one proof visual, horizon, footer. */
+
+.masthead { position: absolute; top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+.edition { display: flex; align-items: center; gap: 12px; }
+.edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+.address { color: var(--violet-2); }
+
+/* the question, as a reader would ask it */
+.question { position: absolute; top: 166px; left: 72px; right: 72px; color: var(--violet-2); font-size: 44px; font-weight: 500; line-height: 1.2; }
+/* the short answer */
+h1.answer { position: absolute; top: 230px; left: 72px; right: 72px; font-size: 100px; line-height: 1.06; letter-spacing: -.02em; white-space: nowrap; }
+h1.answer code { font-family: var(--font-mono); font-weight: 700; font-size: .9em; letter-spacing: -.05em; }
+
+.horizon { position: absolute; left: 72px; right: 72px; top: 744px; border-top: 1px solid var(--line); }
+.stage-label { position: absolute; top: 762px; font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--dim); }
+.stage-label.left { left: 72px; }
+.stage-label.right { right: 72px; }
+
+.footer { position: absolute; left: 72px; right: 72px; bottom: 43px; display: flex; justify-content: space-between; align-items: center; }
+.footer p { font-size: 29px; font-weight: 500; }
+.footer p code { font-family: var(--font-mono); font-weight: 500; font-size: .92em; }
+.footer .signature { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+.signature img { width: 25px; height: auto; }
+
+/* section name next to PRODUCT Q&A, like a Help Center breadcrumb */
+.edition .crumb { margin-left: 14px; color: var(--dim); }
+
+/* the answer's closing line + page number, just under the horizon */
+.closing { position: absolute; left: 72px; right: 72px; top: 766px; display: flex; justify-content: space-between; align-items: baseline; }
+.closing p { font-size: 29px; font-weight: 500; }
+.closing p code { font-family: var(--font-mono); font-weight: 500; font-size: .92em; }
+.closing .page { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--dim); }
+
+/* bottom-left call to action, identical on every card */
+.footer p.more { font-size: 24px; font-weight: 500; color: var(--dim); }
+.footer p.more code { font-family: var(--font-mono); font-size: 23px; font-weight: 500; color: var(--violet-2); }

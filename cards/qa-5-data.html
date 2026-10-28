@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 */
+  /* Product Q&A 5/7 · before/after an image update: rootfs is swapped, /data is untouched */
+  .stack { position: absolute; top: 398px; width: 560px; }
+  .stack.before { left: 72px; }
+  .stack.after { left: 968px; }
+  .when { font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--dim); }
+  .layer { position: relative; margin-top: 14px; padding: 18px 26px; border: 2px solid var(--line); border-radius: 14px; background: var(--bg); }
+  .layer .path { display: inline-block; font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--dim); }
+  .layer .body { margin-top: 6px; font-size: 24px; line-height: 1.45; color: var(--dim); }
+  .layer.root { height: 104px; }
+  .layer.data { height: 172px; border-color: var(--violet); background: var(--raise); }
+  .layer.data .path { color: var(--violet-2); }
+  .layer.data .body { color: var(--paper); font-weight: 500; }
+  .after .layer.root { border-style: dashed; border-color: var(--dim); }
+  .verdict { position: absolute; top: 18px; right: 22px; font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--dim); }
+  .layer.data .verdict { color: var(--live); }
+  .layer.data .verdict::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 50%; background: var(--live); vertical-align: 1px; }
+
+  .event { position: absolute; left: 632px; top: 398px; width: 336px; height: 320px; }
+  .event .arrow { fill: none; stroke: var(--violet); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .event .faint { fill: none; stroke: var(--dim); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 9; opacity: .6; }
+  .event text { font-family: var(--font-mono); font-size: 15px; font-weight: 500; fill: var(--dim); }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">CLOUD COMPUTER &amp; WORKSPACE</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">Will my files survive updates and rebuilds?</p>
+  <h1 class="answer">Yes, if they're in <code>/data</code>.</h1>
+
+  <section class="stack before" aria-label="Before an update: the rootfs holds system paths like /usr and /opt; /data holds your files, Claude Code and Codex configs, and dependency caches">
+    <p class="when">BEFORE</p>
+    <div class="layer root"><p class="path">rootfs</p><p class="body">/usr, /opt and the rest of the system</p></div>
+    <div class="layer data"><p class="path">/data</p><p class="body">Your files and projects<br>Claude Code and Codex configs<br>Dependency caches</p></div>
+  </section>
+
+  <svg class="event" viewBox="0 0 336 320" role="img" aria-label="An image update or rebuild happens">
+    <text x="168" y="36" text-anchor="middle">IMAGE UPDATE</text>
+    <text x="168" y="58" text-anchor="middle">OR REBUILD</text>
+    <path class="arrow" d="M44 116 H284 M268 102 L284 116 L268 130"/>
+    <path class="faint" d="M44 248 H284"/>
+  </svg>
+
+  <section class="stack after" aria-label="After the update: the rootfs is replaced with a fresh copy; /data is kept exactly as it was">
+    <p class="when">AFTER</p>
+    <div class="layer root"><p class="path">rootfs</p><p class="body">Fresh copy. Old changes are gone.</p><span class="verdict">REPLACED</span></div>
+    <div class="layer data"><p class="path">/data</p><p class="body">Your files and projects<br>Claude Code and Codex configs<br>Dependency caches</p><span class="verdict">KEPT</span></div>
+  </section>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>Plan storage means <code>/data</code> space. The rootfs doesn't count.</p><span class="page">QUESTION 5 OF 7</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

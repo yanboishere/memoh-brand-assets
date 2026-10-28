@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V5 */
+  /* Product Q&A · what's inside the cloud computer: outline monitor with the mascot on screen + four outline-icon parts */
+  :root { --ground-shadow: #59436e; }
+  h1.answer { font-size: 92px; }
+
+  .machine { position: absolute; left: 66px; top: 384px; width: 440px; height: 318px; overflow: visible;
+             filter: drop-shadow(0 20px 22px color-mix(in srgb, var(--ground-shadow) 22%, transparent)); }
+  .machine .o { fill: var(--bg); stroke: var(--violet); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+  .machine .l { fill: none; stroke: var(--violet); stroke-width: 2; stroke-linecap: round; }
+  .machine .dot { fill: var(--live); }
+  .machine text { font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+  .screen-mascot { position: absolute; left: 226px; top: 456px; width: 120px; height: auto; }
+
+  .parts { position: absolute; left: 584px; right: 72px; top: 384px; height: 320px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 20px 24px; }
+  .part { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 0 20px; align-items: center; padding: 0 24px; border: 2px solid var(--line); border-radius: 16px; background: var(--bg); }
+  .part svg { width: 56px; height: 56px; }
+  .part svg .o { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .part svg .l { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .part .t { font-size: 27px; font-weight: 700; letter-spacing: -.01em; color: var(--paper); }
+  .part .d { margin-top: 8px; font-size: 20px; line-height: 1.42; color: var(--dim); }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">CLOUD COMPUTER &amp; WORKSPACE</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">What's inside an agent's cloud computer?</p>
+  <h1 class="answer">A whole computer, its own.</h1>
+
+  <svg class="machine" viewBox="0 0 470 340" role="img" aria-label="An outline computer monitor with the Memoh agent on screen, marked isolated and online">
+    <rect class="o" x="12" y="8" width="446" height="262" rx="18"/>
+    <rect class="l" x="30" y="26" width="410" height="226" rx="8" stroke-opacity=".35"/>
+    <path class="o" d="M196 270 L184 314 H286 L274 270 Z"/>
+    <rect class="o" x="150" y="312" width="170" height="16" rx="8"/>
+    <circle class="dot" cx="48" cy="44" r="5"/>
+    <text x="62" y="49">ONLINE</text>
+    <text x="422" y="49" text-anchor="end">ISOLATED</text>
+  </svg>
+  <img class="screen-mascot" src="../assets/logo-solid.png" alt="">
+
+  <div class="parts">
+    <section class="part">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><rect class="o" x="4" y="8" width="48" height="34" rx="5"/><path class="l" d="M4 17 H52 M20 50 H36 M28 42 V50"/><path class="l" d="M14 26 l8 8 M14 34 l8 -8" stroke-opacity="0"/><path class="l" d="M38 25 l7 7 l-3 1 l2 4" /></svg>
+      <div><p class="t">A graphical desktop</p><p class="d">Browser pre-installed. Uses apps like a person would.</p></div>
+    </section>
+    <section class="part">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><path class="o" d="M4 14 a4 4 0 0 1 4 -4 h14 l5 6 h21 a4 4 0 0 1 4 4 v26 a4 4 0 0 1 -4 4 h-40 a4 4 0 0 1 -4 -4 Z"/><path class="l" d="M4 22 H52"/></svg>
+      <div><p class="t">Its own file system</p><p class="d">Code, docs and deliverables live in the workspace.</p></div>
+    </section>
+    <section class="part">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><circle class="o" cx="28" cy="28" r="23"/><path class="l" d="M5 28 H51 M28 5 C16 18 16 38 28 51 M28 5 C40 18 40 38 28 51"/></svg>
+      <div><p class="t">Network access</p><p class="d">Fetch pages and call external services.</p></div>
+    </section>
+    <section class="part">
+      <svg viewBox="0 0 56 56" aria-hidden="true"><path class="o" d="M28 4 L50 16 V40 L28 52 L6 40 V16 Z"/><path class="l" d="M6 16 L28 28 L50 16 M28 28 V52"/></svg>
+      <div><p class="t">Installable runtimes</p><p class="d">Node.js, Python, uv and more, one click away in the Supermarket.</p></div>
+    </section>
+  </div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>Every Bot gets one, isolated from every other Bot.</p><span class="page">ONE PER BOT</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

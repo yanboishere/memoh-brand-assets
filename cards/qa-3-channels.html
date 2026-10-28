@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V5 */
+  /* Product Q&A 3/7 · twelve chat doors; each row runs out to one line that ends at the same agent */
+  .board { position: absolute; left: 72px; top: 398px; width: 1456px; height: 320px; }
+  /* rows end at x=1092; the ::after filler draws each row's connector out to that edge */
+  .row { position: absolute; left: 0; width: 1092px; display: flex; align-items: center; gap: 14px; }
+  .row::after { content: ''; flex: 1 1 auto; min-width: 40px; height: 2px; background: var(--dim); opacity: .6; }
+  .row.global { top: 72px; }
+  .row.cn { top: 190px; }
+  .chip { flex: none; height: 56px; padding: 0 18px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); font-size: 25px; font-weight: 500; line-height: 52px; color: var(--paper); white-space: nowrap; }
+  .chip.home { background: var(--raise); }
+  .wires { position: absolute; left: 0; top: 0; width: 1456px; height: 320px; }
+  .wires .stub { fill: none; stroke: var(--dim); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: .6; }
+  .wires .main { stroke: var(--violet); stroke-width: 4; stroke-linecap: round; }
+  .wires .node { fill: var(--violet); }
+  .agent { position: absolute; left: 1250px; top: 70px; width: 200px; height: auto; }
+  .agent-label { position: absolute; left: 1230px; width: 240px; top: 262px; text-align: center; font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--dim); }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">MESSAGING CHANNELS</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">Where can I talk to my agent?</p>
+  <h1 class="answer">Wherever you already chat.</h1>
+
+  <div class="board" role="img" aria-label="Twelve places to chat: the Memoh web and desktop apps, Telegram, Discord, Slack, LINE, WeChat, WeChat Official Account, WeCom, QQ, Feishu and DingTalk. Every one of them joins a single line that ends at the same Memoh agent.">
+    <svg class="wires" viewBox="0 0 1456 320" aria-hidden="true">
+      <path class="stub" d="M1091 100 H1092 Q1110 100 1110 118 V200 Q1110 218 1092 218 H1091"/>
+      <line class="main" x1="1110" y1="159" x2="1262" y2="159"/>
+      <circle class="node" cx="1110" cy="159" r="7"/>
+    </svg>
+    <div class="row global">
+      <span class="chip home">Web app</span><span class="chip home">Desktop app</span><span class="chip">Telegram</span><span class="chip">Discord</span><span class="chip">Slack</span><span class="chip">LINE</span>
+    </div>
+    <div class="row cn">
+      <span class="chip">WeChat</span><span class="chip">WeChat Official Account</span><span class="chip">WeCom</span><span class="chip">QQ</span><span class="chip">Feishu</span><span class="chip">DingTalk</span>
+    </div>
+    <img class="agent" src="../assets/logo-solid.png" alt="">
+    <span class="agent-label">ONE AGENT, ONE MEMORY</span>
+  </div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>Channels are just doors. The same agent is behind every one.</p><span class="page">QUESTION 3 OF 7</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

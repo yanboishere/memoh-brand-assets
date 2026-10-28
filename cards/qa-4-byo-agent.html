@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 */
+  /* Product Q&A 4/7 · agent switcher (Claude Code picked) plugged into one shared cloud computer */
+  .switch { position: absolute; left: 72px; top: 398px; width: 1456px; height: 150px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 2px solid var(--line); border-radius: 18px; background: var(--bg); }
+  .opt { position: relative; padding: 26px 30px 0; border-left: 1px solid var(--line); }
+  .opt:first-child { border-left: 0; }
+  .opt .name { display: flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 600; color: var(--paper); white-space: nowrap; }
+  .opt .name img { width: 34px; height: auto; }
+  .opt .who { margin-top: 12px; font-size: 23px; line-height: 1.4; color: var(--dim); }
+  .opt.picked { margin: -2px; border: 0; border-radius: 18px; background: var(--raise); box-shadow: inset 0 0 0 3px var(--violet); padding: 28px 32px 0; }
+  .opt.picked + .opt { border-left: 0; }
+  .opt.picked .name::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--violet); }
+
+  .plugs { position: absolute; left: 72px; top: 548px; width: 1456px; height: 70px; }
+  .plugs line { stroke: var(--dim); stroke-width: 2; opacity: .5; }
+  .plugs line.live { stroke: var(--violet); stroke-width: 4; opacity: 1; }
+
+  .base { position: absolute; left: 72px; top: 618px; width: 1456px; height: 96px; display: flex; align-items: center; gap: 32px; padding: 0 36px; border-radius: 18px; background: var(--raise); }
+  .base .tag { font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--violet-2); white-space: nowrap; }
+  .base .what { font-size: 31px; font-weight: 600; color: var(--paper); white-space: nowrap; }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">AGENTS &amp; MODELS</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">Can I use my own Claude Code or Codex?</p>
+  <h1 class="answer">Yes. Bring your own agent.</h1>
+
+  <div class="switch" role="img" aria-label="Agent options: Memoh, which uses models from Memoh paid in credits; Claude Code, Codex, or any ACP agent, which run on your own subscription or setup and use no credits. Claude Code is picked.">
+    <div class="opt"><div class="name"><img src="../assets/logo.png" alt="">Memoh</div><p class="who">Models from Memoh,<br>paid in credits</p></div>
+    <div class="opt picked"><div class="name">Claude Code</div><p class="who">Your subscription,<br>no credits used</p></div>
+    <div class="opt"><div class="name">Codex</div><p class="who">Your subscription,<br>no credits used</p></div>
+    <div class="opt"><div class="name">Any ACP agent</div><p class="who">Your own setup,<br>no credits used</p></div>
+  </div>
+
+  <svg class="plugs" viewBox="0 0 1456 70" aria-hidden="true">
+    <line x1="182" y1="0" x2="182" y2="70"/>
+    <line class="live" x1="546" y1="0" x2="546" y2="70"/>
+    <line x1="910" y1="0" x2="910" y2="70"/>
+    <line x1="1274" y1="0" x2="1274" y2="70"/>
+  </svg>
+
+  <div class="base"><span class="tag">UNDER EVERY AGENT</span><span class="what">One cloud computer. One set of workspace files.</span></div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>Switching agents never loses your context or files.</p><span class="page">QUESTION 4 OF 7</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

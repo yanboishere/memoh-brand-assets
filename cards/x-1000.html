@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V5 */
+  /* @memoh_ai passes 1,000 followers on X · outline "1,000" + outline award rosette with the mascot */
+  :root { --ground-shadow: #59436e; }
+
+  .masthead { position: absolute; top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+  .edition { display: flex; align-items: center; gap: 12px; }
+  .edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+  .address { color: var(--violet-2); }
+
+  .lead { position: absolute; top: 172px; left: 72px; color: var(--violet-2); font-size: 44px; font-weight: 500; }
+  .count { position: absolute; top: 214px; left: 60px; margin: 0; font-size: 290px; line-height: 1.04; font-weight: 700; letter-spacing: -.035em;
+           color: var(--bg); -webkit-text-stroke: 7px var(--violet); paint-order: stroke fill; }
+  .unit { position: absolute; top: 548px; left: 72px; font-size: 64px; font-weight: 600; letter-spacing: -.015em; color: var(--paper); }
+
+  .award { position: absolute; left: 1060px; top: 132px; width: 470px; height: 620px; overflow: visible;
+           filter: drop-shadow(0 22px 24px color-mix(in srgb, var(--ground-shadow) 22%, transparent)); }
+  .award .scallop { fill: var(--bg); stroke: var(--violet); stroke-width: 4; stroke-linejoin: round; }
+  .award .ring { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .award .ring-in { fill: none; stroke: var(--violet); stroke-width: 1.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+  .award .tail { fill: var(--bg); stroke: var(--violet); stroke-width: 3.5; stroke-linejoin: round; }
+  .award .xmark { fill: var(--paper); }
+  .award .big { font-family: var(--font-display); font-size: 92px; font-weight: 700; letter-spacing: -.03em; fill: var(--paper); }
+  .award .small { font-family: var(--font-mono); font-size: 18px; font-weight: 700; letter-spacing: .1em; fill: var(--violet-2); }
+  .award .handle { font-family: var(--font-mono); font-size: 19px; font-weight: 500; fill: var(--dim); }
+
+  .mascot { position: absolute; left: 948px; top: 560px; width: 168px; height: auto; transform: rotate(-8deg); }
+  .mascot-shadow { position: absolute; left: 944px; top: 716px; width: 180px; height: 16px; border-radius: 50%; background: var(--ground-shadow); filter: blur(11px); opacity: .2; }
+
+  .horizon { position: absolute; left: 72px; right: 72px; top: 744px; border-top: 1px solid var(--line); }
+  .stage-label { position: absolute; top: 762px; font-family: var(--font-mono); font-size: 15px; font-weight: 500; color: var(--dim); }
+  .stage-label.left { left: 72px; }
+  .stage-label.right { right: 72px; }
+
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 43px; display: flex; justify-content: space-between; align-items: center; }
+  .footer p { font-size: 29px; font-weight: 500; }
+  .footer .signature { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+  .signature img { width: 25px; height: auto; }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">MILESTONE</span><span class="address">memoh.ai</span></header>
+
+  <p class="lead">@memoh_ai just passed</p>
+  <h1 class="count">1,000</h1>
+  <p class="unit">followers on X.</p>
+
+  <svg class="award" viewBox="0 0 470 620" role="img" aria-label="An award rosette with the X logo, reading 1K followers, @memoh_ai">
+    <!-- ribbon tails -->
+    <path class="tail" d="M150 330 L96 586 L136 560 L160 604 L214 360 Z"/>
+    <path class="tail" d="M320 330 L374 586 L334 560 L310 604 L256 360 Z"/>
+    <path class="scallop" id="scallop" d=""/>
+    <circle class="ring" cx="235" cy="235" r="166"/>
+    <circle class="ring-in" cx="235" cy="235" r="150"/>
+    <!-- X logo -->
+    <g transform="translate(213 102)">
+      <path class="xmark" d="M0 0 H13 L44 44 H31 Z"/>
+      <path class="xmark" d="M36 0 H42 L9 44 H3 Z"/>
+    </g>
+    <text class="big" x="235" y="252" text-anchor="middle">1K</text>
+    <text class="small" x="235" y="292" text-anchor="middle">FOLLOWERS</text>
+    <text class="handle" x="235" y="350" text-anchor="middle">@memoh_ai</text>
+  </svg>
+
+  <div class="mascot-shadow" aria-hidden="true"></div>
+  <img class="mascot" src="../assets/logo-solid.png" alt="Memoh mascot beside the award">
+
+  <div class="horizon" aria-hidden="true"></div>
+  <span class="stage-label left">THE FIRST THOUSAND</span>
+  <span class="stage-label right">AND COUNTING</span>
+
+  <footer class="footer"><p>Thank you for following along.</p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+
+  <script>
+    // scalloped rosette edge: 28 bumps around a circle
+    const n = 28, cx = 235, cy = 235, R = 206, r = 2 * R * Math.sin(Math.PI / n) * 0.62;
+    let d = '';
+    for (let i = 0; i <= n; i++) {
+      const a = (i / n) * 2 * Math.PI - Math.PI / 2, x = cx + R * Math.cos(a), y = cy + R * Math.sin(a);
+      d += i === 0 ? `M${x.toFixed(2)} ${y.toFixed(2)}` : ` A${r.toFixed(2)} ${r.toFixed(2)} 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}`;
+    }
+    document.getElementById('scallop').setAttribute('d', d + ' Z');
+  </script>
+</main></body></html>
