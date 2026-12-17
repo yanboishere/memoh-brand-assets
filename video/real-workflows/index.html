@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; }
+    </style>
+  </head>
+  <body>
+    <!-- Memoh: real workflows (English VO). 1920x1080, render at 60 fps. Scenes play back to back. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="380.5" data-width="1920" data-height="1080">
+      <div id="s01-hook" data-composition-id="s01-hook" data-composition-src="compositions/s01-hook.html" data-start="0" data-duration="38" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s02a-flight" data-composition-id="s02a-flight" data-composition-src="compositions/s02a-flight.html" data-start="38" data-duration="16.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s02b-flight" data-composition-id="s02b-flight" data-composition-src="compositions/s02b-flight.html" data-start="54.5" data-duration="28.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s03a-news" data-composition-id="s03a-news" data-composition-src="compositions/s03a-news.html" data-start="83" data-duration="41" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s03b-news" data-composition-id="s03b-news" data-composition-src="compositions/s03b-news.html" data-start="124" data-duration="28.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s03c-news" data-composition-id="s03c-news" data-composition-src="compositions/s03c-news.html" data-start="152.5" data-duration="21" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s04a-doc" data-composition-id="s04a-doc" data-composition-src="compositions/s04a-doc.html" data-start="173.5" data-duration="39.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s04b-card" data-composition-id="s04b-card" data-composition-src="compositions/s04b-card.html" data-start="213" data-duration="32" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s04c-privacy" data-composition-id="s04c-privacy" data-composition-src="compositions/s04c-privacy.html" data-start="245" data-duration="22.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s05a-byok" data-composition-id="s05a-byok" data-composition-src="compositions/s05a-byok.html" data-start="267.5" data-duration="45" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s05b-price" data-composition-id="s05b-price" data-composition-src="compositions/s05b-price.html" data-start="312.5" data-duration="21.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s06-cta" data-composition-id="s06-cta" data-composition-src="compositions/s06-cta.html" data-start="334" data-duration="46.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

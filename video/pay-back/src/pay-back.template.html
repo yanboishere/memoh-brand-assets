@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoh Pay: payments are back</title>
+<style>
+  /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+  /* 3-second announcement: payments are back on Memoh Pay, powered by Stripe. A card taps an outline card terminal,
+     the screen ticks, a receipt prints MEMOH PAY / APPROVED / POWERED BY STRIPE, the mascot hops, then blinks.
+     Click or press Space to replay. Without animation (reduced motion) the page shows the final frame. */
+  @font-face { font-family: 'Space Grotesk'; src: url(data:font/woff2;base64,{{SPACE_GROTESK}}) format('woff2'); font-weight: 300 700; font-display: block; }
+  @font-face { font-family: 'JetBrains Mono'; src: url(data:font/woff2;base64,{{JETBRAINS_MONO}}) format('woff2'); font-weight: 100 800; font-display: block; }
+
+  :root {
+    --bg: #ffffff;
+    --raise: #f4f3fa;
+    --line: #e4e2ef;
+    --violet: #7c3aed;
+    --violet-2: #6d28d9;
+    --paper: #17151f;
+    --dim: #6b6880;
+    --ground-shadow: #59436e;
+    --mascot-shade: #7948ff;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --out: cubic-bezier(.16, 1, .3, 1);
+    --io: cubic-bezier(.45, 0, .2, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+
+  .stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; overflow: clip;
+           transform: translate(-50%, -50%) scale(var(--s, 1));
+           background: var(--bg); color: var(--paper); font-family: var(--font-display);
+           -webkit-font-smoothing: antialiased; cursor: pointer; user-select: none; }
+  .stage > * { position: absolute; }
+
+  .masthead { top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+  .edition { display: flex; align-items: center; gap: 12px; }
+  .edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+  .address { color: var(--violet-2); }
+
+  .headline { left: 72px; top: 248px; font-size: 136px; font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+  .headline .ln { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.16em; }
+  .headline .ln > span { display: inline-block; }
+  .sub { left: 72px; top: 548px; font-size: 38px; font-weight: 500; color: var(--violet-2); white-space: nowrap; }
+
+  /* card terminal */
+  .terminal { left: 1178px; top: 410px; width: 250px; height: 340px; z-index: 3; overflow: visible;
+              filter: drop-shadow(0 14px 10px color-mix(in srgb, var(--ground-shadow) 16%, transparent)); }
+  .t-line { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .t-slot { fill: color-mix(in srgb, var(--violet) 18%, var(--bg)); stroke: var(--violet); stroke-width: 2.5; }
+  .t-screen { fill: var(--raise); stroke: var(--violet); stroke-width: 2; }
+  .t-key { fill: var(--raise); stroke: color-mix(in srgb, var(--violet) 40%, var(--bg)); stroke-width: 1.8; }
+  .idle { opacity: 0; }
+  .idle path { fill: none; stroke: var(--dim); stroke-width: 3.2; stroke-linecap: round; }
+  .ok-ring { fill: var(--bg); stroke: var(--violet); stroke-width: 3.5; transform-box: fill-box; transform-origin: center; }
+  .ok-tick { fill: none; stroke: var(--violet); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 3; stroke-dashoffset: 0; }
+
+  /* receipt, printed out of the slot (sits behind the terminal) */
+  .receipt { left: 1228px; top: 420px; width: 150px; height: 300px; z-index: 2; overflow: visible; transform: translateY(-225px);
+             filter: drop-shadow(0 8px 8px color-mix(in srgb, var(--ground-shadow) 12%, transparent)); }
+  .r-paper { fill: var(--bg); stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; }
+  .r-head { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: .08em; fill: var(--paper); }
+  .r-rule { stroke: var(--line); stroke-width: 2; stroke-dasharray: 5 5; }
+  .r-bar { fill: var(--line); }
+  .r-tick { fill: none; stroke: var(--violet); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .r-ok { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: .06em; fill: var(--paper); }
+  .r-by { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: .08em; fill: var(--dim); }
+  .r-brand { font-family: var(--font-mono); font-size: 13px; font-weight: 700; letter-spacing: .06em; fill: var(--paper); }
+
+  /* contactless waves beside the card + card */
+  .waves { left: 1428px; top: 443px; width: 80px; height: 120px; z-index: 4; overflow: visible; transform: rotate(-8deg); }
+  .wave { fill: none; stroke: var(--violet); stroke-width: 3; stroke-linecap: round; opacity: 0; }
+  .card { left: 1198px; top: 452px; width: 210px; height: 132px; z-index: 5; transform: translate(580px, 60px) rotate(18deg);
+          filter: drop-shadow(0 18px 14px color-mix(in srgb, var(--ground-shadow) 22%, transparent)); }
+  .card svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .c-body { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .c-chip { fill: var(--raise); stroke: var(--violet); stroke-width: 2; }
+  .c-ink { fill: none; stroke: var(--violet); stroke-width: 2.2; stroke-linecap: round; }
+  .c-bar { fill: var(--line); }
+
+  /* mascot */
+  .m-shadow { left: 1012px; top: 735px; width: 126px; height: 14px; border-radius: 50%; background: var(--ground-shadow); opacity: .18; filter: blur(7px); z-index: 1; }
+  .mascot { left: 1000px; top: 610px; width: 150px; aspect-ratio: 1817 / 1601; z-index: 3; transform-origin: 50% 100%; }
+  .mascot img, .mascot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .lids { opacity: 0; }
+  .lids .patch { fill: var(--bg); }
+  .lids .lid { fill: none; stroke: var(--mascot-shade); stroke-width: 46; stroke-linecap: round; }
+
+  .horizon { left: 72px; right: 72px; top: 768px; border-top: 1px solid var(--line); }
+  .signature { right: 72px; bottom: 43px; display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+  .signature img { width: 25px; height: auto; }
+
+  /* timeline, 3.0 s total */
+  .play .headline .ln > span { animation: rise 640ms var(--out) both; }
+  .play .headline .ln:nth-child(1) > span { animation-delay: 60ms; }
+  .play .headline .ln:nth-child(2) > span { animation-delay: 170ms; }
+  .play .sub { animation: fade-up 560ms var(--out) 380ms both; }
+  .play .card { animation: card-path 1140ms 420ms both; }
+  .play .card svg { animation: card-tap 200ms var(--io) 900ms both; }
+  .play .wave { animation: wave 420ms ease-out both; }
+  .play .wave:nth-child(1) { animation-delay: 940ms; }
+  .play .wave:nth-child(2) { animation-delay: 1010ms; }
+  .play .wave:nth-child(3) { animation-delay: 1080ms; }
+  .play .idle { animation: idle-out 140ms linear 1060ms both; }
+  .play .ok-ring { animation: pop 380ms cubic-bezier(.3, 1.45, .5, 1) 1150ms both; }
+  .play .ok-tick { animation: draw 300ms cubic-bezier(.6, 0, .2, 1) 1250ms both; }
+  .play .mascot { animation: hop 520ms 1260ms both; }
+  .play .m-shadow { animation: hop-shadow 520ms 1260ms both; }
+  .play .receipt { animation: print 860ms 1380ms both; }
+  .play .lids { animation: blink 150ms 2300ms both; }
+
+  @keyframes rise { from { transform: translateY(110%); } to { transform: none; } }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes card-path {
+    0%    { transform: translate(540px, -250px) rotate(24deg); animation-timing-function: cubic-bezier(.2, .9, .25, 1); }
+    42%   { transform: translate(0, 0) rotate(-8deg); }
+    66.7% { transform: translate(0, 0) rotate(-8deg); animation-timing-function: cubic-bezier(.55, 0, .8, .25); }
+    100%  { transform: translate(580px, 60px) rotate(18deg); }
+  }
+  @keyframes card-tap { 0%, 100% { transform: none; } 45% { transform: translateY(12px) scale(.985); } }
+  @keyframes wave { 0% { opacity: 0; transform: translateX(-6px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateX(6px); } }
+  @keyframes idle-out { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes pop { 0% { transform: scale(.4); opacity: 0; } 40% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+  @keyframes draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
+  @keyframes hop {
+    0%   { transform: none; animation-timing-function: cubic-bezier(.3, .7, .4, 1); }
+    38%  { transform: translateY(-20px); animation-timing-function: cubic-bezier(.6, 0, .8, .4); }
+    70%  { transform: scale(1.05, .94); animation-timing-function: ease-out; }
+    100% { transform: none; }
+  }
+  @keyframes hop-shadow { 0%, 100% { transform: none; opacity: .18; } 38% { transform: scaleX(.75); opacity: .1; } }
+  @keyframes print {
+    0%   { transform: none; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    34%  { transform: translateY(-86px); }
+    42%  { transform: translateY(-86px); animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+    74%  { transform: translateY(-168px); }
+    80%  { transform: translateY(-168px); animation-timing-function: cubic-bezier(.3, 0, .2, 1); }
+    100% { transform: translateY(-225px); }
+  }
+  @keyframes blink { 0%, 100% { opacity: 0; } 15%, 75% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .play * { animation: none !important; } }
+</style></head>
+<body>
+<main class="stage play" role="img" aria-label="Payments are back. Now on Memoh Pay, powered by Stripe. A card taps a card terminal, the screen shows a tick, and a receipt prints MEMOH PAY, APPROVED, POWERED BY STRIPE while the Memoh mascot hops.">
+  <header class="masthead"><span class="edition">BILLING UPDATE</span><span class="address">memoh.ai</span></header>
+
+  <h1 class="headline"><span class="ln"><span>Payments</span></span><span class="ln"><span>are back.</span></span></h1>
+  <p class="sub">Now on Memoh Pay, powered by Stripe.</p>
+
+  <svg class="receipt" viewBox="0 0 150 300" aria-hidden="true">
+    <path class="r-paper" d="M1 300 V10 L7.5 2 L15 10 L22.5 2 L30 10 L37.5 2 L45 10 L52.5 2 L60 10 L67.5 2 L75 10 L82.5 2 L90 10 L97.5 2 L105 10 L112.5 2 L120 10 L127.5 2 L135 10 L142.5 2 L149 10 V300"/>
+    <text class="r-head" x="75" y="44" text-anchor="middle">MEMOH PAY</text>
+    <line class="r-rule" x1="14" y1="62" x2="136" y2="62"/>
+    <rect class="r-bar" x="14" y="76" width="66" height="7" rx="3.5"/>
+    <rect class="r-bar" x="108" y="76" width="28" height="7" rx="3.5"/>
+    <rect class="r-bar" x="14" y="94" width="48" height="7" rx="3.5"/>
+    <rect class="r-bar" x="108" y="94" width="28" height="7" rx="3.5"/>
+    <line class="r-rule" x1="14" y1="118" x2="136" y2="118"/>
+    <path class="r-tick" d="M23 146 L29 152 L40 139"/>
+    <text class="r-ok" x="48" y="152">APPROVED</text>
+    <text class="r-by" x="75" y="184" text-anchor="middle">POWERED BY</text>
+    <text class="r-brand" x="75" y="203" text-anchor="middle">STRIPE</text>
+  </svg>
+
+  <svg class="terminal" viewBox="0 0 250 340" aria-hidden="true">
+    <rect class="t-line" x="26" y="10" width="198" height="46" rx="12"/>
+    <rect class="t-slot" x="44" y="5" width="162" height="10" rx="5"/>
+    <rect class="t-line" x="5" y="34" width="240" height="300" rx="30"/>
+    <rect class="t-screen" x="30" y="62" width="190" height="122" rx="14"/>
+    <g class="idle"><path d="M108 112 Q116 123 108 134 M119 104 Q131 123 119 142 M130 96 Q146 123 130 150"/></g>
+    <circle class="ok-ring" cx="125" cy="123" r="30"/>
+    <path class="ok-tick" pathLength="1" d="M111 124 L121 134 L140 112"/>
+    <rect class="t-key" x="30" y="202" width="50" height="24" rx="8"/><rect class="t-key" x="100" y="202" width="50" height="24" rx="8"/><rect class="t-key" x="170" y="202" width="50" height="24" rx="8"/>
+    <rect class="t-key" x="30" y="234" width="50" height="24" rx="8"/><rect class="t-key" x="100" y="234" width="50" height="24" rx="8"/><rect class="t-key" x="170" y="234" width="50" height="24" rx="8"/>
+    <rect class="t-key" x="30" y="266" width="50" height="24" rx="8"/><rect class="t-key" x="100" y="266" width="50" height="24" rx="8"/><rect class="t-key" x="170" y="266" width="50" height="24" rx="8"/>
+    <rect class="t-key" x="30" y="298" width="50" height="24" rx="8"/><rect class="t-key" x="100" y="298" width="50" height="24" rx="8"/><rect class="t-key" x="170" y="298" width="50" height="24" rx="8"/>
+  </svg>
+
+  <svg class="waves" viewBox="0 0 80 120" aria-hidden="true"><path class="wave" d="M10 44 Q22 60 10 76"/><path class="wave" d="M26 32 Q44 60 26 88"/><path class="wave" d="M42 20 Q66 60 42 100"/></svg>
+
+  <div class="card" aria-hidden="true"><svg viewBox="0 0 210 132">
+    <rect class="c-body" x="1.5" y="1.5" width="207" height="129" rx="14"/>
+    <rect class="c-chip" x="22" y="38" width="36" height="28" rx="6"/>
+    <path class="c-ink" d="M22 52 H58 M40 38 V66"/>
+    <path class="c-ink" d="M174 30 Q180 38 174 46 M183 24 Q192 38 183 52"/>
+    <rect class="c-bar" x="22" y="96" width="96" height="9" rx="4.5"/>
+    <rect class="c-bar" x="128" y="96" width="40" height="9" rx="4.5"/>
+  </svg></div>
+
+  <div class="m-shadow" aria-hidden="true"></div>
+  <div class="mascot" aria-hidden="true">
+    <img src="data:image/png;base64,{{MASCOT}}" alt="">
+    <svg class="lids" viewBox="0 0 1817 1601">
+      <rect class="patch" x="-118" y="-88" width="236" height="176" rx="88" transform="translate(495.6 769.4) rotate(115.1)"/>
+      <rect class="patch" x="-118" y="-88" width="236" height="176" rx="88" transform="translate(1019.8 727.9) rotate(115.1)"/>
+      <path class="lid" d="M419.9 788.3 Q503.3 800.4 571.3 750.5"/>
+      <path class="lid" d="M944.1 746.8 Q1027.5 758.9 1095.5 709"/>
+    </svg>
+  </div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <footer class="signature"><img src="data:image/png;base64,{{SIGNATURE}}" alt="">Memoh</footer>
+</main>
+<script>
+  const stage = document.querySelector('.stage');
+  const fit = () => stage.style.setProperty('--s', Math.min(innerWidth / 1600, innerHeight / 900));
+  addEventListener('resize', fit); fit();
+  const play = () => { stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play'); };
+  document.fonts.ready.then(play);
+  stage.addEventListener('click', play);
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play(); } });
+  // frame-exact export: seek(ms) pauses every animation at that moment
+  window.seek = ms => document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; });
+</script>
+</body></html>

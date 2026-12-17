@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 */
+  /* Gateway-mode promo · left in grey: a gateway-mode laptop with an API key while its chat history and memory drift off and fade; a violet arrow; right: the Memoh cloud computer sitting on a cloud, holding chat history and memory, wired to web, desktop app and chat apps */
+  :root { --ground-shadow: #59436e; }
+
+  .masthead { position: absolute; top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+  .edition { display: flex; align-items: center; gap: 12px; }
+  .edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+  .address { color: var(--violet-2); }
+
+  .lead { position: absolute; top: 166px; left: 72px; color: var(--violet-2); font-size: 44px; font-weight: 500; }
+  h1 { position: absolute; top: 230px; left: 72px; font-size: 92px; line-height: 1.06; letter-spacing: -.02em; white-space: nowrap; }
+
+  .vis { position: absolute; left: 72px; top: 380px; width: 1456px; height: 360px; overflow: visible; }
+  .vis .hdr { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+
+  /* left: gateway mode, all grey */
+  .vis .gw { fill: var(--bg); stroke: var(--dim); stroke-width: 2.5; stroke-linejoin: round; }
+  .vis .gw-hole { fill: var(--raise); stroke: var(--dim); stroke-width: 2.2; }
+  .vis .gone { fill: var(--bg); stroke: var(--dim); stroke-width: 2.2; stroke-dasharray: 8 7; stroke-linecap: round; stroke-linejoin: round; }
+  .vis .gone-2 { stroke-dasharray: 4 6; }
+  .vis .ghost { fill: none; stroke: color-mix(in srgb, var(--dim) 35%, var(--bg)); stroke-width: 2; stroke-dasharray: 6 6; }
+  .vis .gone-t { font-family: var(--font-display); font-size: 22px; font-weight: 600; fill: var(--dim); }
+  .vis .tag { fill: var(--bg); stroke: var(--dim); stroke-width: 2; }
+  .vis .tag-t { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+  .vis .string { fill: none; stroke: var(--dim); stroke-width: 1.8; stroke-linecap: round; }
+
+  .vis .arrow { fill: none; stroke: var(--violet); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* right: the cloud computer */
+  .vis .cc { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .vis .cap { font-family: var(--font-display); font-size: 22px; font-weight: 600; fill: var(--paper); }
+  .vis .sep { stroke: var(--line); stroke-width: 1.5; }
+  .vis .bub { fill: var(--bg); stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; }
+  .vis .bub-me { fill: var(--raise); }
+  .vis .bar { fill: var(--line); }
+  .vis .bar-v { fill: color-mix(in srgb, var(--violet) 30%, var(--bg)); }
+  .vis .mem { fill: var(--bg); stroke: var(--violet); stroke-width: 2; }
+  .vis .pin { fill: var(--violet); }
+  .vis .cl-o { fill: none; stroke: var(--violet); stroke-width: 5; }
+  .vis .cl-f { fill: var(--bg); }
+  .vis .wire { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; }
+  .vis .node { fill: var(--violet); }
+  .vis .dev { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; }
+  .vis .dev-t { font-family: var(--font-display); font-size: 22px; font-weight: 600; fill: var(--paper); }
+
+  .horizon { position: absolute; left: 72px; right: 72px; top: 768px; border-top: 1px solid var(--line); }
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 43px; display: flex; justify-content: space-between; align-items: center; }
+  .footer p { font-size: 29px; font-weight: 500; }
+  .footer .signature { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+  .signature img { width: 25px; height: auto; }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">YOUR CLOUD COMPUTER</span><span class="address">memoh.ai</span></header>
+
+  <p class="lead">Lost your chat history and memory in gateway mode?</p>
+  <h1>Let Memoh handle it.</h1>
+
+  <svg class="vis" viewBox="0 0 1456 360" role="img" aria-label="Left, in grey: a laptop in gateway mode with an API key beside it, while its chat history and memory drift away and fade out. A violet arrow points right to the Memoh cloud computer: a screen sitting on a cloud with the mascot on top, holding chat history and memory, connected to the web, the desktop app and chat apps.">
+    <defs>
+      <filter id="shadow" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="10" style="flood-color:var(--ground-shadow)" flood-opacity=".16"/></filter>
+      <filter id="shadow-grey" x="-10%" y="-20%" width="120%" height="150%"><feDropShadow dx="0" dy="12" stdDeviation="9" style="flood-color:var(--dim)" flood-opacity=".14"/></filter>
+    </defs>
+
+    <!-- left: gateway mode -->
+    <text class="hdr" x="0" y="14">GATEWAY MODE</text>
+    <rect class="gone gone-2" x="380" y="0" width="38" height="20" rx="8" opacity=".2" transform="rotate(14 399 10)"/>
+    <g opacity=".45" transform="rotate(7 300 56)">
+      <rect class="gone gone-2" x="235" y="33" width="130" height="46" rx="10"/>
+      <text class="gone-t" x="300" y="63" text-anchor="middle">Memory</text>
+    </g>
+    <g opacity=".75" transform="rotate(-5 205 120)">
+      <path class="gone" d="M126 96 H284 A16 16 0 0 1 300 112 V128 A16 16 0 0 1 284 144 H150 L134 156 L136 144 H126 A16 16 0 0 1 110 128 V112 A16 16 0 0 1 126 96 Z"/>
+      <text class="gone-t" x="205" y="127" text-anchor="middle">Chat history</text>
+    </g>
+    <g filter="url(#shadow-grey)">
+      <rect class="gw" x="70" y="168" width="260" height="162" rx="14"/>
+      <path class="gw" d="M40 330 H360 L348 346 H52 Z"/>
+      <rect class="gw" x="176" y="330" width="48" height="5" rx="2"/>
+      <rect class="ghost" x="92" y="186" width="150" height="34" rx="12"/>
+      <rect class="ghost" x="158" y="232" width="150" height="34" rx="12"/>
+      <rect class="ghost" x="92" y="278" width="170" height="34" rx="12"/>
+      <!-- API key lying beside the laptop -->
+      <rect class="gw" x="388" y="310" width="92" height="12" rx="4"/>
+      <path class="gw" d="M394 322 V336 H402 V330 H410 V338 H418 V322"/>
+      <rect class="gw" x="476" y="306" width="10" height="20" rx="2"/>
+      <circle class="gw" cx="510" cy="316" r="24"/>
+      <circle class="gw-hole" cx="510" cy="316" r="8"/>
+      <path class="string" d="M496 270 Q507 276 508 292"/>
+      <rect class="tag" x="410" y="256" width="86" height="28" rx="7"/>
+      <text class="tag-t" x="453" y="275" text-anchor="middle">API KEY</text>
+    </g>
+
+    <path class="arrow" d="M590 190 H662 M638 166 L664 190 L638 214"/>
+
+    <!-- right: the cloud computer -->
+    <g filter="url(#shadow)">
+      <rect class="cc" x="700" y="40" width="430" height="250" rx="20"/>
+      <text class="cap" x="728" y="86">Chat history</text>
+      <text class="cap" x="952" y="86">Memory</text>
+      <line class="sep" x1="925" y1="66" x2="925" y2="236"/>
+
+      <path class="bub" d="M742 104 H864 A14 14 0 0 1 878 118 V130 A14 14 0 0 1 864 144 H760 L744 155 L746 144 H742 A14 14 0 0 1 728 130 V118 A14 14 0 0 1 742 104 Z"/>
+      <rect class="bar" x="744" y="115" width="98" height="6" rx="3"/>
+      <rect class="bar" x="744" y="127" width="64" height="6" rx="3"/>
+      <path class="bub bub-me" d="M786 154 H884 A14 14 0 0 1 898 168 V180 A14 14 0 0 1 884 194 H880 L882 205 L866 194 H786 A14 14 0 0 1 772 180 V168 A14 14 0 0 1 786 154 Z"/>
+      <rect class="bar-v" x="788" y="171" width="92" height="6" rx="3"/>
+      <path class="bub" d="M742 204 H842 A14 14 0 0 1 856 218 V230 A14 14 0 0 1 842 244 H760 L744 255 L746 244 H742 A14 14 0 0 1 728 230 V218 A14 14 0 0 1 742 204 Z"/>
+      <rect class="bar" x="744" y="215" width="94" height="6" rx="3"/>
+      <rect class="bar" x="744" y="227" width="60" height="6" rx="3"/>
+
+      <rect class="mem" x="968" y="120" width="132" height="116" rx="12"/>
+      <rect class="mem" x="960" y="112" width="132" height="116" rx="12"/>
+      <rect class="mem" x="952" y="104" width="132" height="116" rx="12"/>
+      <circle class="pin" cx="970" cy="123" r="5"/>
+      <rect class="bar-v" x="982" y="120" width="74" height="7" rx="3.5"/>
+      <rect class="bar" x="968" y="144" width="100" height="6" rx="3"/>
+      <rect class="bar" x="968" y="160" width="86" height="6" rx="3"/>
+      <rect class="bar" x="968" y="176" width="96" height="6" rx="3"/>
+      <rect class="bar" x="968" y="192" width="64" height="6" rx="3"/>
+
+      <g transform="translate(915 300)">
+        <g class="cl-o"><circle cx="-86" cy="14" r="30"/><circle cx="-36" cy="-6" r="44"/><circle cx="30" cy="-10" r="40"/><circle cx="88" cy="10" r="34"/><rect x="-86" y="14" width="174" height="30"/></g>
+        <g class="cl-f"><circle cx="-86" cy="14" r="30"/><circle cx="-36" cy="-6" r="44"/><circle cx="30" cy="-10" r="40"/><circle cx="88" cy="10" r="34"/><rect x="-86" y="14" width="174" height="30"/></g>
+      </g>
+      <image href="../assets/logo-solid.png" x="1036" y="-34" width="88" height="77.5"/>
+    </g>
+
+    <path class="wire" d="M1130 164 C1160 164 1158 69 1188 69"/>
+    <path class="wire" d="M1130 164 H1188"/>
+    <path class="wire" d="M1130 164 C1160 164 1158 258 1188 258"/>
+    <circle class="node" cx="1130" cy="164" r="5"/>
+    <circle class="node" cx="1188" cy="69" r="4.5"/>
+    <circle class="node" cx="1188" cy="164" r="4.5"/>
+    <circle class="node" cx="1188" cy="258" r="4.5"/>
+
+    <g filter="url(#shadow)">
+      <rect class="dev" x="1200" y="48" width="56" height="36" rx="5"/>
+      <path class="dev" d="M1192 84 H1264 L1259 92 H1197 Z"/>
+      <rect class="dev" x="1200" y="146" width="56" height="36" rx="5"/>
+      <rect class="dev" x="1224" y="182" width="8" height="8"/>
+      <rect class="dev" x="1212" y="190" width="32" height="4" rx="2"/>
+      <path class="dev" d="M1212 240 H1244 A12 12 0 0 1 1256 252 V264 A12 12 0 0 1 1244 276 H1224 L1208 287 L1210 276 H1212 A12 12 0 0 1 1200 264 V252 A12 12 0 0 1 1212 240 Z"/>
+      <circle class="node" cx="1216" cy="258" r="3.2"/>
+      <circle class="node" cx="1228" cy="258" r="3.2"/>
+      <circle class="node" cx="1240" cy="258" r="3.2"/>
+    </g>
+    <text class="dev-t" x="1282" y="78">Web</text>
+    <text class="dev-t" x="1282" y="172">Desktop app</text>
+    <text class="dev-t" x="1282" y="266">Chat apps</text>
+  </svg>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <footer class="footer"><p>All your conversations and memories, in one place, on any device.</p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

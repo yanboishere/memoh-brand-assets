@@ -1,0 +1,93 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <script src="assets/js/prompts.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+  </style>
+  <!-- 02a Case 1, part 1 (16.5 s). VO: L1 0.6–5.7 · L2 6.05–13.15 · L3 13.5–15.9 -->
+  <div id="root" data-composition-id="s02a-flight" data-width="1920" data-height="1080" data-duration="16.5">
+    <div class="stage" id="s02a-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's02a-flight';
+      const stage = document.getElementById('s02a-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+
+        /* chapter card + the bot's output on Telegram (0–6) */
+        const ch = K.chapter(stage, { no: 'Case 1', title: 'Flight price monitor', tag: 'Schedules', lineW: 1120, pillW: 300 });
+        K.chapterIn(tl, ch, 0, false);
+        const ph = K.html(K.phone({ name: 'Fare Watch', initials: 'FW', color: '#0284c7', time: '09:02', msgs: K.tgFare('09:02') }));
+        stage.appendChild(ph);
+        gsap.set(ph, { x: 1388, y: 76, scale: 1.1, transformOrigin: '0 0' });
+        tl.to(ch.sticker, { opacity: 0, scale: 0.6, duration: 0.3 }, 2.3);
+        tl.fromTo(ph, { x: 2140, rotation: 6 }, { x: 1388, rotation: 0, duration: 0.7, ease: 'power3.out' }, 2.4);
+        tl.fromTo(K.q(ph, '.tg-msg'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(1.4)' }, 3.1);
+        const note = K.hw(ch.layer, 'twice a day, for weeks', 214, 690, 46, 'l m');
+        const na = K.D.arrow(ch.svg, 760, 720, 1340, 640, -0.15, { strokeWidth: 3 });
+        K.write(tl, note, 3.6, 0.7); K.draw(tl, na, 4.1, 0.55);
+        tl.to(ph, { x: 1980, duration: 0.5, ease: 'power2.in' }, 5.85);
+        [ch.no, ch.title, ch.tag, note].forEach((e) => tl.to(e, { opacity: 0, duration: 0.3 }, 5.8));
+        tl.to(ch.svg, { opacity: 0, duration: 0.3 }, 5.8);
+
+        /* hand-drawn gag: asking by hand every day vs a schedule (6–13.2) */
+        const G = K.html('<div class="layer"></div>'); ch.layer.appendChild(G);
+        const sg = K.svg(G);
+        const hd = K.hw(G, 'by hand, every day:', 250, 150, 46, 'l m');
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const boxes = [], dl = [], bb = [], bt = [];
+        days.forEach((d, i) => {
+          const x = 250 + i * 200;
+          boxes.push(K.D.box(sg, x, 230, 180, 210, { strokeWidth: 2.6 }));
+          dl.push(K.hw(G, d, x + 16, 242, 34));
+          bb.push(K.D.bubble(sg, x + 14, 312, 152, 70, true, { strokeWidth: 2.4 }));
+          bt.push(K.hw(G, 'any drops?', x + 28, 328, 27, 'l'));
+        });
+        K.write(tl, hd, 6.1, 0.5);
+        boxes.forEach((b, i) => K.draw(tl, b, 6.2 + i * 0.12, 0.35));
+        dl.forEach((e, i) => K.write(tl, e, 6.35 + i * 0.12, 0.25));
+        bb.forEach((b, i) => { K.draw(tl, b, 6.9 + i * 0.32, 0.25); K.write(tl, bt[i], 7.0 + i * 0.32, 0.3); });
+        const strike = [K.R(sg, 'line', [226, 348, 1660, 352], { stroke: '#dc2626', strokeWidth: 8, roughness: 2.2 })];
+        K.draw(tl, strike, 9.6, 0.45);
+        // a schedule instead
+        const sun = [K.R(sg, 'circle', [610, 580, 54], { strokeWidth: 3, fill: '#fde68a', fillStyle: 'solid' })];
+        for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; sun.push(K.R(sg, 'line', [610 + Math.cos(a) * 38, 580 + Math.sin(a) * 38, 610 + Math.cos(a) * 56, 580 + Math.sin(a) * 56], { strokeWidth: 3 })); }
+        const c1 = K.D.clock(sg, 760, 650, 72, 9, 0), c2 = K.D.clock(sg, 1160, 650, 72, 9, 0);
+        const moon = K.D.moon(sg, 1300, 574, 32);
+        const l9 = K.hw(G, '9:00', 760, 738, 56, '', 'transform:translateX(-50%)'), l21 = K.hw(G, '21:00', 1160, 738, 56, '', 'transform:translateX(-50%)');
+        const sch = K.hw(G, 'on a schedule, by itself', 960, 840, 60, 'v', 'transform:translateX(-50%)');
+        K.draw(tl, sun, 10.2, 0.35, 0.03); K.draw(tl, c1, 10.4, 0.5, 0.06); K.write(tl, l9, 10.75, 0.4);
+        K.draw(tl, moon, 10.9, 0.4); K.draw(tl, c2, 11.0, 0.5, 0.06); K.write(tl, l21, 11.35, 0.4);
+        K.write(tl, sch, 11.8, 0.8);
+        tl.to(ch.layer, { opacity: 0, duration: 0.35 }, 13.3);
+
+        /* the app: new session, paste the prompt (13.3–16.5) */
+        const L = K.html('<div class="layer"></div>'); stage.appendChild(L);
+        L.innerHTML = K.app({
+          bot: 'Fare Watch', initials: 'FW', color: '#0284c7', view: 'chat',
+          sidebar: K.sessions([['Today', [['New Session', '', 1]]], ['Earlier', [['Trip budget notes', ''], ['Visa checklist', '']]]]),
+          tabs: K.tabs([['New Session', 'message-circle', 1]]),
+          chat: K.chat({ welcome: 'What are we working on today?', value: PROMPTS.flight }),
+        });
+        const app = K.q(L, '.app'), chat = K.q(L, '.chat'), cw = K.q(L, '.composer-wrap'), comp = K.q(L, '.composer');
+        chat.classList.add('wel');
+        gsap.set(cw, { position: 'absolute', left: 0, right: 0, top: 236 });
+        K.camSet(app, 1.5);
+        tl.fromTo(L, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 13.35);
+        const val = K.q(comp, '.c-val'); val.style.display = 'block'; const cp = K.pos(comp, app); val.style.display = 'none';
+        K.camTo(tl, app, 1.85, cp.cx, cp.cy - 30, 13.9, 0.8, 'power2.inOut');
+        K.set(tl, comp, { 'data-focus': 1 }, 14.0);
+        K.paste(tl, comp, 14.55);
+        tl.to({}, { duration: 0.01 }, 16.49);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

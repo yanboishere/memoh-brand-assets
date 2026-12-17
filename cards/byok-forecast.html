@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 */
+  /* BYOK promo · a single model's "weather forecast" (Genius → Meh → Nerfed) draining from violet to grey, an arrow, then a key rack: your own keys for OpenAI, Anthropic, Google, DeepSeek; switch to whichever model is having a good day */
+  :root { --ground-shadow: #59436e; }
+
+  .masthead { position: absolute; top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+  .edition { display: flex; align-items: center; gap: 12px; }
+  .edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+  .address { color: var(--violet-2); }
+
+  .lead { position: absolute; top: 166px; left: 72px; color: var(--violet-2); font-size: 44px; font-weight: 500; }
+  h1 { position: absolute; top: 230px; left: 72px; font-size: 92px; line-height: 1.06; letter-spacing: -.02em; white-space: nowrap; }
+
+  .vis { position: absolute; left: 72px; top: 382px; width: 1456px; height: 344px; overflow: visible; }
+  .vis .hdr { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+  .vis .hdr.k { fill: var(--violet-2); }
+
+  /* forecast cards */
+  .vis .fc { stroke: var(--violet); stroke-width: 2.5; }
+  .vis .fc.t2 { stroke: var(--dim); stroke-width: 2; }
+  .vis .day { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+  .vis .word { font-family: var(--font-display); font-size: 30px; font-weight: 700; letter-spacing: -.01em; fill: var(--paper); }
+  .vis .word.t2 { fill: var(--dim); }
+  .vis .ic { fill: var(--bg); stroke: var(--violet); stroke-width: 3; }
+  .vis .ray { stroke: var(--violet); stroke-width: 3; stroke-linecap: round; }
+  .vis .cl-o { fill: none; stroke: var(--violet); stroke-width: 6; }
+  .vis .cl-f { fill: var(--bg); }
+  .vis .cl-f.dark { fill: color-mix(in srgb, var(--bg) 80%, var(--dim)); }
+  .vis .drop { fill: none; stroke: var(--violet); stroke-width: 3; stroke-linecap: round; }
+  .vis .bolt { fill: var(--violet); stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; }
+  .vis .arrow { fill: none; stroke: var(--violet); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* key rack */
+  .vis .plank { fill: var(--raise); stroke: var(--violet); stroke-width: 2.5; }
+  .vis .kp { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; }
+  .vis .hole { fill: var(--raise); stroke: var(--violet); stroke-width: 2.2; }
+  .vis .peg { fill: var(--violet); }
+  .vis .logo { fill: var(--paper); }
+  .vis .kname { font-family: var(--font-display); font-size: 20px; font-weight: 600; fill: var(--paper); }
+  .vis .brace { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .vis .into { font-family: var(--font-display); font-size: 26px; font-weight: 600; fill: var(--paper); }
+
+  .horizon { position: absolute; left: 72px; right: 72px; top: 768px; border-top: 1px solid var(--line); }
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 43px; display: flex; justify-content: space-between; align-items: center; }
+  .footer p { font-size: 29px; font-weight: 500; }
+  .footer .signature { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+  .signature img { width: 25px; height: auto; }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">BRING YOUR OWN KEY</span><span class="address">memoh.ai</span></header>
+
+  <p class="lead">Locked into one model?</p>
+  <h1>Forecast: scattered nerfs.</h1>
+
+  <svg class="vis" viewBox="0 0 1456 344" role="img" aria-label="Left: your one model's forecast for the week, draining from violet to grey. Monday, sunny: Genius. Wednesday, rain: Meh. Friday, thunderstorm: Nerfed. An arrow points right to your keys, hanging on a key rack: OpenAI, Anthropic, Google and DeepSeek, all going into Memoh.">
+    <defs>
+      <linearGradient id="g-drain" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="704" y2="0">
+        <stop offset="0" style="stop-color:var(--bg)"/>
+        <stop offset="1" style="stop-color:color-mix(in srgb, var(--bg) 84%, var(--dim))"/>
+      </linearGradient>
+      <filter id="sat-half" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values=".4"/></filter>
+      <filter id="sat-none" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/></filter>
+      <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="10" style="flood-color:var(--ground-shadow)" flood-opacity=".16"/></filter>
+    </defs>
+    <g filter="url(#shadow)">
+      <text class="hdr" x="0" y="14">YOUR ONE MODEL, THIS WEEK</text>
+      <g transform="translate(0 34)">
+        <rect class="fc t0" width="220" height="300" rx="18" fill="url(#g-drain)"/>
+        <text class="day" x="110" y="46" text-anchor="middle">MON</text>
+        <g transform="translate(110 146) scale(1.35)"><circle class="ic" r="22"/><line class="ray" x1="30.0" y1="0.0" x2="43.0" y2="0.0"/><line class="ray" x1="21.2" y1="21.2" x2="30.4" y2="30.4"/><line class="ray" x1="0.0" y1="30.0" x2="0.0" y2="43.0"/><line class="ray" x1="-21.2" y1="21.2" x2="-30.4" y2="30.4"/><line class="ray" x1="-30.0" y1="0.0" x2="-43.0" y2="0.0"/><line class="ray" x1="-21.2" y1="-21.2" x2="-30.4" y2="-30.4"/><line class="ray" x1="0.0" y1="-30.0" x2="0.0" y2="-43.0"/><line class="ray" x1="21.2" y1="-21.2" x2="30.4" y2="-30.4"/></g>
+        <text class="word t0" x="110" y="262" text-anchor="middle">Genius</text>
+      </g>
+      <g transform="translate(242 34)" filter="url(#sat-half)">
+        <rect class="fc t1" width="220" height="300" rx="18" fill="url(#g-drain)"/>
+        <text class="day" x="110" y="46" text-anchor="middle">WED</text>
+        <g transform="translate(110 146) scale(1.35)"><g class="cl-o"><circle cx="-24" cy="6" r="18"/><circle cx="0" cy="-8" r="26"/><circle cx="26" cy="6" r="18"/><rect x="-24" y="6" width="50" height="18"/></g><g class="cl-f"><circle cx="-24" cy="6" r="18"/><circle cx="0" cy="-8" r="26"/><circle cx="26" cy="6" r="18"/><rect x="-24" y="6" width="50" height="18"/></g><path class="drop" d="M-16 36 L-20 48 M2 36 L-2 48 M20 36 L16 48"/></g>
+        <text class="word t1" x="110" y="262" text-anchor="middle">Meh</text>
+      </g>
+      <g transform="translate(484 34)" filter="url(#sat-none)">
+        <rect class="fc t2" width="220" height="300" rx="18" fill="url(#g-drain)"/>
+        <text class="day" x="110" y="46" text-anchor="middle">FRI</text>
+        <g transform="translate(110 146) scale(1.35)"><g class="cl-o"><circle cx="-24" cy="6" r="18"/><circle cx="0" cy="-8" r="26"/><circle cx="26" cy="6" r="18"/><rect x="-24" y="6" width="50" height="18"/></g><g class="cl-f dark"><circle cx="-24" cy="6" r="18"/><circle cx="0" cy="-8" r="26"/><circle cx="26" cy="6" r="18"/><rect x="-24" y="6" width="50" height="18"/></g><path class="drop" d="M-24 36 L-28 48 M26 36 L22 48"/><path class="bolt" d="M4 20 L-9 44 L1 44 L-5 64 L14 37 L4 37 L10 20 Z"/></g>
+        <text class="word t2" x="110" y="262" text-anchor="middle">Nerfed</text>
+      </g>
+
+      <path class="arrow" d="M728 184 H800 M776 160 L802 184 L776 208"/>
+
+      <text class="hdr k" x="828" y="14">YOUR KEYS</text>
+      <rect class="plank" x="828" y="30" width="616" height="36" rx="10"/>
+      <g transform="translate(905 48)">
+        <g transform="rotate(-6) scale(1.2)">
+          <rect class="kp" x="-8" y="58" width="16" height="96" rx="4"/>
+          <path class="kp" d="M8 100 H20 V110 H14 V120 H22 V132 H15 V142 H20 V150 H8"/>
+          <rect class="kp" x="-11" y="50" width="22" height="10" rx="2"/>
+          <circle class="kp" cy="22" r="30"/>
+          <circle class="hole" r="8"/>
+          <g transform="translate(-13 13) scale(1.0833)"><path class="logo" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></g>
+        </g>
+        <circle class="peg" r="4.5"/>
+        <text class="kname" x="0" y="230" text-anchor="middle">OpenAI</text>
+      </g>
+      <g transform="translate(1059 48)">
+        <g transform="rotate(4) scale(1.2)">
+          <rect class="kp" x="-8" y="58" width="16" height="96" rx="4"/>
+          <path class="kp" d="M8 100 H17 V112 H23 V122 H14 V134 H21 V150 H8"/>
+          <rect class="kp" x="-11" y="50" width="22" height="10" rx="2"/>
+          <circle class="kp" cy="22" r="30"/>
+          <circle class="hole" r="8"/>
+          <g transform="translate(-13 13) scale(1.0833)"><path class="logo" d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></g>
+        </g>
+        <circle class="peg" r="4.5"/>
+        <text class="kname" x="0" y="230" text-anchor="middle">Anthropic</text>
+      </g>
+      <g transform="translate(1213 48)">
+        <g transform="rotate(-3) scale(1.2)">
+          <rect class="kp" x="-8" y="58" width="16" height="96" rx="4"/>
+          <path class="kp" d="M8 100 H22 V108 H15 V120 H20 V130 H13 V142 H21 V150 H8"/>
+          <rect class="kp" x="-11" y="50" width="22" height="10" rx="2"/>
+          <circle class="kp" cy="22" r="30"/>
+          <circle class="hole" r="8"/>
+          <g transform="translate(-13 13) scale(1.0833)"><path class="logo" d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></g>
+        </g>
+        <circle class="peg" r="4.5"/>
+        <text class="kname" x="0" y="230" text-anchor="middle">Google</text>
+      </g>
+      <g transform="translate(1367 48)">
+        <g transform="rotate(6) scale(1.2)">
+          <rect class="kp" x="-8" y="58" width="16" height="96" rx="4"/>
+          <path class="kp" d="M8 100 H15 V110 H22 V124 H16 V136 H23 V150 H8"/>
+          <rect class="kp" x="-11" y="50" width="22" height="10" rx="2"/>
+          <circle class="kp" cy="22" r="30"/>
+          <circle class="hole" r="8"/>
+          <g transform="translate(-13 13) scale(1.0833)"><path class="logo" d="M23.748 4.651c-.254-.124-.364.113-.512.233-.051.04-.094.09-.137.137-.372.397-.806.657-1.373.626-.829-.046-1.537.214-2.163.848-.133-.782-.575-1.248-1.247-1.548-.352-.155-.708-.311-.955-.65-.172-.24-.219-.509-.305-.774-.055-.16-.11-.323-.293-.35-.2-.031-.278.136-.356.276-.313.572-.434 1.202-.422 1.84.027 1.436.633 2.58 1.838 3.393.137.094.172.187.129.323-.082.28-.18.553-.266.833-.055.179-.137.218-.328.14a5.5 5.5 0 0 1-1.737-1.179c-.857-.828-1.631-1.743-2.597-2.46a12 12 0 0 0-.689-.47c-.985-.957.13-1.743.387-1.836.27-.098.094-.433-.778-.428-.872.003-1.67.295-2.687.685a3 3 0 0 1-.465.136 9.6 9.6 0 0 0-2.883-.101c-1.885.21-3.39 1.1-4.497 2.622C.082 8.776-.231 10.854.152 13.02c.403 2.284 1.568 4.175 3.36 5.653 1.857 1.533 3.997 2.284 6.438 2.14 1.482-.085 3.132-.284 4.994-1.86.47.234.962.328 1.78.398.629.058 1.235-.031 1.705-.129.735-.155.684-.836.418-.961-2.155-1.004-1.682-.595-2.112-.926 1.095-1.295 2.768-3.598 3.284-6.733.05-.346.115-.834.108-1.114-.004-.171.035-.238.23-.257a4.2 4.2 0 0 0 1.545-.475c1.397-.763 1.96-2.016 2.093-3.517.02-.23-.004-.467-.247-.588M11.58 18.168c-2.088-1.642-3.101-2.183-3.52-2.16-.39.024-.32.472-.234.763.09.288.207.487.371.74.114.167.192.416-.113.603-.673.416-1.842-.14-1.897-.168-1.361-.801-2.5-1.86-3.301-3.306-.775-1.393-1.225-2.888-1.299-4.482-.02-.385.094-.522.477-.592a4.7 4.7 0 0 1 1.53-.038c2.131.311 3.946 1.264 5.467 2.774.868.86 1.525 1.887 2.202 2.89.72 1.066 1.494 2.082 2.48 2.915.348.291.626.513.892.677-.802.09-2.14.109-3.055-.615zm1.001-6.44a.306.306 0 0 1 .415-.287.3.3 0 0 1 .113.074.3.3 0 0 1 .086.214c0 .17-.136.307-.308.307a.303.303 0 0 1-.306-.307m3.11 1.596c-.2.081-.4.151-.591.16a1.25 1.25 0 0 1-.798-.254c-.274-.23-.47-.358-.551-.758a1.7 1.7 0 0 1 .015-.588c.07-.327-.007-.537-.238-.727-.188-.156-.426-.199-.689-.199a.6.6 0 0 1-.254-.078.253.253 0 0 1-.114-.358 1 1 0 0 1 .192-.21c.356-.202.767-.136 1.146.016.352.144.618.408 1.001.782.392.451.462.576.685.915.176.264.336.536.446.848.066.194-.02.353-.25.45"/></g>
+        </g>
+        <circle class="peg" r="4.5"/>
+        <text class="kname" x="0" y="230" text-anchor="middle">DeepSeek</text>
+      </g>
+      <path class="brace" d="M905 290 V298 H1367 V290 M1136 298 V306"/>
+      <image href="../assets/logo-solid.png" x="1040" y="310" width="32" height="28"/>
+      <text class="into" x="1082" y="334">into Memoh</text>
+    </g>
+  </svg>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <footer class="footer"><p>Bring your own key. Switch to whichever model is having a good day.</p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

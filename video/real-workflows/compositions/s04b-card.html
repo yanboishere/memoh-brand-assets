@@ -1,0 +1,184 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <script src="assets/js/prompts.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+  </style>
+  <!-- 04b Case 3, part 2 (32 s): arrival card. VO: L7 0.4–6.3 · L8 6.65–12.95 · L9 13.3–21.9 · L10 22.25–30.05 -->
+  <div id="root" data-composition-id="s04b-card" data-width="1920" data-height="1080" data-duration="32">
+    <div class="stage" id="s04b-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's04b-card';
+      const stage = document.getElementById('s04b-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+
+        /* L7: bonus — arrival cards (0.4–6.3) */
+        const P = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P);
+        tl.fromTo(P, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0);
+        const b7 = K.beat(P);
+        const burst = [];
+        { const pts = []; for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? 92 : 120; pts.push([330 + Math.cos(a) * r, 300 + Math.sin(a) * r]); }
+          burst.push(K.R(b7.sv, 'polygon', [pts], { stroke: '#7c3aed', strokeWidth: 3.2, fill: '#ede7fb', fillStyle: 'solid' })); }
+        const bonus = K.hw(b7.d, 'BONUS', 330, 268, 56, 'v', 'transform:translateX(-50%)');
+        const pp = [K.R(b7.sv, 'rectangle', [700, 200, 250, 340], { fill: '#ede7fb', fillStyle: 'hachure', hachureGap: 12, fillWeight: 1.3 }),
+          K.R(b7.sv, 'circle', [825, 330, 120]), K.R(b7.sv, 'ellipse', [825, 330, 54, 120], { strokeWidth: 2.2 }), K.R(b7.sv, 'line', [765, 330, 885, 330], { strokeWidth: 2.2 }),
+          K.R(b7.sv, 'line', [745, 460, 905, 460], { strokeWidth: 2.4 }), K.R(b7.sv, 'line', [745, 495, 870, 495], { strokeWidth: 2.4 })];
+        const ppT = K.hw(b7.d, 'PASSPORT', 825, 222, 30, '', 'transform:translateX(-50%)');
+        const plane = [K.R(b7.sv, 'ellipse', [1290, 330, 300, 62], { fill: '#fff', fillStyle: 'solid' }),
+          K.R(b7.sv, 'polygon', [[[1280, 345], [1210, 450], [1250, 450], [1340, 345]]], { fill: '#fff', fillStyle: 'solid' }),
+          K.R(b7.sv, 'polygon', [[[1270, 315], [1220, 225], [1255, 225], [1325, 315]]], { fill: '#fff', fillStyle: 'solid' }),
+          K.R(b7.sv, 'polygon', [[[1155, 320], [1130, 265], [1160, 265], [1190, 318]]], { fill: '#fff', fillStyle: 'solid' })];
+        const trail = [K.R(b7.sv, 'path', ['M1040 380 C 1080 360 1100 400 1130 380'], { strokeWidth: 2.4, stroke: '#6b6880' })];
+        const ttl = K.hw(b7.d, 'auto-filling digital arrival cards', 960, 640, 70, '', 'transform:translateX(-50%)');
+        const tu = D.underline(b7.sv, 440, 740, 1040);
+        K.draw(tl, burst, 0.45, 0.5); K.write(tl, bonus, 0.75, 0.5);
+        K.draw(tl, pp, 1.6, 0.55, 0.06); K.write(tl, ppT, 2.0, 0.4);
+        K.draw(tl, plane, 2.4, 0.55, 0.08); K.draw(tl, trail, 2.9, 0.3);
+        tl.fromTo(plane, { x: -40 }, { x: 0, duration: 1.0, ease: 'power2.out' }, 2.4);
+        K.write(tl, ttl, 3.3, 1.2); K.draw(tl, tu, 4.4, 0.5);
+        tl.to(b7.d, { opacity: 0, duration: 0.3 }, 6.35);
+
+        /* L8: the same three fields, by hand, every trip (6.65–12.95) */
+        const b8 = K.beat(P);
+        const forms = [];
+        [[560, 250, -5], [600, 230, 3], [640, 210, 0]].forEach(([x, y, r], i) => {
+          const g = K.g(b8.sv);
+          D.box(b8.sv, x, y, 640, 520, { fill: '#fffdf8', fillStyle: 'solid', strokeWidth: 2.8 }).forEach((n) => g.appendChild(n));
+          if (i === 2) {
+            [0, 1, 2].forEach((k) => g.appendChild(K.R(b8.sv, 'line', [x + 40, y + 164 + k * 120, x + 600, y + 164 + k * 120], { strokeWidth: 2.2, stroke: '#6b6880' })));
+          }
+          gsap.set(g, { rotation: r, svgOrigin: `${x + 320} ${y + 260}` });
+          forms.push(g);
+        });
+        const fl = [['Passport no.', 'E••••••12'], ['Flight', 'MU 789 · PVG → MXP'], ['Hotel address', 'Via Torino 12, Milano']];
+        const labs = [], vals = [];
+        fl.forEach(([l, v], i) => {
+          labs.push(K.hw(b8.d, l, 690, 280 + i * 120, 30, 'l m'));
+          vals.push(K.hw(b8.d, v, 690, 318 + i * 120, 44));
+        });
+        forms.forEach((g, i) => K.draw(tl, [...g.children], 6.7 + i * 0.25, 0.45, 0.02));
+        labs.forEach((e, i) => K.write(tl, e, 7.3 + i * 0.15, 0.35));
+        vals.forEach((e, i) => K.write(tl, e, 7.8 + i * 1.1, 0.9));
+        const again = K.hw(b8.d, 'every trip, again', 1340, 430, 60, 'r');
+        const loopA = [K.R(b8.sv, 'path', ['M1420 560 C 1300 640 1380 760 1500 720 C 1620 680 1580 560 1470 580'], { stroke: '#dc2626', strokeWidth: 4 }),
+          K.R(b8.sv, 'path', ['M1470 580 L 1500 556 M 1470 580 L 1500 606'], { stroke: '#dc2626', strokeWidth: 4 })];
+        K.write(tl, again, 11.1, 0.8); K.draw(tl, loopA, 11.5, 0.6, 0.15);
+        tl.to(P, { opacity: 0, duration: 0.35 }, 12.95);
+
+        /* the app: Ops Desk, Files → personal/travel-profile.md (13.0–32) */
+        const profile = `<div class="fhead">${K.icon('file-text', 14)}<span>personal/travel-profile.md</span><span class="grow"></span><span style="color:#8b8984">Markdown</span></div>
+          <div class="md"><span class="h"># Travel profile</span>
+<span class="k">Name:</span>        <span class="blur">Kai Hu</span>
+<span class="k">Passport:</span>    <span class="blur">E12345612</span>
+<span class="k">Nationality:</span> China
+<span class="k">Born:</span>        <span class="blur">1998-01-01</span>
+
+<span class="h">## Feb 2027 trip</span>
+<span class="k">Flight:</span>      MU 789 · PVG → MXP
+<span class="k">Arrives:</span>     2027-02-06
+<span class="k">Hotel:</span>       Hotel Esempio
+             Via Torino 12, Milano</div>`;
+        const form = `<div class="af"><div class="af-top">${K.icon('ticket', 16, 2)}<span>Digital Arrival Card</span><span class="st">Step 2 of 3 · Traveller details</span></div>
+          <div class="af-body">
+            <div class="af-h">Traveller details</div>
+            <div class="af-row"><div class="af-f"><label>Full name</label><div class="af-in i0"><span class="v blur">KAI HU</span></div></div><div class="af-f"><label>Nationality</label><div class="af-in i1"><span class="v">China</span></div></div></div>
+            <div class="af-row"><div class="af-f"><label>Passport number</label><div class="af-in i2"><span class="v blur">E12345612</span></div></div><div class="af-f"><label>Date of birth</label><div class="af-in i3"><span class="v blur">1998-01-01</span></div></div></div>
+            <div class="af-row"><div class="af-f"><label>Flight number</label><div class="af-in i4"><span class="v">MU 789</span></div></div><div class="af-f"><label>Arrival date</label><div class="af-in i5"><span class="v">2027-02-06</span></div></div></div>
+            <div class="af-f"><label>Address of stay</label><div class="af-in i6"><span class="v">Hotel Esempio, Via Torino 12, Milano</span></div></div>
+            <div class="af-btn">Submit</div><div class="af-wait">Not submitted · waiting for you</div>
+          </div><div class="flash"></div></div>`;
+        const L = K.html('<div class="layer"></div>'); stage.appendChild(L);
+        L.innerHTML = K.app({
+          bot: 'Ops Desk', initials: 'OD', color: '#059669', view: 'files',
+          sidebar: `<div class="pnl">${K.tree([[0, 'dir', 'data'], [1, 'dirc', 'docs'], [1, 'dirc', 'downloads'], [1, 'dir', 'personal'], [2, 'file', 'travel-profile.md', '0.4 KB', 'tp'], [2, 'file', 'insurance-policy.pdf', '1.2 MB'], [1, 'dirc', 'notes']])}</div>`,
+          tabs: K.tabs([['Arrival card for Feb trip', 'message-circle', 1]]),
+          chat: K.chat({ welcome: 'What are we working on today?', value: PROMPTS.card,
+            msgs: K.userLong(K.unhl(PROMPTS.card), 'mu') +
+              K.tool('Read', 'personal/travel-profile.md', 'q0') + K.tool('Open web page', 'e-arrival.example/apply', 'q1') + K.tool('Fill', 'Full name · Passport number · Date of birth', 'q2') +
+              K.tool('Fill', 'Flight number · Arrival date', 'q3') + K.tool('Fill', 'Address of stay', 'q4') + K.tool('Capture page screenshot', '', 'q5') +
+              K.bot('<div class="thumb"><div class="tt"></div><div class="tb"><i class="f" style="width:60%"></i><i class="f" style="width:80%"></i><i class="f" style="width:50%"></i><i class="f" style="width:90%"></i><i style="width:30%;height:14px;background:#12355b"></i></div></div><p>Every field is filled in. I haven’t submitted it. Check the screenshot and reply “submit” when it looks right.</p>', 'mb') }),
+          ws: K.ws([['travel-profile.md', 'file-text', 1], ['Browser', 'globe', 0]], `<div class="vP" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#fff">${profile}</div>
+            <div class="vB" style="position:absolute;inset:0;display:flex;flex-direction:column">${K.browser('<span class="u">e-arrival.example/apply</span>', form)}</div>`),
+        });
+        const app = K.q(L, '.app'), chat = K.q(L, '.chat'), cw = K.q(L, '.composer-wrap'), comp = K.q(L, '.composer'), val = K.q(comp, '.c-val');
+        K.camSet(app, 1.5);
+        gsap.set(cw, { position: 'absolute', left: 0, right: 0, top: 236 });
+        gsap.set(K.q(L, '.tp'), { attr: { 'data-on': 1 } });
+        const page = K.q(L, '.page'), afb = K.q(L, '.af-body');
+        const pForm = K.pos(afb, app);
+        val.style.display = 'block'; const cpBig = K.pos(comp, app); const sb = K.pos(K.q(comp, '.c-send'), app);
+        val.style.display = 'none'; const smallH = cw.offsetHeight; const chatH = chat.offsetHeight;
+        const tp = K.pos(K.q(L, '.tp'), app);
+        tl.set(K.q(L, '.vB'), { opacity: 0 }, 0);
+        tl.fromTo(L, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 13.0);
+
+        /* L9: the profile lives in my own cloud computer; drop the link in (13.3–21.9) */
+        const an = K.beat(app); an.d.style.zIndex = 40;
+        const tb = K.pos(K.q(L, '.tree'), app);
+        const lk = D.lock(an.sv, 34, tb.y + tb.h + 36, 24, { strokeWidth: 2 });
+        const lkL = K.hw(an.d, 'stored in my<br>cloud computer', 58, tb.y + tb.h + 12, 21, 'v', 'line-height:1.2');
+        K.draw(tl, D.loop(an.sv, tp.cx, tp.cy, tp.w / 2 + 6, 15, { strokeWidth: 2.4 }), 13.6, 0.5);
+        K.draw(tl, lk, 13.9, 0.4, 0.05); K.write(tl, lkL, 14.2, 0.9);
+        tl.to(an.d, { opacity: 0, duration: 0.3 }, 16.3);
+        K.camTo(tl, app, 1.85, cpBig.cx, cpBig.cy + 10, 16.3, 0.8);
+        K.paste(tl, comp, 16.9);
+        const hl = (sel, t) => tl.fromTo(K.q(comp, sel), { backgroundColor: 'rgba(118,75,229,0)', color: '#191816' }, { backgroundColor: 'rgba(118,75,229,0.16)', color: '#3b1a86', duration: 0.3 }, t);
+        hl('.hA', 17.6); hl('.hB', 19.0);
+        const cur = K.cursor(app);
+        K.curAt(cur, sb.cx - 150, sb.cy + 90); gsap.set(cur, { scale: 0.8 });
+        tl.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 20.6);
+        K.curTo(tl, cur, sb.cx - 4, sb.cy - 2, 20.7, 0.5);
+        K.click(tl, cur, sb.cx - 4, sb.cy - 2, 21.3);
+        K.send(tl, comp, 21.35);
+        tl.to(cur, { opacity: 0, duration: 0.2 }, 21.55);
+        tl.to(K.q(chat, '.welcome'), { opacity: 0, duration: 0.25 }, 21.4);
+        tl.to(cw, { y: chatH - smallH - 236, duration: 0.5, ease: 'power3.inOut' }, 21.5);
+        K.camTo(tl, app, 1.5, 640, 360, 21.45, 0.8);
+        K.in(tl, K.q(L, '.mu'), 21.7, 0.35, 16);
+
+        /* L10: open the page, fill every field, screenshot, wait for me (22.25–30.05) */
+        K.toolRun(tl, K.q(L, '.q0'), 22.2, 0.35);
+        K.toolRun(tl, K.q(L, '.q1'), 22.6, 0.6);
+        const wsTabs = K.qa(L, '.ws-tab');
+        K.set(tl, wsTabs[0], { 'data-on': 0 }, 22.7); K.set(tl, wsTabs[1], { 'data-on': 1 }, 22.7);
+        tl.fromTo(K.q(L, '.vB'), { opacity: 0 }, { opacity: 1, duration: 0.25 }, 22.7);
+        K.type(tl, K.q(L, '.url .u'), 22.75, 40);
+        const fvals = K.qa(L, '.af-in .v'), ins = K.qa(L, '.af-in');
+        tl.set(fvals, { opacity: 0 }, 0);
+        K.camTo(tl, app, 1.95, pForm.cx, pForm.cy + 10, 23.0, 0.8);
+        // the empty composer would run along the subtitle line while zoomed on the form, so it fades for the zoom
+        tl.to(cw, { opacity: 0, duration: 0.4 }, 23.05); tl.to(cw, { opacity: 1, duration: 0.4 }, 27.7);
+        const fillAt = [23.5, 23.8, 24.1, 24.45, 25.0, 25.35, 26.0];
+        ins.forEach((inp, i) => {
+          tl.set(inp, { attr: { class: 'af-in i' + i + ' on' } }, fillAt[i]);
+          tl.fromTo(fvals[i], { opacity: 0 }, { opacity: 1, duration: 0.01 }, fillAt[i]);
+          K.type(tl, fvals[i], fillAt[i], 34);
+          tl.set(inp, { attr: { class: 'af-in i' + i } }, fillAt[i] + 0.06 + fvals[i].textContent.length / 34);
+        });
+        K.toolRun(tl, K.q(L, '.q2'), 23.4, 1.4);
+        K.toolRun(tl, K.q(L, '.q3'), 24.9, 0.85);
+        K.toolRun(tl, K.q(L, '.q4'), 25.9, 1.2);
+        // screenshot
+        K.toolRun(tl, K.q(L, '.q5'), 27.15, 0.3);
+        tl.fromTo(K.q(L, '.flash'), { opacity: 0 }, { opacity: 0.85, duration: 0.06 }, 27.45);
+        tl.to(K.q(L, '.flash'), { opacity: 0, duration: 0.35 }, 27.51);
+        K.camTo(tl, app, 1.5, 640, 360, 27.6, 0.8);
+        K.in(tl, K.q(L, '.mb .thumb'), 27.9, 0.35, 10);
+        K.stream(tl, K.q(L, '.mb p'), 28.2, 18);
+        tl.fromTo(K.q(L, '.af-wait'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.0);
+        tl.to({}, { duration: 0.01 }, 31.99);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

@@ -1,0 +1,220 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+    /* settings → Providers page (mock of the real settings layout, light theme) */
+    .set-back { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #6a6965; font-size: 12.5px; }
+    .set-item { height: 30px; display: flex; align-items: center; gap: 9px; padding: 0 10px; border-radius: 8px; color: #3d3c39; font-size: 13px; }
+    .set-item .ic { color: #8b8984; }
+    .set-item[data-on="1"] { background: #eeeceb; color: #191816; font-weight: 550; }
+    .spage { position: absolute; inset: 0; overflow: hidden; padding: 30px 44px; background: #fff; }
+    .sp-title { font-size: 22px; font-weight: 650; letter-spacing: -.01em; }
+    .sp-desc { margin-top: 4px; font-size: 13px; color: #6a6965; }
+    .sp-bar { margin-top: 18px; display: flex; gap: 10px; align-items: center; }
+    .sp-search { flex: 1; height: 34px; border: 1px solid #e5e2e0; border-radius: 9px; display: flex; align-items: center; gap: 8px; padding: 0 12px; color: #93928f; font-size: 13px; }
+    .sp-add { height: 34px; padding: 0 14px; border-radius: 9px; background: #191816; color: #fff; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+    .sp-grp { margin-top: 22px; font-size: 12px; font-weight: 600; color: #8b8984; }
+    .sp-grid { margin-top: 10px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; position: relative; }
+    .pcard { height: 60px; border: 1px solid #e5e2e0; border-radius: 12px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: #fff; }
+    .pcard .lg { width: 32px; height: 32px; border-radius: 9px; background: #f4f3f1; display: grid; place-items: center; color: #191816; flex: none; font-weight: 700; font-size: 13px; }
+    .pcard .nm { font-size: 13.5px; font-weight: 600; color: #191816; }
+    .pcard .st { font-size: 11.5px; color: #8b8984; display: flex; align-items: center; gap: 5px; }
+    .pcard .st .g { width: 6px; height: 6px; border-radius: 50%; background: #16a34a; }
+    .dlg-bg { position: absolute; inset: 0; background: rgba(25,24,22,.18); z-index: 30; }
+    .dlg { position: absolute; left: 50%; top: 92px; width: 440px; margin-left: -220px; border-radius: 16px; background: #fff; box-shadow: 0 24px 60px rgba(25,24,22,.25); padding: 20px 22px; z-index: 31; }
+    .dlg h3 { font-size: 16px; font-weight: 650; }
+    .dl { margin-top: 14px; font-size: 12px; font-weight: 600; color: #484845; }
+    .din { margin-top: 6px; height: 34px; border: 1px solid #e5e2e0; border-radius: 9px; display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 13px; color: #191816; position: relative; }
+    .din .ph { color: #93928f; position: absolute; left: 12px; }
+    .din .tv { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; }
+    .din.on { border-color: rgba(0,0,0,.3); box-shadow: 0 0 0 3px rgba(118,75,229,.14); }
+    .drow { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #3d3c39; }
+    .dfoot { margin-top: 20px; display: flex; justify-content: flex-end; gap: 8px; }
+    .dbtn { height: 34px; padding: 0 16px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 600; border: 1px solid #e5e2e0; color: #3d3c39; }
+    .dbtn.pri { background: #191816; color: #fff; border-color: #191816; }
+    /* composer model menu */
+    .mmenu { position: absolute; width: 280px; border-radius: 14px; background: #fff; border: 1px solid #e5e2e0; box-shadow: 0 16px 40px rgba(25,24,22,.16); padding: 6px; z-index: 30; }
+    .mm-h { font-size: 11.5px; font-weight: 600; color: #8b8984; padding: 6px 10px 4px; }
+    .mm-i { height: 38px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 9px; font-size: 13px; color: #191816; }
+    .mm-i .pv { margin-left: auto; font-size: 11px; color: #93928f; }
+    .mm-i .ck { color: #764be5; margin-left: 6px; opacity: 0; }
+    .mm-i[data-on="1"] { background: #f4f3f1; }
+    .mm-i[data-on="1"] .ck { opacity: 1; }
+  </style>
+  <!-- 05a Why I switched, part 1 (45 s): BYOK. VO: L1 0.6–7.3 · L2 7.65–13.55 · L3 13.9–16.9 · L4 17.25–19.65 · L5 20.0–24.3 · L6 24.5–30.4 · L7 30.6–36.9 · L8 37.25–43.95 -->
+  <div id="root" data-composition-id="s05a-byok" data-width="1920" data-height="1080" data-duration="45">
+    <div class="stage" id="s05a-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's05a-byok';
+      const stage = document.getElementById('s05a-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+
+        /* L1 + L2: back to the start — Grok Bot → Memoh, for two reasons (0–13.55) */
+        const P = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P);
+        const A = K.beat(P);
+        const why = K.hw(A.d, 'Why I switched', 170, 120, 56, 'v');
+        const gk = K.hw(A.d, 'Grok Bot', 230, 300, 110);
+        const gkb = D.box(A.sv, 196, 290, 520, 160);
+        const ar = D.arrow(A.sv, 770, 372, 1130, 372, -0.18, { strokeWidth: 4.5 });
+        const m = K.html('<img class="sticker" src="assets/img/logo-solid.png" style="left:1180px;top:262px;width:190px">'); A.d.appendChild(m);
+        const mm = K.hw(A.d, 'Memoh', 1400, 300, 110, 'v');
+        K.write(tl, why, 0.5, 0.7);
+        K.write(tl, gk, 1.4, 0.8); K.draw(tl, gkb, 1.8, 0.5);
+        K.draw(tl, ar, 3.6, 0.6);
+        tl.fromTo(m, { opacity: 0, scale: 0.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.55, ease: 'back.out(1.8)' }, 4.3);
+        K.write(tl, mm, 4.6, 0.7);
+        const n1 = [K.R(A.sv, 'circle', [470, 680, 110], { stroke: '#7c3aed', strokeWidth: 3.5 })], n2 = [K.R(A.sv, 'circle', [1110, 680, 110], { stroke: '#7c3aed', strokeWidth: 3.5 })];
+        const t1n = K.hw(A.d, '1', 470, 636, 70, 'v', 'transform:translateX(-50%)'), t2n = K.hw(A.d, '2', 1110, 636, 70, 'v', 'transform:translateX(-50%)');
+        const t1 = K.hw(A.d, 'BYOK', 560, 632, 96), t2 = K.hw(A.d, 'pricing', 1200, 632, 96);
+        K.draw(tl, n1, 10.6, 0.4); K.write(tl, t1n, 10.8, 0.3); K.write(tl, t1, 11.0, 0.6);
+        K.draw(tl, n2, 11.9, 0.4); K.write(tl, t2n, 12.1, 0.3); K.write(tl, t2, 12.3, 0.6);
+        tl.to(P, { opacity: 0, duration: 0.35 }, 13.6);
+
+        /* L3: bring your own key — Settings → Providers (13.6–17.0) */
+        const lg = (b) => K.brand(b, 18);
+        const card = (logo, name, conf, cls = '') => `<div class="pcard ${cls}"><span class="lg">${logo}</span><div><div class="nm">${name}</div><div class="st">${conf ? '<i class="g"></i>Configured' : 'Not configured'}</div></div></div>`;
+        const S = K.html('<div class="layer"></div>'); stage.appendChild(S);
+        S.innerHTML = `<div class="app">
+          <aside class="sb"><div class="traffic"><i></i><i></i><i></i></div><div class="sb-head" style="padding-left:84px"><span class="set-back">${K.icon('chevron-left', 14)}Back</span></div>
+            <div class="sb-body" style="padding:8px 10px">
+              <div class="grp">Personal</div>
+              <div class="set-item">${K.icon('user', 15)}Account</div><div class="set-item">${K.icon('sun', 15)}Appearance</div><div class="set-item">${K.icon('settings', 15)}Keyboard</div>
+              <div class="grp">Workspace</div>
+              <div class="set-item">${K.icon('bot', 15)}Bots</div><div class="set-item">${K.icon('monitor', 15)}Computers</div><div class="set-item" data-on="1">${K.icon('key-round', 15)}Providers</div>
+              <div class="set-item">${K.icon('globe', 15)}Web Search</div><div class="set-item">${K.icon('server', 15)}Network</div><div class="set-item">${K.icon('gauge', 15)}Usage</div>
+            </div></aside>
+          <section class="main"><div class="tabs" style="height:12px;border-bottom:0"></div>
+            <div style="position:relative;flex:1"><div class="spage">
+              <div class="sp-title">Providers</div><div class="sp-desc">Add a provider to connect a model service for your bots.</div>
+              <div class="sp-bar"><div class="sp-search">${K.icon('search', 14)}Search providers…</div><div class="sp-add">${K.icon('plus', 14, 2.2)}Add Provider</div></div>
+              <div class="sp-grp">Configured</div>
+              <div class="sp-grid g1">${card(lg('openai'), 'OpenAI', 1)}${card(lg('gemini'), 'Google', 1)}${card(lg('anthropic'), 'Anthropic', 1, 'newcard')}</div>
+              <div class="sp-grp">Other LLM providers</div>
+              <div class="sp-grid g2">${card(lg('anthropic'), 'Anthropic', 0, 'oldcard')}${card(lg('deepseek'), 'DeepSeek', 0)}${card('OR', 'OpenRouter', 0)}${card('Z', 'Z.AI', 0)}${card('C', 'Cerebras', 0)}${card('TA', 'Together AI', 0)}</div>
+            </div>
+            <div class="dlg-bg"></div>
+            <div class="dlg"><h3>Add Provider</h3>
+              <div class="dl">Preset</div><div class="din">${lg('anthropic')}<span>Anthropic</span><span class="grow"></span>${K.icon('chevron-down', 13)}</div>
+              <div class="dl">API Key</div><div class="din key"><span class="ph">Enter API key</span><span class="tv">sk-ant-••••••••••••••••••••••</span></div>
+              <div class="dl">Base URL</div><div class="din"><span style="color:#6a6965">https://api.anthropic.com</span></div>
+              <div class="drow"><span>Auto Import Models</span><span class="switch" data-on="1"></span></div>
+              <div class="dfoot"><span class="dbtn">Cancel</span><span class="dbtn pri addb">Add</span></div>
+            </div></div>
+          </section></div>`;
+        const appS = K.q(S, '.app');
+        K.camSet(appS, 1.5);
+        const newcard = K.q(S, '.newcard'), oldcard = K.q(S, '.oldcard');
+        const addPos = K.pos(K.q(S, '.sp-add'), appS), keyPos = K.pos(K.q(S, '.din.key'), appS), addB = K.pos(K.q(S, '.addb'), appS);
+        tl.set([K.q(S, '.dlg-bg'), K.q(S, '.dlg')], { opacity: 0 }, 0);
+        tl.set(newcard, { opacity: 0 }, 0);
+        tl.set(K.q(S, '.key .tv'), { opacity: 0 }, 0);
+        tl.fromTo(S, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 13.6);
+        const cur = K.cursor(appS);
+        K.curAt(cur, addPos.cx - 160, addPos.cy + 130); gsap.set(cur, { scale: 0.85 });
+        tl.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 13.9);
+        K.curTo(tl, cur, addPos.cx - 4, addPos.cy - 2, 14.0, 0.5);
+        K.click(tl, cur, addPos.cx - 4, addPos.cy - 2, 14.55);
+        tl.fromTo(K.q(S, '.dlg-bg'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 14.6);
+        tl.fromTo(K.q(S, '.dlg'), { opacity: 0, y: 12, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: 'power2.out' }, 14.6);
+        K.camTo(tl, appS, 2.05, keyPos.cx, keyPos.cy + 40, 14.7, 0.7);
+        K.curTo(tl, cur, keyPos.cx - 60, keyPos.cy, 14.9, 0.4);
+        K.click(tl, cur, keyPos.cx - 60, keyPos.cy, 15.3);
+        tl.set(K.q(S, '.din.key'), { attr: { class: 'din key on' } }, 15.32);
+        tl.set(K.q(S, '.key .ph'), { opacity: 0 }, 15.55);
+        tl.fromTo(K.q(S, '.key .tv'), { opacity: 0 }, { opacity: 1, duration: 0.08 }, 15.55);
+        tl.fromTo(K.q(S, '.key'), { backgroundColor: 'rgba(118,75,229,0.14)' }, { backgroundColor: 'rgba(118,75,229,0)', duration: 0.5 }, 15.55);
+        K.curTo(tl, cur, addB.cx - 2, addB.cy - 2, 15.9, 0.45);
+        K.click(tl, cur, addB.cx - 2, addB.cy - 2, 16.4);
+        tl.to([K.q(S, '.dlg'), K.q(S, '.dlg-bg')], { opacity: 0, duration: 0.2 }, 16.45);
+        tl.to(cur, { opacity: 0, duration: 0.2 }, 16.5);
+        K.camTo(tl, appS, 1.5, 640, 360, 16.45, 0.6);
+        const toast = K.html(K.toast('Provider saved')); appS.appendChild(toast); gsap.set(toast, { left: 1060, top: 650 });
+        K.in(tl, toast, 16.6, 0.25, 10); tl.to(toast, { opacity: 0, duration: 0.3 }, 19.0);
+        tl.to(oldcard, { opacity: 0.25, duration: 0.3 }, 16.6);
+        tl.fromTo(newcard, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 16.7);
+        tl.to(S, { opacity: 0, duration: 0.3 }, 17.3);
+
+        /* L4–L7: a different model per task (17.3–37.0) */
+        const L = K.html('<div class="layer"></div>'); stage.appendChild(L);
+        L.innerHTML = K.app({
+          bot: 'Ops Desk', initials: 'OD', color: '#059669', view: 'chat',
+          sidebar: K.sessions([['Today', [['New Session', '', 1], ['Video script draft', '10:05'], ['Refactor listener.py', '09:30']]], ['Schedules', [['Fare check', ''], ['News listener', '']]]]),
+          tabs: K.tabs([['New Session', 'message-circle', 1]]),
+          chat: K.chat({ welcome: 'What are we working on today?', modelIcon: K.brand('anthropic', 13), model: 'Claude Sonnet' }),
+        });
+        const app = K.q(L, '.app'), comp = K.q(L, '.composer'), cw = K.q(L, '.composer-wrap');
+        K.camSet(app, 1.5);
+        gsap.set(cw, { position: 'absolute', left: 0, right: 0, top: 236 });
+        const mp = K.pos(K.q(comp, '.c-model'), app);
+        const items = [['anthropic', 'Claude Opus', 'Anthropic'], ['anthropic', 'Claude Sonnet', 'Anthropic'], ['gemini', 'Gemini Pro', 'Google'], ['gemini', 'Gemini Flash', 'Google'], ['deepseek', 'DeepSeek Chat', 'DeepSeek']];
+        const menu = K.html(`<div class="mmenu"><div class="mm-h">Model</div>${items.map(([b, n, p], i) => `<div class="mm-i m${i}" data-on="${i === 1 ? 1 : 0}">${K.brand(b, 16)}<span>${n}</span><span class="pv">${p}</span><span class="ck">${K.icon('check', 14, 2.6)}</span></div>`).join('')}</div>`);
+        app.appendChild(menu);
+        const menuH = 6 + 26 + 38 * items.length + 6;
+        const mtop = mp.y + mp.h + 8;
+        gsap.set(menu, { left: mp.x - 6, top: mtop });
+        tl.fromTo(L, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 17.3);
+        tl.set(menu, { opacity: 0 }, 0);
+        const cur2 = K.cursor(app);
+        K.curAt(cur2, mp.cx + 120, mp.cy + 60); gsap.set(cur2, { scale: 0.85 });
+        tl.fromTo(cur2, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 17.6);
+        K.curTo(tl, cur2, mp.cx, mp.cy - 2, 17.7, 0.5);
+        K.click(tl, cur2, mp.cx, mp.cy - 2, 18.25);
+        tl.fromTo(menu, { opacity: 0, y: -8 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' }, 18.3);
+        tl.to(cur2, { opacity: 0, duration: 0.2 }, 18.7);
+        K.camTo(tl, app, 1.9, 763, mtop + menuH / 2 - 30, 18.5, 0.9);
+        // hand-written task → model notes, right of the menu (app coordinates)
+        const an = K.beat(app); an.d.style.zIndex = 41;
+        const rowY = (i) => mtop + 6 + 26 + 38 * i + 19;
+        const nx = mp.x + 310;
+        const notes = [
+          { y: rowY(0) - 8, t: 'backend scripts, complex logic', to: 0, at: 20.1 },
+          { y: rowY(2) + 4, t: 'writing (yes, this script)', to: 2, at: 24.6 },
+          { y: rowY(3) + 52, t: 'flight checks, news filtering', to: 3, at: 30.7 },
+        ];
+        notes.forEach((n, i) => {
+          const el = K.hw(an.d, n.t, nx + 30, n.y - 14, 22, i === 2 ? '' : '');
+          const a = D.arrow(an.sv, nx + 24, n.y, mp.x + 270, rowY(n.to), 0.2, { strokeWidth: 2.2, head: 10, stroke: '#7c3aed' });
+          K.write(tl, el, n.at, 0.9); K.draw(tl, a, n.at + 0.7, 0.4);
+          K.set(tl, K.qa(menu, '.mm-i'), { 'data-on': 0 }, n.at + 1.2);
+          K.set(tl, K.q(menu, '.m' + n.to), { 'data-on': 1 }, n.at + 1.2);
+        });
+        const light = K.hw(an.d, 'a lightweight model is plenty', nx + 30, rowY(3) + 80, 20, 'v l');
+        K.write(tl, light, 33.4, 1.0);
+        tl.to(L, { opacity: 0, duration: 0.35 }, 37.0);
+
+        /* L8: your keys, any model, no lock-in (37.0–45) */
+        const P2 = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P2);
+        tl.fromTo(P2, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 37.0);
+        const B = K.beat(P2);
+        const ring = [K.R(B.sv, 'circle', [960, 215, 150], { strokeWidth: 5 })];
+        const keys = ['openai', 'anthropic', 'gemini', 'deepseek'];
+        const kx = [690, 870, 1050, 1230];
+        const keyNodes = [], keyLogos = [];
+        keys.forEach((b, i) => {
+          const x = kx[i];
+          keyNodes.push([K.R(B.sv, 'line', [960, 290, x, 385], { strokeWidth: 2.6 }), K.R(B.sv, 'circle', [x, 435, 104], { fill: '#fff', fillStyle: 'solid', strokeWidth: 3 }),
+            K.R(B.sv, 'path', [`M${x} 487 V635 M${x} 591 H${x + 22} M${x} 617 H${x + 16}`], { strokeWidth: 4 })]);
+          const lgEl = K.html(`<div style="position:absolute;left:${x - 22}px;top:413px;width:44px;height:44px;color:#191816">${K.brand(b, 44)}</div>`); B.d.appendChild(lgEl); keyLogos.push(lgEl);
+        });
+        const nl = K.hw(B.d, 'your own keys, a different model per task', 960, 700, 56, '', 'transform:translateX(-50%)');
+        const lk = K.hw(B.d, 'no vendor lock-in', 960, 785, 72, 'v', 'transform:translateX(-50%)');
+        K.draw(tl, ring, 37.3, 0.5);
+        keyNodes.forEach((k, i) => { K.draw(tl, k, 37.6 + i * 0.3, 0.45, 0.05); K.fade(tl, keyLogos[i], 37.9 + i * 0.3, 0.3); });
+        K.write(tl, nl, 39.1, 1.3); K.write(tl, lk, 41.0, 1.0);
+        K.draw(tl, D.underline(B.sv, 700, 870, 520), 42.0, 0.5);
+        tl.to({}, { duration: 0.01 }, 44.99);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

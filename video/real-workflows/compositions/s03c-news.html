@@ -1,0 +1,143 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+    .fview.wrap .ln { white-space: pre-wrap; word-break: break-all; }
+    .fview.wrap .ln > span:last-child { flex: 1; min-width: 0; }
+    .unit { position: absolute; width: 170px; height: 150px; }
+    .unit .hw { left: 0; right: 0; top: 118px; text-align: center; }
+  </style>
+  <!-- 03c Case 2, part 3 (21 s). VO: L12 0.4–8.2 · L13 8.55–15.25 · L14 15.4–19.7 -->
+  <div id="root" data-composition-id="s03c-news" data-width="1920" data-height="1080" data-duration="21">
+    <div class="stage" id="s03c-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's03c-news';
+      const stage = document.getElementById('s03c-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+        const rows = [
+          [0, 'dir', 'data'], [1, 'dirc', 'downloads'], [1, 'dirc', 'notes'], [1, 'dir', 'news-bot'], [2, 'dirc', 'memories'], [2, 'dirc', 'scripts'],
+          [2, 'dir', 'signals'], [3, 'json', '2026-12-10.jsonl', '1.1 KB'], [3, 'json', '2026-12-11.jsonl', '0.9 KB'], [3, 'json', '2026-12-12.jsonl', '0.6 KB', 'sNew'], [2, 'code', 'config.yaml', '0.6 KB'],
+        ];
+        const term = [
+          '<span class="p">$</span> tail -f news-bot/logs/listener.log',
+          '<span class="d">[01:59:05]</span> poll ok · 12 headlines · top score 44',
+          '<span class="d">[01:59:35]</span> poll ok · 9 headlines · top score 38',
+          '<span class="d">[02:00:05]</span> poll ok · 14 headlines · top score 51',
+          '<span class="d">[02:00:35]</span> poll ok · 7 headlines · top score 29',
+          '<span class="d">[02:01:05]</span> <span class="y">⚑ 82 A bullish</span> <span class="w">Iran says oil tanker hit a sea mine…</span>',
+          '<span class="d">[02:01:05]</span> <span class="g">→ telegram sent</span>',
+          '<span class="d">[02:01:05]</span> <span class="g">→ archived news-bot/signals/2026-12-12.jsonl</span>',
+          '<span class="d">[02:01:35]</span> poll ok · 11 headlines · top score 33',
+        ];
+        const j = (o) => '{' + Object.entries(o).map(([k, v]) => `<span class="k">"${k}"</span>:` + (typeof v === 'number' ? `<span class="n">${v}</span>` : Array.isArray(v) ? '[' + v.map((x) => `<span class="s">"${x}"</span>`).join(',') + ']' : `<span class="s">"${v}"</span>`)).join(',') + '}';
+        const recs = [
+          j({ ts: '2026-12-12T01:12:40', score: 80, grade: 'A', bias: 'bearish', source: 'MKTNews', tickers: ['QQQ'], headline: 'Big-tech earnings miss on cloud growth' }),
+          j({ ts: '2026-12-12T01:40:02', score: 81, grade: 'A', bias: 'bearish', source: 'MKTNews', tickers: ['BTC'], headline: 'Fed officials signal a slower pace of rate cuts' }),
+          j({ ts: '2026-12-12T02:01:05', score: 82, grade: 'A', bias: 'bullish', source: 'MKTNews', tickers: ['CL', 'XYZ-CL', 'BTC'], headline: 'Iran says oil tanker hit a sea mine and caught fire south of Strait of Hormuz' }),
+        ];
+        const fview = `<div class="fhead">${K.icon('file-json', 14)}<span>news-bot/signals/2026-12-12.jsonl</span><span class="grow"></span><span style="color:#8b8984">JSONL</span></div>
+          <div class="fview wrap" style="padding-top:8px">${recs.map((r, i) => `<div class="ln rec${i}" style="padding-bottom:6px"><span class="no">${i + 1}</span><span>${r}</span></div>`).join('')}</div>`;
+        const wsBody = `<div class="vT" style="position:absolute;inset:0;display:flex;flex-direction:column"><div class="term">${term.map((l, i) => `<div class="tl t${i}">${l}</div>`).join('')}</div></div>
+          <div class="vF" style="position:absolute;inset:0;display:flex;flex-direction:column;background:#fff">${fview}</div>`;
+
+        const L = K.html('<div class="layer"></div>'); stage.appendChild(L);
+        L.innerHTML = K.app({
+          bot: 'News Desk', initials: 'ND', color: '#d97706', view: 'files',
+          sidebar: K.tree(rows),
+          tabs: K.tabs([['Start the news listener', 'message-circle', 1]]),
+          chat: K.chat({ msgs: K.tool('Run in background', '<code>python news-bot/scripts/listener.py</code>', 'q4') +
+            K.bot('<p>Read your scripts and notes, so your rules carry over: <b>CL and BTC only</b>, alerts at 8+ (80+ on the feed’s 0–100 score).</p><p>The listener now polls every 30 s in the background, restarts itself if it crashes, and archives each signal to <code>news-bot/signals/</code>.</p>') }),
+          ws: K.ws([['listener.log', 'square-terminal', 1], ['2026-12-12.jsonl', 'file-json', 0]], wsBody),
+        });
+        const app = K.q(L, '.app');
+        K.camSet(app, 1.5);
+        gsap.set(K.q(L, '.q4 .spin'), { opacity: 0 });
+        gsap.set(K.q(L, '.q4 .done'), { opacity: 1 });
+        const wsTabs = K.qa(L, '.ws-tab');
+        const sNew = K.q(L, '.sNew');
+
+        /* L12: the listener fires, the signal lands in the file system (0.4–8.2) */
+        tl.set(K.q(L, '.vF'), { opacity: 0 }, 0);
+        tl.set(sNew, { opacity: 0 }, 0);
+        const tls = K.qa(L, '.tl');
+        tls.forEach((l, i) => tl.fromTo(l, { opacity: 0 }, { opacity: 1, duration: 0.06 }, i < 5 ? 0.05 + i * 0.05 : 1.6 + (i - 5) * 0.45));
+        tl.fromTo(K.q(L, '.t5'), { backgroundColor: 'rgba(180,83,9,0.14)' }, { backgroundColor: 'rgba(180,83,9,0)', duration: 1.6 }, 1.7);
+        // the new file appears in the tree
+        tl.fromTo(sNew, { opacity: 0, backgroundColor: 'rgba(118,75,229,0.18)' }, { opacity: 1, duration: 0.25 }, 2.75);
+        tl.to(sNew, { backgroundColor: 'rgba(118,75,229,0)', duration: 1.2 }, 3.2);
+        // the phone gets the alert
+        const ph = K.html(K.phone({ name: 'News Desk', initials: 'ND', color: '#d97706', time: '02:01', msgs: K.tgNews('02:01') }));
+        stage.appendChild(ph);
+        gsap.set(ph, { x: 1980, y: 70, scale: 1.1, transformOrigin: '0 0' });
+        tl.fromTo(ph, { x: 1980 }, { x: 1440, duration: 0.55, ease: 'power3.out' }, 2.2);
+        tl.fromTo(K.qa(ph, '.tg-msg, .tg-kb'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12, ease: 'back.out(1.4)' }, 2.6);
+        tl.to(ph, { x: 1980, duration: 0.45, ease: 'power2.in' }, 4.6);
+        // open the archived file
+        const cur = K.cursor(app);
+        const nf = K.pos(sNew, app);
+        K.curAt(cur, nf.cx + 120, nf.cy + 120); gsap.set(cur, { scale: 0.9 });
+        tl.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.7);
+        K.curTo(tl, cur, nf.x + 60, nf.cy - 2, 4.75, 0.55);
+        K.click(tl, cur, nf.x + 60, nf.cy - 2, 5.35);
+        K.set(tl, sNew, { 'data-on': 1 }, 5.37);
+        K.set(tl, wsTabs[0], { 'data-on': 0 }, 5.4); K.set(tl, wsTabs[1], { 'data-on': 1 }, 5.4);
+        tl.fromTo(K.q(L, '.vF'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.4);
+        tl.to(cur, { opacity: 0, duration: 0.2 }, 5.8);
+        const rec2 = K.q(L, '.rec2');
+        tl.fromTo(rec2, { backgroundColor: 'rgba(118,75,229,0.16)' }, { backgroundColor: 'rgba(118,75,229,0.06)', duration: 1.4 }, 5.6);
+        const rp = K.pos(rec2, app);
+        K.camTo(tl, app, 1.95, rp.cx - 60, rp.cy - 40, 5.6, 1.0);
+        const an = K.beat(app); an.d.style.zIndex = 40;
+        const ul = D.underline(an.sv, rp.x + 40, rp.y + rp.h + 2, rp.w - 70, { strokeWidth: 3 });
+        const lab = K.hw(an.d, 'every signal, kept for review', rp.x + 40, rp.y + rp.h + 10, 24, 'v');
+        K.draw(tl, ul, 6.4, 0.5); K.write(tl, lab, 6.7, 0.9);
+
+        /* L13 + L14: bring your memories from other agents (8.55–19.7), hand-drawn */
+        const P = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P);
+        tl.fromTo(P, { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.3);
+        const s = K.svg(P);
+        const wA = D.window(s, 150, 170, 440, 300), wB = D.window(s, 150, 590, 440, 300);
+        const lA = K.hw(P, 'another agent', 370, 112, 40, 'm', 'transform:translateX(-50%)');
+        const lB = K.hw(P, 'another agent', 370, 532, 40, 'm', 'transform:translateX(-50%)');
+        K.draw(tl, wA, 8.7, 0.5, 0.04); K.write(tl, lA, 8.9, 0.5);
+        K.draw(tl, wB, 9.5, 0.5, 0.04); K.write(tl, lB, 9.7, 0.5);
+        const mk = (x, y, name, t) => {
+          const u = K.html(`<div class="unit" style="left:${x}px;top:${y}px"></div>`); P.appendChild(u);
+          const us = K.svg(u, 170, 150);
+          K.draw(tl, D.file(us, 46, 4, 78, 100, 3), t, 0.4, 0.03);
+          K.write(tl, K.hw(u, name, 0, 112, 25, 'l'), t + 0.2, 0.4);
+          return u;
+        };
+        const files = [mk(200, 230, 'memory.md', 9.2), mk(380, 230, 'chats.json', 9.45), mk(200, 650, 'notes.md', 10.0), mk(380, 650, 'scripts/', 10.25)];
+        const fold = D.folder(s, 1080, 290, 640, 450, { fill: '#ede7fb', fillStyle: 'hachure', hachureGap: 14, fillWeight: 1.3 });
+        const fl = K.hw(P, 'Memoh’s file system', 1400, 760, 50, 'v', 'transform:translateX(-50%)');
+        const m = K.html('<img class="sticker" src="assets/img/logo-solid.png" style="left:1560px;top:170px;width:190px">'); P.appendChild(m);
+        const aA = D.arrow(s, 620, 330, 1050, 430, -0.12, { strokeWidth: 3.5 }), aB = D.arrow(s, 620, 740, 1050, 600, 0.12, { strokeWidth: 3.5 });
+        K.draw(tl, fold, 11.0, 0.7); K.write(tl, fl, 11.5, 0.7);
+        tl.fromTo(m, { opacity: 0, y: 30, rotation: -12 }, { opacity: 1, y: 0, rotation: 6, duration: 0.5, ease: 'back.out(2)' }, 11.9);
+        K.draw(tl, aA, 12.2, 0.5); K.draw(tl, aB, 12.4, 0.5);
+        const slots = [[1170, 380], [1330, 380], [1490, 380], [1250, 550]];
+        files.forEach((u, i) => {
+          const x0 = parseFloat(u.style.left), y0 = parseFloat(u.style.top);
+          tl.fromTo(u, { x: 0, y: 0, rotation: 0 }, { x: slots[i][0] - x0, y: slots[i][1] - y0, rotation: (i % 2 ? 4 : -4), duration: 0.75, ease: 'power2.inOut' }, 13.0 + i * 0.3);
+        });
+        const p1 = K.hw(P, 'portable', 1170, 832, 52, 'g'), p2 = K.hw(P, 'ready to use', 1440, 832, 52, 'g');
+        const c1 = D.check(s, 1110, 840, 44), c2 = D.check(s, 1380, 840, 44);
+        K.draw(tl, c1, 15.5, 0.35); K.write(tl, p1, 15.6, 0.6);
+        K.draw(tl, c2, 16.9, 0.35); K.write(tl, p2, 17.0, 0.7);
+        tl.to({}, { duration: 0.01 }, 20.99);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

@@ -1,0 +1,161 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <script src="assets/js/prompts.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+    .card-old { position: absolute; left: 820px; top: 250px; width: 680px; height: 540px; border-radius: 10px; overflow: hidden;
+                background: #f8f5ee url('assets/img/paper.jpg') center / cover; box-shadow: 0 24px 60px rgba(25,24,22,.22), 0 0 0 1px rgba(0,0,0,.06); }
+    .unit { position: absolute; width: 200px; height: 170px; }
+    .unit .hw { left: 0; right: 0; top: 136px; text-align: center; }
+  </style>
+  <!-- 03b Case 2, part 2 (28.5 s): File System. VO: L8 0.4–4.7 · L9 5.05–8.95 · L10 9.3–18.3 · L11 18.65–24.15 -->
+  <div id="root" data-composition-id="s03b-news" data-width="1920" data-height="1080" data-duration="28.5">
+    <div class="stage" id="s03b-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's03b-news';
+      const stage = document.getElementById('s03b-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+        const plain = PROMPTS.news.replace(/<[^>]+>/g, '');
+        const rows = [
+          [0, 'dir', 'data', '', 'r0'], [1, 'dirc', 'downloads', '', 'r1'], [1, 'dirc', 'notes', '', 'r2'],
+          [1, 'dir', 'news-bot', '', 'nb n0'], [2, 'dir', 'scripts', '', 'nb n1'], [3, 'code', 'listener.py', '4.2 KB', 'nb f0'], [3, 'code', 'scorer.py', '2.8 KB', 'nb f1'],
+          [2, 'code', 'config.yaml', '0.6 KB', 'nb f2'], [2, 'dir', 'memories', '', 'nb n2'], [3, 'file', 'trading-preferences.md', '1.9 KB', 'nb f3'], [3, 'json', 'chat-history.json', '212 KB', 'nb f4'],
+        ];
+
+        /* the app: News Desk, Files view */
+        const L = K.html('<div class="layer"></div>'); stage.appendChild(L);
+        L.innerHTML = K.app({
+          bot: 'News Desk', initials: 'ND', color: '#d97706', view: 'files',
+          sidebar: `<div class="pnl pS">${K.sessions([['Today', [['New Session', '', 1]]], ['Yesterday', [['Backtest notes', ''], ['Signal review', '']]]])}</div><div class="pnl pF">${K.tree(rows)}</div>`,
+          tabs: K.tabs([['New Session', 'message-circle', 1]]),
+          chat: K.chat({ welcome: 'What are we working on today?', value: PROMPTS.news,
+            msgs: K.user(plain, 'mu') + K.tool('Read', 'news-bot/scripts/listener.py', 'q0') + K.tool('Read', 'news-bot/scripts/scorer.py', 'q1') + K.tool('Read', 'news-bot/memories/trading-preferences.md', 'q2') +
+              K.tool('Read', 'news-bot/memories/chat-history.json', 'q3') + K.tool('Run in background', '<code>python news-bot/scripts/listener.py</code>', 'q4') +
+              K.bot('<p>Read your scripts and notes, so your rules carry over: <b>CL and BTC only</b>, alerts at 8+ (80+ on the feed’s 0–100 score).</p><p>The listener now polls every 30 s in the background, restarts itself if it crashes, and archives each signal to <code>news-bot/signals/</code>.</p>', 'mb') }),
+        });
+        const app = K.q(L, '.app'), chat = K.q(L, '.chat'), cw = K.q(L, '.composer-wrap'), comp = K.q(L, '.composer'), val = K.q(comp, '.c-val');
+        K.camSet(app, 1.5);
+        gsap.set(cw, { position: 'absolute', left: 0, right: 0, top: 236 });
+        // measure everything while the final layout is in place
+        const rowEls = K.qa(L, '.tr');
+        const rowPos = rowEls.map((r) => K.pos(r, app));
+        const nbRow = K.q(L, '.n0'); nbRow.insertAdjacentHTML('beforeend', '<span class="badge-new">new</span>');
+        const navChat = K.q(L, '[data-nav="chat"]'), navFiles = K.q(L, '[data-nav="files"]');
+        navChat.setAttribute('data-on', 1); navFiles.setAttribute('data-on', 0);
+        const navF0 = K.pos(navFiles, app);
+        navChat.setAttribute('data-on', 0); navFiles.setAttribute('data-on', 1);
+        const navF = K.pos(navFiles, app);
+        val.style.display = 'block'; const cpBig = K.pos(comp, app); const bigH = cw.offsetHeight; const sb = K.pos(K.q(comp, '.c-send'), app);
+        val.style.display = 'none'; const smallH = cw.offsetHeight; const chatH = chat.offsetHeight;
+        // start state: Chat view, empty tree for the imported folder
+        K.set(tl, K.q(L, '[data-nav="files"]'), { 'data-on': 0 }, 0);
+        K.set(tl, K.q(L, '[data-nav="chat"]'), { 'data-on': 1 }, 0);
+        tl.set(K.q(L, '.pF'), { opacity: 0 }, 0);
+        tl.set(K.qa(L, '.nb'), { opacity: 0 }, 0);
+        tl.fromTo(L, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0);
+
+        /* L8: open Files (0.4–4.7) */
+        const cur = K.cursor(app);
+        K.curAt(cur, 520, 380); gsap.set(cur, { scale: 0.9 });
+        tl.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.5);
+        K.curTo(tl, cur, navF0.cx - 2, navF0.cy - 2, 0.6, 0.6);
+        K.click(tl, cur, navF0.cx - 2, navF0.cy - 2, 1.25);
+        K.set(tl, K.q(L, '[data-nav="chat"]'), { 'data-on': 0 }, 1.27);
+        K.set(tl, K.q(L, '[data-nav="files"]'), { 'data-on': 1 }, 1.27);
+        tl.to(K.q(L, '.pS'), { opacity: 0, duration: 0.12 }, 1.27);
+        tl.fromTo(K.q(L, '.pF'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 1.32);
+        tl.to(cur, { opacity: 0, duration: 0.2 }, 1.8);
+        // annotation in stage space, over the full shot
+        const an = K.beat(stage); an.d.style.zIndex = 30;
+        const fs = K.FULL.scale, [nfx, nfy] = K.full(navF.cx, navF.cy);
+        const loop = D.loop(an.sv, nfx, nfy, navF.w * fs / 2 + 14, 28, { strokeWidth: 3.5 });
+        const fsL = K.hw(an.d, 'Memoh’s File System', 410, 108, 52, 'v');
+        const fsA = D.arrow(an.sv, 400, 150, K.full(navF.x + navF.w, 0)[0] + 26, nfy + 6, 0.25, { stroke: '#7c3aed', strokeWidth: 3 });
+        K.draw(tl, loop, 2.0, 0.5); K.write(tl, fsL, 2.3, 0.8); K.draw(tl, fsA, 3.0, 0.4);
+        tl.to(an.d, { opacity: 0, duration: 0.3 }, 4.8);
+
+        /* L9: the old agent's files, on paper (5.05–8.95) */
+        const card = K.html('<div class="card-old"></div>'); stage.appendChild(card);
+        const cs = K.svg(card, 680, 540);
+        const ttl = K.hw(card, 'from my old agent', 40, 22, 46);
+        const ul = D.underline(cs, 40, 84, 360, { strokeWidth: 4 });
+        const gS = K.hw(card, 'scripts', 40, 112, 30, 'l m'), gM = K.hw(card, 'memories', 40, 322, 30, 'l m');
+        tl.fromTo(card, { opacity: 0, y: 60, rotation: 3 }, { opacity: 1, y: 0, rotation: -1.5, duration: 0.55, ease: 'power3.out' }, 5.1);
+        K.write(tl, ttl, 5.5, 0.7); K.draw(tl, ul, 6.1, 0.35); K.write(tl, gS, 6.3, 0.4); K.write(tl, gM, 7.6, 0.4);
+        const names = ['listener.py', 'scorer.py', 'config.yaml', 'trading-preferences.md', 'chat-history.json'];
+        const kinds = ['code', 'code', 'code', 'md', 'json'];
+        const cardXY = [[870, 395], [1080, 395], [1290, 395], [880, 605], [1150, 605]];
+        const units = names.map((nm, i) => {
+          const u = K.html(`<div class="unit" style="left:${cardXY[i][0]}px;top:${cardXY[i][1]}px;z-index:35"></div>`); stage.appendChild(u);
+          const us = K.svg(u, 200, 170);
+          const f = D.file(us, 54, 6, 92, 116, 3, kinds[i] === 'json' ? { fill: '#ede7fb', fillStyle: 'hachure', hachureGap: 10, fillWeight: 1.4 } : {});
+          const lab = K.hw(u, nm, 0, 132, nm.length > 18 ? 22 : 26, 'l');
+          K.draw(tl, f, 6.5 + i * 0.32, 0.4, 0.03); K.write(tl, lab, 6.75 + i * 0.32, 0.4);
+          return u;
+        });
+
+        /* L10: import into Memoh's file system (9.3–18.3) */
+        const target = { f0: 5, f1: 6, f2: 7, f3: 9, f4: 10 };
+        const folderRows = { n0: 3, n1: 4, n2: 8 };
+        const reveal = (idx, t) => {
+          const r = rowEls[idx];
+          tl.fromTo(r, { opacity: 0, backgroundColor: 'rgba(118,75,229,0.16)' }, { opacity: 1, duration: 0.2 }, t);
+          tl.to(r, { backgroundColor: 'rgba(118,75,229,0)', duration: 0.9 }, t + 0.3);
+        };
+        const flyT = [10.4, 10.9, 11.4, 13.4, 13.9];
+        reveal(folderRows.n0, 10.0); reveal(folderRows.n1, 10.15); reveal(folderRows.n2, 13.0);
+        units.forEach((u, i) => {
+          const rp = rowPos[target['f' + i]];
+          const ux = cardXY[i][0] + 100, uy = cardXY[i][1] + 64;
+          const [tx, ty] = K.full(rp.x + 70, rp.cy);
+          tl.to(u, { x: tx - ux, y: ty - uy, scale: 0.16, opacity: 0, duration: 0.65, ease: 'power2.in', transformOrigin: '100px 64px' }, flyT[i]);
+          reveal(target['f' + i], flyT[i] + 0.55);
+        });
+        tl.to(card, { opacity: 0, y: 30, duration: 0.45, ease: 'power2.in' }, 15.0);
+        const toast = K.html(K.toast('Folder uploaded')); app.appendChild(toast);
+        gsap.set(toast, { left: 1040, top: 640 });
+        K.in(tl, toast, 15.1, 0.3, 10); tl.to(toast, { opacity: 0, duration: 0.3 }, 17.5);
+        // a loop around the imported folder, with a note under the tree
+        const an2 = K.beat(stage); an2.d.style.zIndex = 30;
+        const r3 = rowPos[3], r10 = rowPos[10];
+        const [lx, ly] = K.full(r3.x + r3.w / 2, (r3.y + r10.y + r10.h) / 2);
+        const br = D.loop(an2.sv, lx, ly, (r3.w / 2 + 4) * fs, ((r10.y + r10.h - r3.y) / 2 + 4) * fs, { strokeWidth: 3.5, roughness: 1.6 });
+        const brL = K.hw(an2.d, 'imported as-is', lx, K.full(0, r10.y + r10.h + 18)[1], 40, 'v', 'transform:translateX(-50%)');
+        K.draw(tl, br, 15.6, 0.6); K.write(tl, brL, 16.0, 0.8);
+        tl.to(an2.d, { opacity: 0, duration: 0.3 }, 17.6);
+
+        /* L11: paste the prompt, send, Memoh reads the files and takes over (17.6–28.5) */
+        K.camTo(tl, app, 1.9, cpBig.cx, cpBig.cy + 10, 17.6, 0.8);
+        K.paste(tl, comp, 18.2);
+        const hl = (sel, t) => tl.fromTo(K.q(comp, sel), { backgroundColor: 'rgba(118,75,229,0)', color: '#191816' }, { backgroundColor: 'rgba(118,75,229,0.16)', color: '#3b1a86', duration: 0.3 }, t);
+        hl('.hA', 18.7); hl('.hB', 19.4); hl('.hC', 20.1); hl('.hD', 20.8); hl('.hE', 21.4);
+        const cur2 = K.cursor(app);
+        K.curAt(cur2, sb.cx - 150, sb.cy + 90); gsap.set(cur2, { scale: 0.8 });
+        tl.fromTo(cur2, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 21.3);
+        K.curTo(tl, cur2, sb.cx - 4, sb.cy - 2, 21.4, 0.55);
+        K.click(tl, cur2, sb.cx - 4, sb.cy - 2, 22.0);
+        K.send(tl, comp, 22.05);
+        tl.to(K.q(chat, '.welcome'), { opacity: 0, duration: 0.25 }, 22.1);
+        tl.to(cw, { y: chatH - smallH - 236, duration: 0.5, ease: 'power3.inOut' }, 22.2);
+        K.camTo(tl, app, 1.5, 640, 360, 22.15, 0.8);
+        tl.to(cur2, { opacity: 0, duration: 0.2 }, 22.3);
+        K.in(tl, K.q(L, '.mu'), 22.4, 0.35, 16);
+        ['q0', 'q1', 'q2', 'q3'].forEach((c, i) => K.toolRun(tl, K.q(L, '.' + c), 22.95 + i * 0.38, 0.3));
+        K.toolRun(tl, K.q(L, '.q4'), 24.5, 0.8);
+        K.stream(tl, K.q(L, '.mb'), 25.45, 20);
+        tl.to({}, { duration: 0.01 }, 28.49);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

@@ -1,0 +1,85 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+  </style>
+  <!-- 04c Case 3, part 3 (22.5 s): privacy, hand-drawn. VO: L11 0.4–6.7 · L12 7.05–10.15 · L13 10.5–17.6 · L14 17.95–21.05 -->
+  <div id="root" data-composition-id="s04c-privacy" data-width="1920" data-height="1080" data-duration="22.5">
+    <div class="stage" id="s04c-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's04c-privacy';
+      const stage = document.getElementById('s04c-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+        const P = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P);
+        tl.fromTo(P, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0);
+
+        /* L11 + L12: privacy → a dedicated, isolated computer (0.4–10.15) */
+        const A = K.beat(P);
+        const q = K.hw(A.d, 'privacy?', 960, 90, 120, '', 'transform:translateX(-50%)');
+        K.write(tl, q, 0.5, 0.9);
+        const mon = D.monitor(A.sv, 760, 330, 400);
+        const masc = K.html('<img class="sticker" src="assets/img/logo-solid.png" style="left:900px;top:380px;width:120px">'); A.d.appendChild(masc);
+        const lk = D.lock(A.sv, 1110, 340, 64);
+        const lab = K.hw(A.d, 'a dedicated cloud computer', 960, 640, 52, 'v', 'transform:translateX(-50%)');
+        K.draw(tl, mon, 3.5, 0.6, 0.05);
+        tl.fromTo(masc, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, 3.9);
+        K.draw(tl, lk, 4.3, 0.5, 0.08); K.write(tl, lab, 4.6, 1.0);
+        // isolation: neighbours behind walls
+        const nb1 = D.monitor(A.sv, 200, 380, 300, { stroke: '#9a978f', strokeWidth: 2.6 }), nb2 = D.monitor(A.sv, 1420, 380, 300, { stroke: '#9a978f', strokeWidth: 2.6 });
+        const wall1 = [K.R(A.sv, 'rectangle', [620, 300, 46, 420], { fill: '#d6d3ce', fillStyle: 'cross-hatch', hachureGap: 10, strokeWidth: 2.6 })];
+        const wall2 = [K.R(A.sv, 'rectangle', [1254, 300, 46, 420], { fill: '#d6d3ce', fillStyle: 'cross-hatch', hachureGap: 10, strokeWidth: 2.6 })];
+        const o1 = K.hw(A.d, 'someone else', 350, 640, 38, 'm', 'transform:translateX(-50%)'), o2 = K.hw(A.d, 'someone else', 1570, 640, 38, 'm', 'transform:translateX(-50%)');
+        const iso = K.hw(A.d, 'yours alone, isolated', 960, 730, 60, '', 'transform:translateX(-50%)');
+        K.draw(tl, nb1, 7.1, 0.5, 0.05); K.draw(tl, nb2, 7.3, 0.5, 0.05);
+        K.draw(tl, wall1, 7.7, 0.5); K.draw(tl, wall2, 7.9, 0.5);
+        K.write(tl, o1, 8.2, 0.5); K.write(tl, o2, 8.35, 0.5);
+        tl.to(lab, { opacity: 0, duration: 0.25 }, 8.4);
+        K.write(tl, iso, 8.6, 1.0);
+        tl.to(A.d, { opacity: 0, duration: 0.3 }, 10.2);
+
+        /* L13: your info stays inside, not handed to random form fillers (10.5–17.6) */
+        const B = K.beat(P);
+        const env = [K.R(B.sv, 'rectangle', [130, 180, 700, 540], { strokeWidth: 3.2, fill: '#ede7fb', fillStyle: 'hachure', hachureGap: 16, fillWeight: 1.2 })];
+        const envL = K.hw(B.d, 'your private environment', 480, 110, 50, 'v', 'transform:translateX(-50%)');
+        const pp = [K.R(B.sv, 'rectangle', [210, 290, 190, 260], { fill: '#fff', fillStyle: 'solid' }), K.R(B.sv, 'circle', [305, 400, 96]), K.R(B.sv, 'line', [257, 400, 353, 400], { strokeWidth: 2 }),
+          K.R(B.sv, 'line', [240, 500, 370, 500], { strokeWidth: 2.2 })];
+        const ppL = K.hw(B.d, 'passport', 305, 570, 36, '', 'transform:translateX(-50%)');
+        const fp = D.file(B.sv, 500, 300, 220, 250, 5, { fill: '#fff', fillStyle: 'solid' });
+        const fpL = K.hw(B.d, 'travel-profile.md', 610, 570, 32, 'l', 'transform:translateX(-50%)');
+        K.draw(tl, env, 10.55, 0.6); K.write(tl, envL, 10.8, 0.8);
+        K.draw(tl, pp, 11.2, 0.5, 0.05); K.write(tl, ppL, 11.5, 0.4);
+        K.draw(tl, fp, 11.6, 0.5, 0.04); K.write(tl, fpL, 11.9, 0.5);
+        // random form-filler sites
+        const sites = [[1250, 160], [1330, 370], [1250, 580]].map(([x, y]) => D.window(B.sv, x, y, 420, 170, { stroke: '#6b6880', strokeWidth: 2.4 }));
+        const qs = [[1440, 195], [1520, 405], [1440, 615]].map(([x, y]) => K.hw(B.d, '?', x, y, 90, 'r'));
+        const sL = K.hw(B.d, 'random third-party form fillers', 1460, 790, 42, 'm', 'transform:translateX(-50%)');
+        sites.forEach((w, i) => K.draw(tl, w, 12.9 + i * 0.25, 0.45, 0.04));
+        qs.forEach((e, i) => K.write(tl, e, 13.2 + i * 0.25, 0.3));
+        K.write(tl, sL, 13.6, 0.8); tl.to(sL, { opacity: 0, duration: 0.3 }, 17.8);
+        const ar = D.arrow(B.sv, 860, 450, 1220, 450, -0.15, { strokeWidth: 4 });
+        const x = D.cross(B.sv, 990, 385, 110);
+        K.draw(tl, ar, 14.4, 0.5); K.draw(tl, x, 14.95, 0.4, 0.12);
+        const stay = K.hw(B.d, 'stays here', 480, 630, 54, 'g', 'transform:translateX(-50%)');
+        K.draw(tl, D.check(B.sv, 300, 638, 46), 15.8, 0.35); K.write(tl, stay, 15.95, 0.7);
+
+        /* L14: full automation, privacy intact (17.95–21.05) */
+        const fa = K.hw(B.d, 'full automation', 640, 850, 60, '', 'transform:translateX(-50%)');
+        const pv = K.hw(B.d, 'privacy intact', 1290, 850, 60, '', 'transform:translateX(-50%)');
+        K.draw(tl, D.check(B.sv, 360, 860, 52), 18.0, 0.35); K.write(tl, fa, 18.15, 0.8);
+        K.draw(tl, D.check(B.sv, 1030, 860, 52), 19.2, 0.35); K.write(tl, pv, 19.35, 0.8);
+        tl.to({}, { duration: 0.01 }, 22.49);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

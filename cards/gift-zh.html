@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="gift.css">
+<style>
+  /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 */
+  /* 中文版 · same layout; tokens keep Space Grotesk / JetBrains Mono for Latin and fall back to Noto Sans SC for CJK */
+  :root {
+    --font-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Noto Sans SC', monospace;
+  }
+  .lead { font-size: 38px; }
+  h1 { font-size: 80px; letter-spacing: 0; line-height: 1.18; }
+  .ticket .who { font-size: 18px; letter-spacing: .02em; }
+  .ticket .what { font-size: 42px; letter-spacing: 0; }
+  .ticket .stub span { font-size: 17px; }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">致每一位用户</span><span class="address">memoh.ai</span></header>
+
+  <p class="lead">此前大多数体验问题来自资源不足，我们正在全力扩容。</p>
+  <h1>谢谢你们，<br>也请批评我们。</h1>
+
+  <div class="tickets">
+    <section class="ticket" aria-label="9 月首发付费订阅用户：免费获赠 1 个月时长，权益一周内发放">
+      <div class="body">
+        <p class="who">9月首发付费订阅用户</p>
+        <p class="what">免费获赠 1 个月时长</p>
+        <p class="how">权益将在一周内发放。</p>
+      </div>
+      <div class="stub"><b>+1</b><span>个月</span></div>
+    </section>
+    <section class="ticket ask" aria-label="在本推文下对 Memoh 有理有据地批评：免费赠送 1 个月 Go 套餐，最多 50 份，问题建档持续追踪改善">
+      <div class="body">
+        <p class="who">在本推文下有理有据地批评 Memoh</p>
+        <p class="what">免费赠送 1 个月 Go 套餐</p>
+        <p class="how">我们会建档，持续追踪改善每个问题。</p>
+      </div>
+      <div class="stub"><b>50</b><span>份上限</span></div>
+    </section>
+  </div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <footer class="footer"><p>我们希望真心解决大家的每一个问题，与用户做朋友。</p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

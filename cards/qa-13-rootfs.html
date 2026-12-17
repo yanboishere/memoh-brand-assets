@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 */
+  /* Product Q&A · can the rootfs be persistent storage (Help Center: rootfs-persistence), simplified: dashed rootfs copies cut by image updates and rebuilds, over one continuous /data rail; one arrow shows the CLIs coming back */
+  :root { --ground-shadow: #59436e; }
+  h1.answer { font-size: 92px; }
+
+  .life { position: absolute; left: 72px; top: 382px; width: 1456px; height: 344px; overflow: visible; }
+
+  /* reset markers */
+  .life .ev { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+  .life .tick { stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 3 5; opacity: .7; }
+  .life .mark { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .life .mark-i { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* rootfs copies: disposable */
+  .life .copy { fill: var(--bg); stroke: var(--dim); stroke-width: 2; stroke-dasharray: 7 6; }
+  .life .copy-h { font-family: var(--font-mono); font-size: 28px; font-weight: 700; fill: var(--dim); }
+  .life .copy-t { font-family: var(--font-display); font-size: 22px; fill: var(--dim); }
+  .life .fade-c { fill: url(#g-fade-c); }
+
+  /* restore arrow */
+  .life .up { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .life .up-t { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: .06em; fill: var(--violet-2); }
+
+  /* /data rail: always there */
+  .life .rail { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .life .rail-h { font-family: var(--font-mono); font-size: 34px; font-weight: 700; fill: var(--violet-2); }
+  .life .rchip { fill: var(--bg); stroke: var(--violet); stroke-width: 2; }
+  .life .ct { font-family: var(--font-display); font-size: 20px; font-weight: 500; fill: var(--paper); }
+  .life .ct.mono { font-family: var(--font-mono); font-size: 19px; }
+  .life .pill { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+  .life .pill-t { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: .08em; fill: var(--live); }
+  .life .dot { fill: var(--live); }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">CLOUD COMPUTER &amp; WORKSPACE</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">Can I use the rootfs as persistent storage?</p>
+  <h1 class="answer">No. The rootfs is disposable.</h1>
+
+  <svg class="life" viewBox="0 0 1456 344" role="img" aria-label="Along the top, the rootfs is a series of disposable copies. In the first, changes in /usr and /opt are temporary. An image update replaces it with a fresh copy, and those changes are gone. A rebuild replaces it again, fading off to the right. Underneath runs one continuous /data volume, always preserved, holding your files, Codex and Claude Code configs, and setup.sh. An arrow shows the CLIs being reinstalled automatically from /data into the fresh copy.">
+    <defs>
+      <linearGradient id="g-fade-c" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" style="stop-color:var(--bg);stop-opacity:.4"/>
+        <stop offset=".78" style="stop-color:var(--bg);stop-opacity:1"/>
+        <stop offset="1" style="stop-color:var(--bg);stop-opacity:1"/>
+      </linearGradient>
+      <clipPath id="clip-c"><rect x="1300" y="0" width="156" height="250"/></clipPath>
+      <filter id="shadow" x="-5%" y="-20%" width="110%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="10" style="flood-color:var(--ground-shadow)" flood-opacity=".16"/></filter>
+    </defs>
+
+    <g filter="url(#shadow)">
+      <!-- what resets it -->
+      <text class="ev" x="620" y="14" text-anchor="middle">IMAGE UPDATE</text>
+      <text class="ev" x="1280" y="14" text-anchor="middle">REBUILD</text>
+      <line class="tick" x1="620" y1="22" x2="620" y2="76"/>
+      <line class="tick" x1="1280" y1="22" x2="1280" y2="76"/>
+
+      <!-- rootfs copies -->
+      <rect class="copy" x="1" y="32" width="579" height="140" rx="14"/>
+      <text class="copy-h" x="29" y="80">rootfs</text>
+      <text class="copy-t" x="29" y="132">Changes in /usr and /opt are temporary.</text>
+
+      <rect class="copy" x="660" y="32" width="580" height="140" rx="14"/>
+      <text class="copy-h" x="688" y="80">rootfs</text>
+      <text class="copy-t" x="688" y="132">Fresh copy. Those changes are gone.</text>
+
+      <g clip-path="url(#clip-c)">
+        <rect class="copy" x="1320" y="32" width="580" height="140" rx="14"/>
+        <text class="copy-h" x="1348" y="80">rootfs</text>
+        <text class="copy-t" x="1348" y="132">Fresh copy.</text>
+      </g>
+
+      <g transform="translate(620 102)">
+        <circle class="mark" r="26"/>
+        <path class="mark-i" d="M-10.3 -3.7 A11 11 0 0 1 10.3 -3.7 M6.2 -7.3 L10.3 -3.7 L13.9 -8.4 M10.3 3.7 A11 11 0 0 1 -10.3 3.7 M-6.2 7.3 L-10.3 3.7 L-13.9 8.4"/>
+      </g>
+      <g transform="translate(1280 102)">
+        <circle class="mark" r="26"/>
+        <path class="mark-i" d="M-10.3 -3.7 A11 11 0 0 1 10.3 -3.7 M6.2 -7.3 L10.3 -3.7 L13.9 -8.4 M10.3 3.7 A11 11 0 0 1 -10.3 3.7 M-6.2 7.3 L-10.3 3.7 L-13.9 8.4"/>
+      </g>
+
+      <!-- the CLIs come back from /data -->
+      <path class="up" d="M770 275 V178 M762 188 L770 178 L778 188"/>
+      <text class="up-t" x="786" y="222">CLIs REINSTALLED AUTOMATICALLY</text>
+
+      <!-- /data: one continuous volume -->
+      <rect class="rail" x="1" y="252" width="1454" height="91" rx="16"/>
+      <text class="rail-h" x="28" y="309">/data</text>
+      <rect class="rchip" x="170" y="277" width="120" height="40" rx="10"/><text class="ct" x="230" y="304" text-anchor="middle">your files</text>
+      <rect class="rchip" x="613.5" y="277" width="313" height="40" rx="10"/><text class="ct" x="770" y="304" text-anchor="middle">Codex &amp; Claude Code configs</text>
+      <rect class="rchip" x="940" y="277" width="118" height="40" rx="10"/><text class="ct mono" x="999" y="304" text-anchor="middle">setup.sh</text>
+      <g transform="translate(1234 281)">
+        <rect class="pill" width="196" height="32" rx="16"/>
+        <circle class="dot" cx="18" cy="16" r="5"/>
+        <text class="pill-t" x="32" y="21">ALWAYS PRESERVED</text>
+      </g>
+    </g>
+
+    <!-- fade-out over copy 3 (outside the shadow group) -->
+    <rect class="fade-c" x="1312" y="26" width="184" height="222"/>
+  </svg>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>Put anything you want to keep under <code>/data</code>.</p><span class="page">KEEP YOUR SETUP SCRIPT THERE TOO</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+</main></body></html>

@@ -1,0 +1,145 @@
+[Script Info]
+Title: Memoh real workflows · ZH/EN subtitles
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: ZH,Smiley Sans,54,&H001F1517,&H001F1517,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,1,5,0,2,80,80,30,1
+Style: EN,Smiley Sans,40,&H00473A3D,&H00473A3D,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0.6,0,1,4.5,0,2,80,80,30,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 0,0:00:00.60,0:00:03.62,ZH,,0,0,0,,{\blur3}很多人问我 Memoh 这种 Agent 云电脑\N{\rEN\blur3}A lot of people ask what actually separates
+Dialogue: 0,0:00:03.62,0:00:08.02,ZH,,0,0,0,,{\blur3}跟普通聊天机器人到底有什么区别？\N{\rEN\blur3}an agent cloud computer like Memoh from a regular chatbot.
+Dialogue: 0,0:00:08.05,0:00:09.92,ZH,,0,0,0,,{\blur3}今天不讲概念\N{\rEN\blur3}Instead of talking theory,
+Dialogue: 0,0:00:09.92,0:00:12.92,ZH,,0,0,0,,{\blur3}直接把我真实在跑的几个 Case 拆给你们看\N{\rEN\blur3}I’m going to break down the real workflows
+Dialogue: 0,0:00:12.92,0:00:16.17,ZH,,0,0,0,,{\blur3}都是我过去几周一直在用的\N{\rEN\blur3}I’ve been running for the past few weeks—
+Dialogue: 0,0:00:16.20,0:00:20.42,ZH,,0,0,0,,{\blur3}顺便把我发给 Memoh 的原版提示词也贴出来\N{\rEN\blur3}and I’ll show you the exact prompts I sent to Memoh
+Dialogue: 0,0:00:20.42,0:00:23.22,ZH,,0,0,0,,{\blur3}你们可以直接抄作业\N{\rEN\blur3}so you can copy them directly.
+Dialogue: 0,0:00:23.25,0:00:27.30,ZH,,0,0,0,,{\blur3}其实这些场景 我之前全都在 Grok Bot 上折腾过\N{\rEN\blur3}I actually tried building all of these on Grok Bot first
+Dialogue: 0,0:00:27.30,0:00:29.87,ZH,,0,0,0,,{\blur3}最后还是彻底切回了 Memoh\N{\rEN\blur3}before switching over to Memoh.
+Dialogue: 0,0:00:29.90,0:00:32.03,ZH,,0,0,0,,{\blur3}视频最后\N{\rEN\blur3}At the end of the video,
+Dialogue: 0,0:00:32.03,0:00:35.80,ZH,,0,0,0,,{\blur3}我会算一笔账 聊聊为什么放弃 Grok Bot\N{\rEN\blur3}I’ll break down why I made the switch.
+Dialogue: 0,0:00:38.60,0:00:41.18,ZH,,0,0,0,,{\blur3}第一个是机票监控 Bot\N{\rEN\blur3}First up is my flight monitor bot,
+Dialogue: 0,0:00:41.18,0:00:44.02,ZH,,0,0,0,,{\blur3}我已经跑了好几周\N{\rEN\blur3}which has been running for weeks.
+Dialogue: 0,0:00:44.05,0:00:47.50,ZH,,0,0,0,,{\blur3}做价格监控 最核心的就是定时日程（Schedule）\N{\rEN\blur3}For price tracking, reliable scheduling is everything—
+Dialogue: 0,0:00:47.50,0:00:51.47,ZH,,0,0,0,,{\blur3}你总不能每天手动去问 AI “今天降价了没”\N{\rEN\blur3}you don’t want to manually prompt an AI every single day.
+Dialogue: 0,0:00:51.50,0:00:54.30,ZH,,0,0,0,,{\blur3}大家看我发给 Memoh 的提示词\N{\rEN\blur3}Look at the prompt I sent:
+Dialogue: 0,0:00:54.80,0:00:57.93,ZH,,0,0,0,,{\blur3}我直接让它定好定时任务\N{\rEN\blur3}I told Memoh to set a recurring schedule
+Dialogue: 0,0:00:57.93,0:00:59.35,ZH,,0,0,0,,{\blur3}每天早晚 9 点各跑一次\N{\rEN\blur3}for 9 AM and 9 PM,
+Dialogue: 0,0:00:59.35,0:01:01.15,ZH,,0,0,0,,{\blur3}把价格记在本地\N{\rEN\blur3}log the prices locally,
+Dialogue: 0,0:01:01.15,0:01:04.52,ZH,,0,0,0,,{\blur3}再和前几天的记录做比对\N{\rEN\blur3}and compare them against previous days.
+Dialogue: 0,0:01:04.55,0:01:05.80,ZH,,0,0,0,,{\blur3}发完之后\N{\rEN\blur3}Once you send that,
+Dialogue: 0,0:01:05.80,0:01:09.17,ZH,,0,0,0,,{\blur3}Memoh 会自己把定时调度配好\N{\rEN\blur3}Memoh sets up the cron schedule automatically.
+Dialogue: 0,0:01:09.20,0:01:12.10,ZH,,0,0,0,,{\blur3}到点它就自动唤醒 去查航线\N{\rEN\blur3}On cue, it wakes up, checks the routes,
+Dialogue: 0,0:01:12.10,0:01:14.70,ZH,,0,0,0,,{\blur3}对比之前存下的记录\N{\rEN\blur3}compares against the saved history,
+Dialogue: 0,0:01:14.70,0:01:17.32,ZH,,0,0,0,,{\blur3}一旦降价就推送给我\N{\rEN\blur3}and pings me if there’s a drop.
+Dialogue: 0,0:01:17.35,0:01:19.92,ZH,,0,0,0,,{\blur3}因为所有文件和记忆都在同一台云电脑里\N{\rEN\blur3}Because everything lives in one persistent VM,
+Dialogue: 0,0:01:19.92,0:01:22.45,ZH,,0,0,0,,{\blur3}它不会第二天就忘了昨天的价格\N{\rEN\blur3}it never forgets yesterday’s baseline.
+Dialogue: 0,0:01:23.60,0:01:26.77,ZH,,0,0,0,,{\blur3}第二个 Case 硬核一点\N{\rEN\blur3}The second case is a bit more hardcore:
+Dialogue: 0,0:01:26.77,0:01:28.62,ZH,,0,0,0,,{\blur3}是我搭的一个新闻交易 Bot\N{\rEN\blur3}a news trading bot.
+Dialogue: 0,0:01:28.65,0:01:31.15,ZH,,0,0,0,,{\blur3}它接了实时新闻源的 API\N{\rEN\blur3}It hooks into a live news feed API,
+Dialogue: 0,0:01:31.15,0:01:33.93,ZH,,0,0,0,,{\blur3}突发新闻一来就实时打分\N{\rEN\blur3}scores breaking headlines in real time,
+Dialogue: 0,0:01:33.93,0:01:35.97,ZH,,0,0,0,,{\blur3}并给出交易信号\N{\rEN\blur3}and sends trade signals.
+Dialogue: 0,0:01:36.00,0:01:38.72,ZH,,0,0,0,,{\blur3}跑这种 Bot 最怕的就是断线\N{\rEN\blur3}The biggest risk here is downtime.
+Dialogue: 0,0:01:38.75,0:01:40.62,ZH,,0,0,0,,{\blur3}如果在自己的 Mac 上跑\N{\rEN\blur3}Run this on your Mac,
+Dialogue: 0,0:01:40.62,0:01:44.57,ZH,,0,0,0,,{\blur3}电脑一合盖就挂了\N{\rEN\blur3}and it dies the moment you close the lid.
+Dialogue: 0,0:01:44.60,0:01:46.87,ZH,,0,0,0,,{\blur3}换成普通的聊天界面\N{\rEN\blur3}Try it in a standard chat UI,
+Dialogue: 0,0:01:46.87,0:01:51.62,ZH,,0,0,0,,{\blur3}它根本没法 24 小时常驻后台监听 API\N{\rEN\blur3}and it can’t stay online polling an API around the clock.
+Dialogue: 0,0:01:51.65,0:01:54.97,ZH,,0,0,0,,{\blur3}而 Memoh 给你的是一台 24 小时保活的云电脑\N{\rEN\blur3}With Memoh, you get an always-on cloud computer—
+Dialogue: 0,0:01:55.00,0:01:58.02,ZH,,0,0,0,,{\blur3}哪怕我关机睡觉了\N{\rEN\blur3}even while my laptop is off and I’m asleep,
+Dialogue: 0,0:01:58.02,0:01:59.98,ZH,,0,0,0,,{\blur3}它依然在云端盯着消息源\N{\rEN\blur3}it’s still watching the feed
+Dialogue: 0,0:01:59.98,0:02:03.60,ZH,,0,0,0,,{\blur3}一有异动就立刻推到我手机上\N{\rEN\blur3}and pushing alerts the second something moves.
+Dialogue: 0,0:02:04.40,0:02:07.45,ZH,,0,0,0,,{\blur3}这里还要重点夸一下我最喜欢的功能\N{\rEN\blur3}This also highlights one of my favorite features:
+Dialogue: 0,0:02:07.45,0:02:09.02,ZH,,0,0,0,,{\blur3}Memoh 的文件系统（File System）\N{\rEN\blur3}Memoh’s File System.
+Dialogue: 0,0:02:09.05,0:02:11.87,ZH,,0,0,0,,{\blur3}其实这个交易 Bot\N{\rEN\blur3}I actually started building this trading bot
+Dialogue: 0,0:02:11.87,0:02:13.27,ZH,,0,0,0,,{\blur3}我最早是在别的 Agent 上写的\N{\rEN\blur3}on another agent.
+Dialogue: 0,0:02:13.30,0:02:14.38,ZH,,0,0,0,,{\blur3}切过来的时候\N{\rEN\blur3}When I moved over,
+Dialogue: 0,0:02:14.38,0:02:17.58,ZH,,0,0,0,,{\blur3}我直接把原来的自动化脚本\N{\rEN\blur3}I simply imported all the existing automation scripts
+Dialogue: 0,0:02:17.58,0:02:20.25,ZH,,0,0,0,,{\blur3}连同之前积累下来的对话记忆\N{\rEN\blur3}along with my previous conversation memories
+Dialogue: 0,0:02:20.25,0:02:22.62,ZH,,0,0,0,,{\blur3}一股脑全导入了 Memoh 的文件系统\N{\rEN\blur3}straight into Memoh’s file system.
+Dialogue: 0,0:02:22.65,0:02:26.30,ZH,,0,0,0,,{\blur3}Memoh 读完就无缝接手了\N{\rEN\blur3}Memoh read them and picked up right where I left off—
+Dialogue: 0,0:02:26.30,0:02:28.55,ZH,,0,0,0,,{\blur3}完全不用从零开始重新调教\N{\rEN\blur3}zero starting from scratch.
+Dialogue: 0,0:02:33.40,0:02:35.93,ZH,,0,0,0,,{\blur3}而且以后我还可以让它\N{\rEN\blur3}Going forward, I can also have it log
+Dialogue: 0,0:02:35.93,0:02:38.05,ZH,,0,0,0,,{\blur3}把每一条交易信号\N{\rEN\blur3}every historical trading signal
+Dialogue: 0,0:02:38.05,0:02:41.52,ZH,,0,0,0,,{\blur3}自动存进文件系统 方便随时复盘\N{\rEN\blur3}directly into the file system for easy review.
+Dialogue: 0,0:02:41.55,0:02:43.33,ZH,,0,0,0,,{\blur3}我们也非常鼓励大家\N{\rEN\blur3}And we really encourage you
+Dialogue: 0,0:02:43.33,0:02:46.65,ZH,,0,0,0,,{\blur3}把你在其他平台积累的 Agent Memory\N{\rEN\blur3}to import your existing memories from other agents
+Dialogue: 0,0:02:46.65,0:02:48.37,ZH,,0,0,0,,{\blur3}直接导入 Memoh 的文件系统\N{\rEN\blur3}into Memoh’s file system
+Dialogue: 0,0:02:48.40,0:02:53.10,ZH,,0,0,0,,{\blur3}让你的历史资产真正留存下来 随时能用\N{\rEN\blur3}so all your past context stays portable and ready to use.
+Dialogue: 0,0:02:54.10,0:02:57.72,ZH,,0,0,0,,{\blur3}第三个是我日常办公用得最爽的场景\N{\rEN\blur3}The third workflow is my favorite for day-to-day work,
+Dialogue: 0,0:02:57.72,0:03:00.72,ZH,,0,0,0,,{\blur3}核心就四个字：可操作性\N{\rEN\blur3}and it’s all about hands-on operability.
+Dialogue: 0,0:03:00.75,0:03:04.77,ZH,,0,0,0,,{\blur3}以前想让 AI 帮你改一篇飞书文档\N{\rEN\blur3}Normally, getting an AI to edit a Feishu or Lark doc
+Dialogue: 0,0:03:04.77,0:03:06.17,ZH,,0,0,0,,{\blur3}有多麻烦？\N{\rEN\blur3}is a headache—
+Dialogue: 0,0:03:06.20,0:03:09.25,ZH,,0,0,0,,{\blur3}你得去开发者后台建应用 配飞书 CLI\N{\rEN\blur3}you have to register an app, wrestle with CLIs,
+Dialogue: 0,0:03:09.25,0:03:12.82,ZH,,0,0,0,,{\blur3}搞权限审批 调接口 光配置就能折腾半小时\N{\rEN\blur3}configure OAuth scopes, and debug API permissions.
+Dialogue: 0,0:03:12.85,0:03:15.87,ZH,,0,0,0,,{\blur3}现在用 Memoh 我直接绕开飞书 CLI\N{\rEN\blur3}With Memoh, I skip the CLI completely.
+Dialogue: 0,0:03:15.90,0:03:19.25,ZH,,0,0,0,,{\blur3}把文档链接和修改要求\N{\rEN\blur3}I just drop the doc link and my instructions
+Dialogue: 0,0:03:19.25,0:03:21.32,ZH,,0,0,0,,{\blur3}一股脑丢进对话框\N{\rEN\blur3}straight into the chat.
+Dialogue: 0,0:03:21.35,0:03:24.92,ZH,,0,0,0,,{\blur3}因为 Memoh 运行在完整的云电脑环境里\N{\rEN\blur3}Because Memoh lives inside a full cloud computer,
+Dialogue: 0,0:03:24.92,0:03:28.57,ZH,,0,0,0,,{\blur3}它可以直接打开页面 定位到对应章节\N{\rEN\blur3}it opens the page, navigates to the right section,
+Dialogue: 0,0:03:28.57,0:03:31.15,ZH,,0,0,0,,{\blur3}动手把内容改完 再保存\N{\rEN\blur3}makes the edits, and saves it.
+Dialogue: 0,0:03:33.40,0:03:35.90,ZH,,0,0,0,,{\blur3}顺带再分享一个我超爱用的 Side Case\N{\rEN\blur3}And here’s a bonus side case I love:
+Dialogue: 0,0:03:35.90,0:03:39.62,ZH,,0,0,0,,{\blur3}出国前自动填写电子入境卡\N{\rEN\blur3}auto-filling digital arrival cards before a trip.
+Dialogue: 0,0:03:39.65,0:03:42.80,ZH,,0,0,0,,{\blur3}每次出国都要反复抄护照号、航班号\N{\rEN\blur3}Typing out your passport number, flight details,
+Dialogue: 0,0:03:42.80,0:03:46.27,ZH,,0,0,0,,{\blur3}还有酒店地址 特别烦\N{\rEN\blur3}and hotel address every time you fly is tedious.
+Dialogue: 0,0:03:46.30,0:03:50.12,ZH,,0,0,0,,{\blur3}因为我提前把这些个人信息\N{\rEN\blur3}Since I already keep my personal info stored locally
+Dialogue: 0,0:03:50.12,0:03:51.52,ZH,,0,0,0,,{\blur3}存在了自己的云电脑本地\N{\rEN\blur3}inside my Memoh VM,
+Dialogue: 0,0:03:51.52,0:03:55.22,ZH,,0,0,0,,{\blur3}需要时直接把入境卡链接丢给它\N{\rEN\blur3}I just drop the arrival card link in the chat—
+Dialogue: 0,0:03:55.25,0:03:58.98,ZH,,0,0,0,,{\blur3}它就能自动打开网页 逐项填完\N{\rEN\blur3}Memoh opens the page, fills out every field automatically,
+Dialogue: 0,0:03:58.98,0:04:01.63,ZH,,0,0,0,,{\blur3}最后截图发给我核对\N{\rEN\blur3}and sends me a screenshot to double-check
+Dialogue: 0,0:04:01.63,0:04:03.45,ZH,,0,0,0,,{\blur3}确认无误再提交\N{\rEN\blur3}before hitting submit.
+Dialogue: 0,0:04:05.40,0:04:08.07,ZH,,0,0,0,,{\blur3}这里大家最关心的肯定是隐私安全\N{\rEN\blur3}Now, you might be wondering about privacy—
+Dialogue: 0,0:04:08.07,0:04:12.02,ZH,,0,0,0,,{\blur3}而这正是专属云电脑的意义\N{\rEN\blur3}and that’s the whole point of a dedicated cloud computer.
+Dialogue: 0,0:04:12.05,0:04:15.47,ZH,,0,0,0,,{\blur3}每个账号都有一台完全隔离的专属云电脑\N{\rEN\blur3}Every account gets its own isolated virtual machine.
+Dialogue: 0,0:04:15.50,0:04:16.98,ZH,,0,0,0,,{\blur3}你的护照、行程这类敏感信息\N{\rEN\blur3}Your sensitive info stays
+Dialogue: 0,0:04:16.98,0:04:18.83,ZH,,0,0,0,,{\blur3}只留在你自己的私有环境里\N{\rEN\blur3}inside your private environment
+Dialogue: 0,0:04:18.83,0:04:20.52,ZH,,0,0,0,,{\blur3}不用反复上传给\N{\rEN\blur3}instead of being handed over
+Dialogue: 0,0:04:20.52,0:04:22.92,ZH,,0,0,0,,{\blur3}各种来路不明的第三方填表工具\N{\rEN\blur3}to random third-party form fillers.
+Dialogue: 0,0:04:22.95,0:04:24.20,ZH,,0,0,0,,{\blur3}既能享受全自动填表\N{\rEN\blur3}You get full automation
+Dialogue: 0,0:04:24.20,0:04:26.45,ZH,,0,0,0,,{\blur3}又能把隐私牢牢攥在自己手里\N{\rEN\blur3}without compromising your privacy.
+Dialogue: 0,0:04:28.10,0:04:31.63,ZH,,0,0,0,,{\blur3}聊完这些案例 回到开头的问题\N{\rEN\blur3}Now, back to what I mentioned at the beginning:
+Dialogue: 0,0:04:31.63,0:04:35.12,ZH,,0,0,0,,{\blur3}这几个场景我之前全在 Grok Bot 上试过\N{\rEN\blur3}I tried building all of these on Grok Bot.
+Dialogue: 0,0:04:35.15,0:04:37.28,ZH,,0,0,0,,{\blur3}为什么最后全切到了 Memoh？\N{\rEN\blur3}Why did I switch to Memoh?
+Dialogue: 0,0:04:37.28,0:04:41.37,ZH,,0,0,0,,{\blur3}核心原因就两个：BYOK 和价格\N{\rEN\blur3}It comes down to two things: BYOK and pricing.
+Dialogue: 0,0:04:41.40,0:04:44.72,ZH,,0,0,0,,{\blur3}第一是 BYOK（自带 API Key）\N{\rEN\blur3}First, BYOK—Bring Your Own Key.
+Dialogue: 0,0:04:44.75,0:04:47.47,ZH,,0,0,0,,{\blur3}不同任务需要的模型完全不一样\N{\rEN\blur3}Different tasks call for different models.
+Dialogue: 0,0:04:47.50,0:04:50.48,ZH,,0,0,0,,{\blur3}写后台脚本、改复杂逻辑\N{\rEN\blur3}For writing backend scripts or complex logic,
+Dialogue: 0,0:04:50.48,0:04:51.97,ZH,,0,0,0,,{\blur3}我可能想用 Claude\N{\rEN\blur3}I might want Claude;
+Dialogue: 0,0:04:52.00,0:04:54.02,ZH,,0,0,0,,{\blur3}写作我更喜欢用 Gemini\N{\rEN\blur3}for writing, I prefer Gemini—
+Dialogue: 0,0:04:54.02,0:04:58.07,ZH,,0,0,0,,{\blur3}这期视频的稿件就是用 Gemini 写的\N{\rEN\blur3}in fact, this very video script was written with Gemini;
+Dialogue: 0,0:04:58.10,0:05:00.05,ZH,,0,0,0,,{\blur3}而高频的定时任务\N{\rEN\blur3}and for high-frequency polling
+Dialogue: 0,0:05:00.05,0:05:02.45,ZH,,0,0,0,,{\blur3}比如机票监控、新闻初筛\N{\rEN\blur3}like flight checks or news filtering,
+Dialogue: 0,0:05:02.45,0:05:04.72,ZH,,0,0,0,,{\blur3}用轻量模型就完全够了\N{\rEN\blur3}a lightweight model is plenty.
+Dialogue: 0,0:05:04.75,0:05:07.67,ZH,,0,0,0,,{\blur3}Memoh 支持 BYOK 你可以直接填自己的 Key\N{\rEN\blur3}Memoh lets you plug in your own API keys
+Dialogue: 0,0:05:07.67,0:05:10.13,ZH,,0,0,0,,{\blur3}按任务自由切换模型\N{\rEN\blur3}and switch models freely per task—
+Dialogue: 0,0:05:10.13,0:05:11.85,ZH,,0,0,0,,{\blur3}不会被单一厂商锁死\N{\rEN\blur3}no vendor lock-in.
+Dialogue: 0,0:05:12.90,0:05:14.72,ZH,,0,0,0,,{\blur3}第二就是价格\N{\rEN\blur3}Second, the cost.
+Dialogue: 0,0:05:14.75,0:05:18.57,ZH,,0,0,0,,{\blur3}如果你只是偶尔聊两句 可能感觉不出来\N{\rEN\blur3}If you only chat occasionally, you might not notice.
+Dialogue: 0,0:05:18.60,0:05:21.57,ZH,,0,0,0,,{\blur3}但一旦你开始跑 24 小时保活的 Bot\N{\rEN\blur3}But the moment you run 24/7 always-on bots
+Dialogue: 0,0:05:21.57,0:05:23.25,ZH,,0,0,0,,{\blur3}和每天定时触发的任务\N{\rEN\blur3}and recurring schedules,
+Dialogue: 0,0:05:23.25,0:05:25.62,ZH,,0,0,0,,{\blur3}Grok Bot 的成本会涨得很快\N{\rEN\blur3}Grok Bot gets expensive fast.
+Dialogue: 0,0:05:25.65,0:05:28.72,ZH,,0,0,0,,{\blur3}Memoh 的云电脑加上你自己的 API Key\N{\rEN\blur3}Pairing Memoh’s cloud computer with your own API keys
+Dialogue: 0,0:05:28.72,0:05:32.35,ZH,,0,0,0,,{\blur3}长期跑自动化任务 性价比高出一大截\N{\rEN\blur3}makes long-term automation dramatically more affordable.
+Dialogue: 0,0:05:34.60,0:05:37.72,ZH,,0,0,0,,{\blur3}如果你想让 AI 不只是陪你聊天\N{\rEN\blur3}If you want an AI that doesn’t just chat,
+Dialogue: 0,0:05:37.72,0:05:41.37,ZH,,0,0,0,,{\blur3}而是真正帮你盯日程 24 小时跑 API\N{\rEN\blur3}but actually runs schedules, monitors APIs 24/7,
+Dialogue: 0,0:05:41.37,0:05:44.10,ZH,,0,0,0,,{\blur3}管理文件 直接动手改文档\N{\rEN\blur3}manages your files, edits your docs,
+Dialogue: 0,0:05:44.10,0:05:46.60,ZH,,0,0,0,,{\blur3}甚至帮你填表单\N{\rEN\blur3}and even fills out forms for you,
+Dialogue: 0,0:05:46.60,0:05:48.22,ZH,,0,0,0,,{\blur3}强烈建议试试 Memoh\N{\rEN\blur3}give Memoh a try.
+Dialogue: 0,0:05:48.25,0:05:51.03,ZH,,0,0,0,,{\blur3}在 Memoh 我们希望你\N{\rEN\blur3}At Memoh, we want to keep you out of
+Dialogue: 0,0:05:51.03,0:05:53.35,ZH,,0,0,0,,{\blur3}尽量不用碰繁琐的设置和菜单\N{\rEN\blur3}complex settings and UI menus—
+Dialogue: 0,0:05:53.35,0:05:56.28,ZH,,0,0,0,,{\blur3}一句提示词（Prompt）\N{\rEN\blur3}a single prompt should be all it takes
+Dialogue: 0,0:05:56.28,0:05:58.37,ZH,,0,0,0,,{\blur3}就能把事情办完\N{\rEN\blur3}to get everything done.
+Dialogue: 0,0:05:58.40,0:06:01.18,ZH,,0,0,0,,{\blur3}我们的官方文档里也整理了\N{\rEN\blur3}We’ve also included plenty of ready-to-use
+Dialogue: 0,0:06:01.18,0:06:03.03,ZH,,0,0,0,,{\blur3}不少现成的提示词实例\N{\rEN\blur3}prompt examples in our docs,
+Dialogue: 0,0:06:03.03,0:06:06.15,ZH,,0,0,0,,{\blur3}今天演示的所有模板\N{\rEN\blur3}along with all the templates from today’s video
+Dialogue: 0,0:06:06.15,0:06:07.72,ZH,,0,0,0,,{\blur3}也都放在了简介里\N{\rEN\blur3}in the description.
+Dialogue: 0,0:06:07.75,0:06:09.23,ZH,,0,0,0,,{\blur3}快去试试吧！\N{\rEN\blur3}Go give it a try,
+Dialogue: 0,0:06:09.23,0:06:13.48,ZH,,0,0,0,,{\blur3}欢迎在评论区聊聊你在做什么\N{\rEN\blur3}let me know what you’re building in the comments,
+Dialogue: 0,0:06:13.48,0:06:16.75,ZH,,0,0,0,,{\blur3}我们下期见\N{\rEN\blur3}and I’ll see you in the next one.

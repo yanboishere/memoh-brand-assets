@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="qa.css">
+<style>
+  /* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 */
+  /* Product Q&A · what the persistent disk size refers to (Help Center: persistent-disk-size): an outline tape measure hooked across the /data volume only; the dashed rootfs beside it is not counted */
+  :root { --ground-shadow: #59436e; }
+  h1.answer { font-size: 92px; }
+
+  .measure { position: absolute; left: 72px; top: 376px; width: 1456px; height: 352px; overflow: visible;
+             filter: drop-shadow(0 18px 22px color-mix(in srgb, var(--ground-shadow) 18%, transparent)); }
+  .measure .keep { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .measure .reset { fill: var(--bg); stroke: var(--dim); stroke-width: 2; stroke-dasharray: 7 6; }
+  .measure .path { font-family: var(--font-mono); font-size: 40px; font-weight: 700; }
+  .measure .path.k { fill: var(--violet-2); }
+  .measure .path.r { fill: var(--dim); }
+  .measure .sub { font-family: var(--font-display); font-size: 21px; fill: var(--dim); }
+  .measure .sub.k { fill: var(--paper); font-weight: 500; }
+  .measure .pill { fill: var(--bg); stroke: var(--line); stroke-width: 2; }
+  .measure .pill.k { stroke: var(--violet); }
+  .measure .pill-t { font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: .08em; fill: var(--dim); }
+  .measure .pill-t.k { fill: var(--violet-2); }
+  .measure .pill-t.live { fill: var(--live); }
+  .measure .dot { fill: var(--live); }
+
+  .measure .tape { fill: var(--bg); stroke: var(--violet); stroke-width: 2; }
+  .measure .tick { stroke: var(--violet); stroke-width: 1.5; stroke-linecap: round; opacity: .55; }
+  .measure .hook { fill: var(--bg); stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; }
+  .measure .case { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; }
+  .measure .ring { fill: none; stroke: var(--violet); stroke-width: 2; }
+  .measure .hub { fill: var(--raise); stroke: var(--violet); stroke-width: 2; }
+  .measure .lbl { font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: .08em; fill: var(--violet-2); }
+
+  .measure .f { fill: var(--bg); stroke: var(--violet); stroke-width: 2.5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .measure .fl { fill: none; stroke: var(--violet); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .measure .fz { fill: var(--violet); opacity: .7; }
+  .measure .fc { font-family: var(--font-mono); font-size: 17px; font-weight: 700; fill: var(--violet); }
+  .measure .fname { font-family: var(--font-mono); font-size: 14px; font-weight: 500; fill: var(--dim); }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">PRODUCT Q&amp;A<span class="crumb">CLOUD COMPUTER &amp; WORKSPACE</span></span><span class="address">memoh.ai</span></header>
+
+  <p class="question">What does the persistent disk size refer to?</p>
+  <h1 class="answer">Just <code>/data</code>. Not the rootfs.</h1>
+
+  <svg class="measure" viewBox="0 0 1456 352" role="img" aria-label="A tape measure labelled persistent disk size is hooked across the /data volume only: a persistent volume, sized when you create the Bot, counted and kept long-term, holding your projects, notes, backups and configs. Beside it, the dashed rootfs, the system and pre-installed environment, is not counted and may be reset.">
+    <!-- rootfs: not counted -->
+    <rect class="reset" x="1" y="82" width="418" height="258" rx="16"/>
+    <text class="path r" x="28" y="146">rootfs</text>
+    <text class="sub" x="28" y="190">System and pre-installed</text>
+    <text class="sub" x="28" y="218">environment.</text>
+    <g transform="translate(28 278)"><rect class="pill" width="126" height="32" rx="16"/><text class="pill-t" x="63" y="21" text-anchor="middle">NOT COUNTED</text></g>
+    <g transform="translate(164 278)"><rect class="pill" width="135" height="32" rx="16"/><text class="pill-t" x="67.5" y="21" text-anchor="middle">MAY BE RESET</text></g>
+
+    <!-- /data: what the persistent disk size measures -->
+    <rect class="keep" x="452" y="82" width="1003" height="258" rx="16"/>
+    <text class="path k" x="480" y="146">/data</text>
+    <text class="sub k" x="480" y="190">Persistent volume, sized when you create the Bot.</text>
+    <g transform="translate(480 278)"><rect class="pill k" width="90" height="32" rx="16"/><text class="pill-t k" x="45" y="21" text-anchor="middle">COUNTED</text></g>
+    <g transform="translate(580 278)"><rect class="pill" width="172" height="32" rx="16"/><circle class="dot" cx="18" cy="16" r="5"/><text class="pill-t live" x="31" y="21">KEPT LONG-TERM</text></g>
+
+    <!-- files kept in /data (icons drawn on a 56x68 grid, scaled up) -->
+    <g transform="translate(1055 191) scale(1.15)">
+      <path class="f" d="M0 14 a6 6 0 0 1 6 -6 h15 l6 8 h23 a6 6 0 0 1 6 6 v38 a6 6 0 0 1 -6 6 h-44 a6 6 0 0 1 -6 -6 Z"/>
+      <path class="fl" d="M0 26 H56"/>
+    </g>
+    <g transform="translate(1155 191) scale(1.15)">
+      <path class="f" d="M8 0 H38 L54 16 V62 a6 6 0 0 1 -6 6 H8 a6 6 0 0 1 -6 -6 V6 a6 6 0 0 1 6 -6 Z"/>
+      <path class="fl" d="M38 0 V16 H54 M14 32 H42 M14 42 H42 M14 52 H32"/>
+    </g>
+    <g transform="translate(1255 191) scale(1.15)">
+      <path class="f" d="M8 0 H38 L54 16 V62 a6 6 0 0 1 -6 6 H8 a6 6 0 0 1 -6 -6 V6 a6 6 0 0 1 6 -6 Z"/>
+      <path class="fl" d="M38 0 V16 H54"/>
+      <rect class="fz" x="23" y="6" width="6" height="5" rx="1"/><rect class="fz" x="29" y="13" width="6" height="5" rx="1"/><rect class="fz" x="23" y="20" width="6" height="5" rx="1"/><rect class="fz" x="29" y="27" width="6" height="5" rx="1"/>
+      <rect class="f" x="20" y="38" width="18" height="18" rx="3"/>
+    </g>
+    <g transform="translate(1355 191) scale(1.15)">
+      <path class="f" d="M8 0 H38 L54 16 V62 a6 6 0 0 1 -6 6 H8 a6 6 0 0 1 -6 -6 V6 a6 6 0 0 1 6 -6 Z"/>
+      <path class="fl" d="M38 0 V16 H54"/>
+      <text class="fc" x="28" y="50" text-anchor="middle">{ }</text>
+    </g>
+    <text class="fname" x="1087" y="299" text-anchor="middle">projects</text>
+    <text class="fname" x="1187" y="299" text-anchor="middle">notes.md</text>
+    <text class="fname" x="1287" y="299" text-anchor="middle">backup.zip</text>
+    <text class="fname" x="1387" y="299" text-anchor="middle">configs</text>
+
+    <!-- the tape measure: hooked on the left edge of /data, case resting on the right end -->
+    <text class="lbl" x="452" y="42">PERSISTENT DISK SIZE</text>
+    <rect class="tape" x="452" y="57" width="880" height="24" rx="3"/>
+    <g id="ticks"></g>
+    <rect class="hook" x="440" y="51" width="11" height="54" rx="2"/>
+    <rect class="case" x="1330" y="-40" width="126" height="122" rx="26"/>
+    <circle class="ring" cx="1393" cy="21" r="35"/>
+    <circle class="hub" cx="1393" cy="21" r="10"/>
+    <image href="../assets/logo-solid.png" x="1341" y="-130" width="104" height="92"/>
+  </svg>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="closing"><p>Keep long-lived files under <code>/data</code>.</p><span class="page">SHOWN ON PLANS AND AT BOT CREATION</span></div>
+
+  <footer class="footer"><p class="more">For more info, visit <code>memoh.ai/help</code></p><span class="signature"><img src="../assets/logo.png" alt="">Memoh</span></footer>
+
+  <script>
+    // tape ticks: a short mark every 11px, a long one every fifth
+    const g = document.getElementById('ticks'), NS = 'http://www.w3.org/2000/svg';
+    for (let i = 0, x = 462; x < 1324; i++, x += 11) {
+      const t = document.createElementNS(NS, 'line');
+      Object.entries({ class: 'tick', x1: x, y1: 59, x2: x, y2: i % 5 === 0 ? 73 : 66 }).forEach(([k, v]) => t.setAttribute(k, v));
+      g.append(t);
+    }
+  </script>
+</main></body></html>

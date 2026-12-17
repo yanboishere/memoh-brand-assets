@@ -1,0 +1,136 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+  </style>
+  <!-- 03a Case 2, part 1 (41 s), hand-drawn. VO: L1 0.6–5.3 · L2 5.65–12.65 · L3 13.0–15.4 · L4 15.75–21.25 · L5 21.6–28.3 · L6 28.65–31.85 · L7 32.0–40.2 -->
+  <div id="root" data-composition-id="s03a-news" data-width="1920" data-height="1080" data-duration="41">
+    <div class="stage" id="s03a-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's03a-news';
+      const stage = document.getElementById('s03a-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+
+        /* L1: chapter card */
+        const ch = K.chapter(stage, { no: 'Case 2', title: 'News trading bot', tag: 'Always on + File System', lineW: 1000, pillW: 520 });
+        K.chapterIn(tl, ch, 0);
+        [ch.no, ch.title, ch.tag, ch.sticker].forEach((e) => tl.to(e, { opacity: 0, duration: 0.3 }, 5.25));
+        tl.to(ch.svg, { opacity: 0, duration: 0.3 }, 5.25);
+
+        /* L2: feed → score → signal (5.65–12.65) */
+        const b2 = K.beat(ch.layer);
+        const np = D.newspaper(b2.sv, 150, 330, 320, 380);
+        const npL = K.hw(b2.d, 'live news feed', 310, 740, 46, '', 'transform:translateX(-50%)');
+        const npS = K.hw(b2.d, 'API', 310, 800, 36, 'l m', 'transform:translateX(-50%)');
+        const a1 = D.arrow(b2.sv, 500, 520, 640, 520, -0.12, { strokeWidth: 3.5 });
+        const gz = D.gauge(b2.sv, 870, 600, 190);
+        const gzV = K.hw(b2.d, '82', 870, 412, 80, 'v', 'transform:translateX(-50%)');
+        const gzL = K.hw(b2.d, 'scored in real time', 870, 740, 46, '', 'transform:translateX(-50%)');
+        const a2 = D.arrow(b2.sv, 1090, 520, 1260, 520, -0.12, { strokeWidth: 3.5 });
+        const sgL = K.hw(b2.d, 'trade signal', 1170, 440, 40, 'v l', 'transform:translateX(-50%)');
+        K.draw(tl, np, 5.75, 0.6, 0.03); K.write(tl, npL, 6.3, 0.6); K.write(tl, npS, 6.8, 0.3);
+        K.draw(tl, a1, 7.5, 0.4);
+        K.draw(tl, gz.frame, 7.9, 0.6, 0.02); K.draw(tl, gz.needle, 8.4, 0.3);
+        tl.fromTo(gz.needle, { rotation: 0, svgOrigin: '870 600' }, { rotation: 147.6, duration: 1.1, ease: 'elastic.out(1, 0.6)' }, 8.6);
+        K.write(tl, gzV, 9.3, 0.4); K.write(tl, gzL, 8.9, 0.7);
+        K.draw(tl, a2, 10.0, 0.4); K.write(tl, sgL, 10.2, 0.5);
+        const ph = K.html(K.phone({ name: 'News Desk', initials: 'ND', color: '#d97706', time: '02:01', msgs: K.tgNews('02:01') }));
+        stage.appendChild(ph);
+        gsap.set(ph, { x: 1980, y: 70, scale: 1.1, transformOrigin: '0 0' });
+        tl.fromTo(ph, { x: 2140, rotation: 5 }, { x: 1380, rotation: 0, duration: 0.65, ease: 'power3.out' }, 10.4);
+        tl.fromTo(K.qa(ph, '.tg-msg, .tg-kb'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12, ease: 'back.out(1.4)' }, 11.0);
+        tl.to(ph, { x: 1980, duration: 0.45, ease: 'power2.in' }, 12.55);
+        tl.to(b2.d, { opacity: 0, duration: 0.3 }, 12.65);
+
+        /* L3: the risk is downtime (13.0–15.4) */
+        const b3 = K.beat(ch.layer);
+        const rk = K.hw(b3.d, 'the biggest risk:', 960, 330, 52, 'l m', 'transform:translateX(-50%)');
+        const dt = K.hw(b3.d, 'downtime', 960, 400, 170, 'r', 'transform:translateX(-50%)');
+        const du = D.underline(b3.sv, 640, 610, 640, { stroke: '#dc2626', strokeWidth: 7 });
+        K.write(tl, rk, 13.05, 0.5); K.write(tl, dt, 13.5, 0.8); K.draw(tl, du, 14.3, 0.4);
+        tl.to(b3.d, { opacity: 0, duration: 0.3 }, 15.45);
+
+        /* L4: on your Mac, the listener dies with the lid (15.75–21.25) */
+        const b4 = K.beat(ch.layer);
+        const lpOpen = K.g(b4.sv); D.laptop(b4.sv, 700, 300, 520).forEach((n) => lpOpen.appendChild(n));
+        const scrTxt = K.html(`<div class="hw l" style="left:760px;top:350px;font-size:30px;line-height:1.45">$ python listener.py<br>polling… <span style="color:#15803d">ok</span><br>polling… <span style="color:#15803d">ok</span></div>`); b4.d.appendChild(scrTxt);
+        const mac = K.hw(b4.d, 'your Mac', 960, 690, 52, '', 'transform:translateX(-50%)');
+        K.draw(tl, [...lpOpen.children], 15.8, 0.6, 0.04);
+        K.fade(tl, scrTxt, 16.4, 0.3); K.write(tl, mac, 16.6, 0.5);
+        // lid closes
+        tl.to([lpOpen, scrTxt], { opacity: 0, duration: 0.15 }, 18.85);
+        const shut = D.laptopShut(b4.sv, 700, 620, 520);
+        K.draw(tl, shut, 18.9, 0.35, 0.03);
+        const x4 = D.cross(b4.sv, 1290, 520, 90);
+        const dead = K.hw(b4.d, 'listener.py: gone', 1270, 640, 44, 'r');
+        K.draw(tl, x4, 19.35, 0.35, 0.1); K.write(tl, dead, 19.6, 0.6);
+        tl.to(b4.d, { opacity: 0, duration: 0.3 }, 21.3);
+
+        /* L5: a chat UI only runs when you message it (21.6–28.3) */
+        const b5 = K.beat(ch.layer);
+        const win = D.window(b5.sv, 330, 250, 820, 520);
+        const ub = D.bubble(b5.sv, 640, 330, 470, 96, false), bb = D.bubble(b5.sv, 370, 480, 520, 96, true);
+        const ut = K.hw(b5.d, 'keep polling the feed every 30 s', 664, 352, 31, 'l');
+        const bt = K.hw(b5.d, 'I only answer when you message me', 394, 502, 31, 'l');
+        const z5 = K.hw(b5.d, 'zZz', 980, 600, 60, 'm');
+        const clk = D.clock(b5.sv, 1490, 500, 120, 9, 0);
+        const c24 = K.hw(b5.d, 'around the clock?', 1490, 650, 44, '', 'transform:translateX(-50%)');
+        const x5 = D.cross(b5.sv, 1430, 440, 120);
+        K.draw(tl, win, 21.65, 0.55, 0.04);
+        K.draw(tl, ub, 22.2, 0.35); K.write(tl, ut, 22.4, 0.8);
+        K.draw(tl, bb, 23.6, 0.35); K.write(tl, bt, 23.8, 0.9);
+        K.write(tl, z5, 24.9, 0.5);
+        K.draw(tl, clk, 25.5, 0.6, 0.05); K.write(tl, c24, 26.0, 0.6);
+        K.draw(tl, x5, 26.8, 0.35, 0.1);
+        tl.to(b5.d, { opacity: 0, duration: 0.3 }, 28.35);
+
+        /* L6: Memoh = an always-on cloud computer (28.65–31.85) */
+        const b6 = K.beat(ch.layer);
+        const mon = D.monitor(b6.sv, 650, 330, 460);
+        const cld = D.cloud(b6.sv, 1170, 290, 230, { strokeWidth: 2.8 });
+        const masc = K.html('<img class="sticker" src="assets/img/logo-solid.png" style="left:808px;top:218px;width:150px">'); b6.d.appendChild(masc);
+        const ecg = D.heartbeat(b6.sv, 690, 476, 380);
+        const on = K.hw(b6.d, 'always on', 880, 680, 64, 'g', 'transform:translateX(-50%)');
+        K.draw(tl, mon, 28.7, 0.55, 0.05); K.draw(tl, cld, 29.0, 0.45);
+        tl.fromTo(masc, { opacity: 0, y: -30, rotation: -10 }, { opacity: 1, y: 0, rotation: 3, duration: 0.5, ease: 'back.out(2)' }, 29.1);
+        K.draw(tl, ecg, 29.5, 1.0); K.write(tl, on, 30.3, 0.6);
+        // the ECG re-traces itself through the night (finite repeats)
+        for (let i = 0; i < 4; i++) K.draw(tl, ecg, 32.2 + i * 2.0, 1.0);
+
+        /* L7: laptop off, me asleep, alert at 02:01 (32.0–40.2) */
+        const moon = D.moon(b6.sv, 250, 230, 62);
+        const st = D.stars(b6.sv, [[380, 170, 14], [150, 340, 11], [430, 300, 9]]);
+        const shut7 = D.laptopShut(b6.sv, 150, 640, 300);
+        const zz = K.hw(b6.d, 'zZz', 380, 470, 64, 'm');
+        const off = K.hw(b6.d, 'laptop: off', 300, 700, 42, '', 'transform:translateX(-50%)');
+        const asl = K.hw(b6.d, 'me: asleep', 300, 760, 42, '', 'transform:translateX(-50%)');
+        K.draw(tl, moon, 32.1, 0.5); K.draw(tl, st, 32.4, 0.3, 0.08);
+        K.draw(tl, shut7, 32.8, 0.45, 0.05); K.write(tl, off, 33.2, 0.5);
+        K.write(tl, zz, 33.7, 0.5); K.write(tl, asl, 34.0, 0.5);
+        const ph2 = K.html(K.phone({ name: 'News Desk', initials: 'ND', color: '#d97706', time: '02:01', msgs: K.tgNews('02:01'),
+          banner: K.tgBanner('News Desk', 'ND', '#d97706', '82 · A · Bullish · MKTNews', 'Iran says oil tanker hit a sea mine and caught fire south of Strait of Hormuz') }));
+        stage.appendChild(ph2);
+        gsap.set(ph2, { x: 1980, y: 70, scale: 1.1, transformOrigin: '0 0' });
+        tl.fromTo(ph2, { x: 1980 }, { x: 1420, duration: 0.6, ease: 'power3.out' }, 35.2);
+        gsap.set(K.qa(ph2, '.tg-msg, .tg-kb'), { opacity: 0 });
+        tl.fromTo(K.q(ph2, '.banner'), { y: -140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: 'back.out(1.5)' }, 35.9);
+        tl.to(K.q(ph2, '.banner'), { y: -140, opacity: 0, duration: 0.35, ease: 'power2.in' }, 37.7);
+        tl.fromTo(K.qa(ph2, '.tg-msg, .tg-kb'), { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.12, ease: 'back.out(1.4)' }, 37.9);
+        const ar7 = D.arrow(b6.sv, 1190, 560, 1400, 470, -0.25, { stroke: '#16a34a', strokeWidth: 3.5 });
+        K.draw(tl, ar7, 35.6, 0.45);
+        tl.to({}, { duration: 0.01 }, 40.99);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

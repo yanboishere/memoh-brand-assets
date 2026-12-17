@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="brand.css">
+<style>
+  /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+  /* Aqua Splash edition · the mascot recoloured in PANTONE 14-4812 (Color of the Year 2027) next to a paint-chip swatch; violet tokens swapped for the aqua set */
+  :root {
+    --violet: #57ABBA;        /* shade tone of the recoloured mascot */
+    --violet-2: #276F7A;      /* accent text, 5.8:1 on white */
+    --aqua: #85CED1;          /* PANTONE 14-4812 Aqua Splash */
+    --ground-shadow: #0E2E35;
+  }
+
+  .masthead { position: absolute; top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+  .edition { display: flex; align-items: center; gap: 12px; }
+  .edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+  .address { color: var(--violet-2); }
+
+  .lead { position: absolute; top: 168px; left: 72px; color: var(--violet-2); font-size: 40px; font-weight: 500; }
+  h1 { position: absolute; top: 226px; left: 72px; font-size: 104px; line-height: 1.04; letter-spacing: -.02em; }
+
+  .chip { position: absolute; left: 72px; top: 476px; width: 250px; border-radius: 10px; overflow: hidden; background: var(--bg);
+          box-shadow: 0 0 0 1px var(--line), 0 18px 32px -16px color-mix(in srgb, var(--ground-shadow) 35%, transparent); }
+  .chip .swatch { height: 160px; background: var(--aqua); }
+  .chip .label { padding: 16px 20px 18px; }
+  .chip .name { font-size: 28px; font-weight: 700; letter-spacing: -.01em; color: var(--paper); }
+  .chip .code { margin-top: 6px; font-family: var(--font-mono); font-size: 16px; font-weight: 500; color: var(--dim); line-height: 1.5; }
+
+  .mascot { position: absolute; left: 848px; top: 176px; width: 652px; height: auto; z-index: 2; }
+  .mascot-shadow { position: absolute; left: 880px; top: 712px; width: 600px; height: 34px; border-radius: 50%; background: var(--ground-shadow); filter: blur(16px); opacity: .18; }
+
+  .horizon { position: absolute; left: 72px; right: 72px; top: 768px; border-top: 1px solid var(--line); }
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 43px; display: flex; justify-content: flex-end; align-items: center; }
+  .footer .signature { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+  .signature img { width: 25px; height: auto; }
+</style></head>
+<body><main class="card">
+  <header class="masthead"><span class="edition">COLOR OF THE YEAR 2027</span><span class="address">memoh.ai</span></header>
+
+  <p class="lead">Pantone picked Aqua Splash for 2027.</p>
+  <h1>Memoh took<br>a dip.</h1>
+
+  <div class="chip" role="img" aria-label="Paint chip: Aqua Splash, PANTONE 14-4812, hex 85CED1">
+    <div class="swatch"></div>
+    <div class="label">
+      <p class="name">Aqua Splash</p>
+      <p class="code">PANTONE 14-4812<br>#85CED1</p>
+    </div>
+  </div>
+
+  <div class="mascot-shadow" aria-hidden="true"></div>
+  <img class="mascot" src="../assets/memoh-logo-aqua-splash.png" alt="The Memoh mascot recoloured in Aqua Splash, with a deeper aqua shade on its right side">
+
+  <div class="horizon" aria-hidden="true"></div>
+  <footer class="footer"><span class="signature"><img src="../assets/memoh-logo-aqua-splash-transparent-screen.png" alt="">Memoh</span></footer>
+</main></body></html>

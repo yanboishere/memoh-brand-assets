@@ -1,0 +1,170 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+    .gal-bg { position: absolute; inset: 0; background: rgba(25,24,22,.18); z-index: 30; }
+    .gal { position: absolute; left: 50%; top: 70px; width: 760px; margin-left: -380px; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(25,24,22,.25); padding: 22px 24px 24px; z-index: 31; }
+    .gal h3 { font-size: 18px; font-weight: 650; letter-spacing: -.01em; }
+    .gal .gd { margin-top: 4px; font-size: 13px; color: #6a6965; }
+    .gal .gs { margin-top: 14px; font-size: 12px; font-weight: 600; color: #8b8984; }
+    .gal .gg { margin-top: 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ex { border: 1px solid #e5e2e0; border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; align-items: flex-start; }
+    .ex .ei { width: 34px; height: 34px; border-radius: 10px; background: #f1ecfd; color: #6d28d9; display: grid; place-items: center; flex: none; }
+    .ex .et { font-size: 13.5px; font-weight: 600; color: #191816; }
+    .ex .eb { margin-top: 3px; font-size: 12px; line-height: 1.45; color: #6a6965; }
+    .ex .eu { margin-left: auto; align-self: center; height: 26px; padding: 0 11px; border-radius: 8px; border: 1px solid #e5e2e0; font-size: 12px; font-weight: 600; color: #3d3c39; display: grid; place-items: center; }
+    .lock-w { position: absolute; font-family: 'Smiley Sans', sans-serif; font-weight: 400; font-synthesis: none; color: #17151f; line-height: 1; white-space: nowrap; }
+    .lock-d { position: absolute; font-family: 'Smiley Sans', sans-serif; font-weight: 400; font-synthesis: none; color: #7948ff; line-height: 1.2; white-space: nowrap; }
+    .endm { position: absolute; }
+    .endm img, .endm svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .lids .patch { fill: #fff; }
+    .lids .lid { fill: none; stroke: #7948ff; stroke-width: 46; stroke-linecap: round; }
+  </style>
+  <!-- 06 Closing (46.5 s). VO: L1 0.6–13.9 · L2 14.25–24.05 · L3 24.4–33.4 · L4 33.75–42.35 -->
+  <div id="root" data-composition-id="s06-cta" data-width="1920" data-height="1080" data-duration="46.5">
+    <div class="stage" id="s06-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's06-cta';
+      const stage = document.getElementById('s06-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+
+        /* L1: not just chat — the checklist (0.6–13.9) */
+        const P = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P);
+        const A = K.beat(P);
+        const bub = D.bubble(A.sv, 170, 90, 250, 80, true, { strokeWidth: 2.6 });
+        const bt = K.hw(A.d, 'just chat', 205, 106, 38, 'l m');
+        const bx = [K.R(A.sv, 'line', [160, 80, 440, 190], { stroke: '#dc2626', strokeWidth: 5 })];
+        const bt2 = K.hw(A.d, 'an AI that actually works:', 480, 104, 52);
+        K.draw(tl, bub, 0.7, 0.4); K.write(tl, bt, 0.9, 0.5); K.draw(tl, bx, 1.6, 0.35); K.write(tl, bt2, 2.0, 1.0);
+        const rows = [['runs schedules', 3.6], ['monitors APIs 24/7', 5.0], ['manages your files', 6.6], ['edits your docs', 8.1], ['fills out forms', 9.6]];
+        rows.forEach(([txt, t], i) => {
+          const y = 300 + i * 132;
+          let ic;
+          if (i === 0) ic = D.clock(A.sv, 260, y + 34, 38, 9, 0, { strokeWidth: 2.6 });
+          else if (i === 1) ic = D.heartbeat(A.sv, 210, y + 36, 110, { strokeWidth: 3.5 });
+          else if (i === 2) ic = D.folder(A.sv, 216, y, 92, 70, { strokeWidth: 2.6 });
+          else if (i === 3) ic = D.file(A.sv, 228, y - 8, 64, 84, 3, { strokeWidth: 2.4 });
+          else ic = [K.R(A.sv, 'rectangle', [214, y, 96, 76], { strokeWidth: 2.4 }), K.R(A.sv, 'line', [226, y + 22, 296, y + 22], { strokeWidth: 2 }), K.R(A.sv, 'line', [226, y + 42, 296, y + 42], { strokeWidth: 2 }), K.R(A.sv, 'line', [226, y + 62, 270, y + 62], { strokeWidth: 2 })];
+          const tx = K.hw(A.d, txt, 360, y + 6, 58);
+          K.draw(tl, ic, t, 0.45, 0.04); K.write(tl, tx, t + 0.15, 0.8); K.draw(tl, D.check(A.sv, 905, y + 14, 46), t + 0.8, 0.3);
+        });
+        const m = K.html('<img class="sticker" src="assets/img/logo-solid.png" style="left:1300px;top:330px;width:300px">'); A.d.appendChild(m);
+        const go = K.hw(A.d, 'give Memoh a try', 1450, 650, 78, 'v', 'transform:translateX(-50%)');
+        tl.fromTo(m, { opacity: 0, scale: 0.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: 4, duration: 0.6, ease: 'back.out(1.8)' }, 11.3);
+        K.write(tl, go, 11.7, 1.0); K.draw(tl, D.underline(A.sv, 1150, 750, 600), 12.6, 0.5);
+        tl.to(P, { opacity: 0, duration: 0.35 }, 14.0);
+
+        /* L2: no settings maze — one prompt (14.0–24.05) */
+        const L = K.html('<div class="layer"></div>'); stage.appendChild(L);
+        L.innerHTML = K.app({
+          bot: 'Ops Desk', initials: 'OD', color: '#059669', view: 'chat',
+          sidebar: K.sessions([['Today', [['New Session', '', 1], ['Arrival card for Feb trip', '11:20'], ['Update the roadmap doc', '10:42']]], ['This week', [['Release notes draft', ''], ['Vendor invoices', '']]]]),
+          tabs: K.tabs([['New Session', 'message-circle', 1]]),
+          chat: K.chat({ welcome: 'What are we working on today?' }),
+        });
+        const app = K.q(L, '.app'), chat = K.q(L, '.chat'), cw = K.q(L, '.composer-wrap'), comp = K.q(L, '.composer');
+        K.camSet(app, 1.5);
+        gsap.set(cw, { position: 'absolute', left: 0, right: 0, top: 236 });
+        tl.fromTo(L, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 14.0);
+        // settings maze, scribbled out (stage space, top right over the empty chat)
+        const SM = K.beat(stage); SM.d.style.zIndex = 30;
+        const gear = D.gear(SM.sv, 950, 720, 46, { strokeWidth: 3 });
+        const tog = [K.R(SM.sv, 'rectangle', [1050, 668, 110, 52], { strokeWidth: 2.6 }), K.R(SM.sv, 'circle', [1130, 694, 38], { fill: '#7c3aed', fillStyle: 'solid', strokeWidth: 2 }),
+          K.R(SM.sv, 'rectangle', [1050, 740, 110, 52], { strokeWidth: 2.6 }), K.R(SM.sv, 'circle', [1080, 766, 38], { strokeWidth: 2 })];
+        const menuD = [K.R(SM.sv, 'rectangle', [1210, 652, 140, 150], { strokeWidth: 2.6 }), K.R(SM.sv, 'line', [1230, 692, 1330, 692], { strokeWidth: 2 }), K.R(SM.sv, 'line', [1230, 732, 1320, 732], { strokeWidth: 2 }), K.R(SM.sv, 'line', [1230, 772, 1310, 772], { strokeWidth: 2 })];
+        const smL = K.hw(SM.d, 'complex settings & menus', 1146, 836, 40, 'm', 'transform:translateX(-50%)');
+        const smX = [K.R(SM.sv, 'line', [890, 625, 1410, 900], { stroke: '#dc2626', strokeWidth: 7 }), K.R(SM.sv, 'line', [1410, 625, 890, 900], { stroke: '#dc2626', strokeWidth: 7 })];
+        K.draw(tl, gear, 14.5, 0.5); K.draw(tl, tog, 14.8, 0.5, 0.06); K.draw(tl, menuD, 15.2, 0.5, 0.05); K.write(tl, smL, 15.6, 0.8);
+        K.draw(tl, smX, 17.0, 0.5, 0.15);
+        tl.to(SM.d, { opacity: 0, duration: 0.35 }, 18.4);
+        // one prompt, typed
+        const val = K.q(comp, '.c-val'), ph = K.q(comp, '.c-ph');
+        val.innerHTML = '<span class="ty" style="display:inline-block;white-space:nowrap">Every morning at 9, check flights to Milan and message me if they drop.</span>';
+        val.style.display = 'block';
+        const cp = K.pos(comp, app);
+        K.camTo(tl, app, 1.95, cp.cx, cp.cy + 20, 18.3, 0.8);
+        K.set(tl, comp, { 'data-focus': 1 }, 18.9);
+        tl.set(ph, { opacity: 0 }, 19.0);
+        tl.set(val, { opacity: 0 }, 0); tl.set(val, { opacity: 1 }, 19.0);
+        K.type(tl, K.q(val, '.ty'), 19.0, 26);
+        K.set(tl, K.q(comp, '.c-send'), { 'data-on': 1 }, 19.0);
+        const an = K.beat(app); an.d.style.zIndex = 41;
+        const op = K.hw(an.d, 'one prompt. that’s it.', cp.x + 12, cp.y - 46, 28, 'v');
+        K.write(tl, op, 22.0, 1.0);
+        K.draw(tl, D.underline(an.sv, cp.x + 12, cp.y - 8, 240, { strokeWidth: 3 }), 22.9, 0.4);
+        tl.to(an.d, { opacity: 0, duration: 0.3 }, 24.1);
+        K.camTo(tl, app, 1.5, 640, 360, 24.1, 0.7);
+
+        /* L3: prompt examples + the templates from this video (24.4–33.4) */
+        // real built-in examples from felinics/Memoh apps/web/src/lib/chat-examples/catalog.ts (EN titles and prompts)
+        const exs = [['trending-down', 'Price drop alert', 'Check the price of this monitor once a day and tell me as soon as it drops below $200.'],
+          ['trending-up', 'Daily GitHub Trending brief', 'Every morning at 9, open GitHub Trending in the desktop browser and go through today’s top 10 repositories.'],
+          ['mail', 'Morning inbox digest', 'Every morning at 8, go through the unread emails that arrived overnight, sort them by urgency and send me a short digest.'],
+          ['pen-line', 'Polish my writing', 'Make this text clearer and more concise while keeping my tone. Explain the main changes afterwards.']];
+        const gal = K.html(`<div><div class="gal-bg"></div><div class="gal"><h3>See what Memoh can do</h3><div class="gd">Pick an example to put it in the chat box. You can edit it before sending.</div>
+          <div class="gg">${exs.map(([ic, t, b], i) => `<div class="ex e${i}"><span class="ei">${K.icon(ic, 17)}</span><div><div class="et">${t}</div><div class="eb">${b}</div></div><span class="eu">Use</span></div>`).join('')}</div></div></div>`);
+        app.appendChild(gal);
+        const entry = K.pos(K.q(L, '.examples'), app);
+        tl.set(gal, { opacity: 0 }, 0);
+        const cur = K.cursor(app);
+        K.curAt(cur, entry.cx + 160, entry.cy - 120); gsap.set(cur, { scale: 0.85 });
+        tl.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 24.6);
+        K.curTo(tl, cur, entry.x + 60, entry.cy - 2, 24.7, 0.55);
+        K.click(tl, cur, entry.x + 60, entry.cy - 2, 25.3);
+        tl.fromTo(gal, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 25.35);
+        tl.fromTo(K.q(gal, '.gal'), { y: 14, scale: 0.97 }, { y: 0, scale: 1, duration: 0.3, ease: 'power2.out' }, 25.35);
+        tl.to(cur, { opacity: 0, duration: 0.2 }, 25.6);
+        K.qa(gal, '.ex').forEach((e, i) => K.in(tl, e, 25.6 + i * 0.15, 0.3, 8));
+        const an2 = K.beat(stage); an2.d.style.zIndex = 50;
+        const tpl = K.hw(an2.d, 'all four templates are in the description', 960, 760, 54, 'v', 'transform:translateX(-50%)');
+        const dn = D.arrow(an2.sv, 960, 835, 960, 915, 0, { stroke: '#7c3aed', strokeWidth: 5, head: 26 });
+        K.write(tl, tpl, 29.6, 1.4); K.draw(tl, dn, 30.9, 0.45);
+        tl.to([L, an2.d], { opacity: 0, duration: 0.35 }, 33.4);
+
+        /* L4: end card, house style (33.75–46.5) */
+        const E = K.html('<div class="layer" style="background:#fff"></div>'); stage.appendChild(E);
+        tl.fromTo(E, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 33.45);
+        const mw = 322, mh = Math.round(322 * 1601 / 1817);
+        const word = K.html('<div class="lock-w" style="font-size:176px">Memoh</div>'); E.appendChild(word);
+        const ww = word.offsetWidth;
+        const gap = 80, total = mw + gap + ww, x0 = (1920 - total) / 2;
+        const mascot = K.html(`<div class="endm" style="left:${x0}px;top:${475 - mh / 2}px;width:${mw}px;height:${mh}px">
+          <img src="assets/img/logo-solid.png" alt="">
+          <svg class="lids" viewBox="0 0 1817 1601">
+            <rect class="patch" x="-118" y="-88" width="236" height="176" rx="88" transform="translate(495.6 769.4) rotate(115.1)"/>
+            <rect class="patch" x="-118" y="-88" width="236" height="176" rx="88" transform="translate(1019.8 727.9) rotate(115.1)"/>
+            <path class="lid" d="M419.9 788.3 Q503.3 800.4 571.3 750.5"/><path class="lid" d="M944.1 746.8 Q1027.5 758.9 1095.5 709"/>
+          </svg></div>`);
+        E.appendChild(mascot);
+        gsap.set(word, { left: x0 + mw + gap, top: 475 - 82 });
+        const dom = K.html('<div class="lock-d" style="font-size:52px">memoh.ai</div>'); E.appendChild(dom);
+        gsap.set(dom, { left: x0 + mw + gap + 6, top: 690 });
+        const dxCenter = 960 - (x0 + mw / 2);
+        tl.fromTo(mascot, { x: dxCenter, scale: 1.63, opacity: 0 }, { x: dxCenter, scale: 1, opacity: 1, duration: 0.3, ease: 'power2.out' }, 33.75);
+        tl.to(mascot, { x: 0, duration: 0.6, ease: 'power3.inOut' }, 34.25);
+        tl.fromTo(word, { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.6, ease: 'power3.out' }, 34.4);
+        tl.fromTo(dom, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 34.95);
+        const lids = K.q(mascot, '.lids');
+        tl.set(lids, { opacity: 0 }, 0);
+        tl.to(lids, { opacity: 1, duration: 0.03 }, 35.85); tl.to(lids, { opacity: 0, duration: 0.03 }, 35.98);
+        const cb = K.beat(E);
+        const cbb = D.bubble(cb.sv, 730, 788, 460, 90, true, { strokeWidth: 2.6 });
+        const cbt = K.hw(cb.d, 'what are you building?', 766, 808, 40, 'l m');
+        K.draw(tl, cbb, 37.6, 0.45); K.write(tl, cbt, 37.85, 0.9);
+        tl.fromTo(lids, { opacity: 0 }, { opacity: 1, duration: 0.03 }, 41.2); tl.to(lids, { opacity: 0, duration: 0.03 }, 41.33);
+        tl.to({}, { duration: 0.01 }, 46.49);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

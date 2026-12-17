@@ -1,0 +1,79 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+  </style>
+  <!-- 05b Why I switched, part 2 (21.5 s): the cost, hand-drawn. Prices: Grok Bot needs X Subscription Premium $30 / Super $100 / Ultra $200 a month,
+       one weekly usage pool shared with Grok and Cursor, prepaid credits past it (izzedo.chat 2026-12-09, layer3labs.io 2026-12-11);
+       Memoh Go $5 a month: 8 cores, 16 GB RAM, 40 GB disk, 2,500 credits (memoh.ai pricing, checked 2026-12-14).
+       VO: L9 0.4–1.9 · L10 2.25–5.75 · L11 6.1–12.8 · L12 13.15–19.45 -->
+  <div id="root" data-composition-id="s05b-price" data-width="1920" data-height="1080" data-duration="21.5">
+    <div class="stage" id="s05b-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's05b-price';
+      const stage = document.getElementById('s05b-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+        const P = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P);
+        const B = K.beat(P);
+
+        /* L9: the cost */
+        const n2 = [K.R(B.sv, 'circle', [230, 150, 96], { stroke: '#7c3aed', strokeWidth: 3.5 })];
+        const t2n = K.hw(B.d, '2', 230, 112, 62, 'v', 'transform:translateX(-50%)');
+        const tt = K.hw(B.d, 'the cost', 310, 100, 84);
+        K.draw(tl, n2, 0.35, 0.35); K.write(tl, t2n, 0.5, 0.3); K.write(tl, tt, 0.6, 0.7);
+
+        /* L10: chatting now and then — you won't notice (2.25–5.75) */
+        const bb = D.bubble(B.sv, 820, 110, 260, 84, true, { strokeWidth: 2.6 });
+        const bt = K.hw(B.d, 'quick chat', 860, 128, 34, 'l');
+        const cn = K.hw(B.d, 'now and then: you won’t notice', 1120, 136, 36, 'm l');
+        K.draw(tl, bb, 2.4, 0.4); K.write(tl, bt, 2.6, 0.5); K.write(tl, cn, 3.4, 1.2);
+
+        /* L11: 24/7 bots + schedules on Grok Bot (6.1–12.8) */
+        const lx = 170, ly = 280;
+        const lbox = D.box(B.sv, lx, ly, 740, 610, { strokeWidth: 3 });
+        const gk = K.hw(B.d, 'Grok Bot', lx + 40, ly + 30, 72);
+        const pr = K.hw(B.d, '$30 / $100 / $200 a month', lx + 40, ly + 130, 44);
+        const pl = K.hw(B.d, 'one weekly usage pool, shared with Grok', lx + 40, ly + 196, 32, 'l m');
+        const bar = [K.R(B.sv, 'rectangle', [lx + 40, ly + 270, 660, 70], { strokeWidth: 3 })];
+        const fill = K.html(`<div style="position:absolute;left:${lx + 44}px;top:${ly + 274}px;width:652px;height:62px;background:#7c3aed;opacity:.85;border-radius:4px;transform-origin:0 50%"></div>`); B.d.appendChild(fill);
+        const clocks = [0, 1, 2, 3, 4].map((i) => D.clock(B.sv, lx + 90 + i * 140, ly + 420, 34, 9 + i * 3, 0, { strokeWidth: 2.4 }));
+        const al = K.hw(B.d, '24/7 bots + schedules', lx + 40, ly + 470, 40, '', '');
+        const tp = K.hw(B.d, 'past the pool: prepaid top-ups', lx + 40, ly + 532, 34, 'r l');
+        K.draw(tl, lbox, 6.15, 0.5); K.write(tl, gk, 6.3, 0.6); K.write(tl, pr, 6.9, 0.9); K.write(tl, pl, 7.7, 0.9);
+        K.draw(tl, bar, 8.4, 0.4); K.fade(tl, fill, 8.6, 0.2);
+        clocks.forEach((c, i) => K.draw(tl, c, 9.0 + i * 0.25, 0.35, 0.04));
+        K.write(tl, al, 9.2, 0.8);
+        tl.fromTo(fill, { scaleX: 1, backgroundColor: '#7c3aed' }, { scaleX: 0.04, backgroundColor: '#dc2626', duration: 2.4, ease: 'power1.in' }, 9.4);
+        K.write(tl, tp, 11.4, 1.0);
+
+        /* L12: Memoh's computer + your own keys (13.15–19.45) */
+        const rx = 1010, ry = 280;
+        const rbox = D.box(B.sv, rx, ry, 740, 610, { strokeWidth: 3.4, stroke: '#7c3aed', fill: '#ede7fb', fillStyle: 'hachure', hachureGap: 16, fillWeight: 1.1 });
+        const m = K.html(`<img class="sticker" src="assets/img/logo-solid.png" style="left:${rx + 560}px;top:${ry - 70}px;width:150px">`); B.d.appendChild(m);
+        const mg = K.hw(B.d, 'Memoh Go', rx + 40, ry + 30, 72, 'v');
+        const mp = K.hw(B.d, '$5 a month', rx + 40, ry + 130, 64);
+        const m1 = K.hw(B.d, 'a cloud computer: 8 cores, 16 GB RAM', rx + 40, ry + 230, 36, 'l');
+        const m2 = K.hw(B.d, '+ your own API keys,', rx + 40, ry + 300, 40);
+        const m3 = K.hw(B.d, 'billed by the provider directly', rx + 40, ry + 352, 34, 'l m');
+        const m4 = K.hw(B.d, 'built for long-running automation', rx + 100, ry + 460, 40, 'g');
+        K.draw(tl, rbox, 13.2, 0.6);
+        tl.fromTo(m, { opacity: 0, y: 20, rotation: -10 }, { opacity: 1, y: 0, rotation: 5, duration: 0.45, ease: 'back.out(2)' }, 13.4);
+        K.write(tl, mg, 13.5, 0.6); K.write(tl, mp, 14.1, 0.7);
+        K.write(tl, m1, 14.9, 1.0); K.write(tl, m2, 15.9, 0.7); K.write(tl, m3, 16.5, 0.8);
+        K.draw(tl, D.check(B.sv, rx + 42, ry + 470, 42), 17.3, 0.35); K.write(tl, m4, 17.5, 1.0);
+        tl.to({}, { duration: 0.01 }, 21.49);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

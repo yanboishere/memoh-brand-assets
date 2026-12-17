@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoh: outbound proxy for Bot workspaces</title>
+<style>
+  /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 */
+  /* 10-second explainer for the per-Bot outbound proxy.
+     Beat 1: a request from the Bot's default IP reaches an API that only accepts allowlisted IPs and is blocked.
+     Beat 2: an "Outbound proxy" dialog; the address is typed, saved and applied.
+     Beat 3: the dialog becomes a proxy node on the wire; the request enters the proxy and leaves it with the proxy's IP, which is on the allowlist.
+     Beat 4: "Your agent. Your exit IP."
+     IPs are RFC 5737 documentation addresses. Click or press Space to replay; window.seek(ms) shows any moment (used for frame export). */
+  @font-face { font-family: 'Space Grotesk'; src: url(data:font/woff2;base64,{{SPACE_GROTESK}}) format('woff2'); font-weight: 300 700; font-display: block; }
+  @font-face { font-family: 'JetBrains Mono'; src: url(data:font/woff2;base64,{{JETBRAINS_MONO}}) format('woff2'); font-weight: 100 800; font-display: block; }
+
+  :root {
+    --bg: #ffffff;
+    --raise: #f4f3fa;
+    --line: #e4e2ef;
+    --violet: #7c3aed;
+    --violet-2: #6d28d9;
+    --paper: #17151f;
+    --dim: #6b6880;
+    --ground-shadow: #59436e;
+    --mascot-shade: #7948ff;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --tint: color-mix(in srgb, var(--violet) 9%, var(--bg));
+    --wire: color-mix(in srgb, var(--dim) 40%, var(--bg));
+    --lift: 0 14px 24px -12px color-mix(in srgb, var(--ground-shadow) 26%, transparent);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; background: var(--bg); }
+
+  .stage { position: absolute; left: 50%; top: 50%; width: 1600px; height: 900px; overflow: clip;
+           transform: translate(-50%, -50%) scale(var(--s, 1));
+           background: var(--bg); color: var(--paper); font-family: var(--font-display);
+           -webkit-font-smoothing: antialiased; cursor: pointer; user-select: none; }
+  .stage > * { position: absolute; }
+
+  .masthead { top: 48px; left: 72px; right: 72px; display: flex; align-items: center; justify-content: space-between; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+  .edition, .address { font-family: var(--font-mono); font-size: 19px; font-weight: 500; }
+  .edition { display: flex; align-items: center; gap: 12px; }
+  .edition::before { content: ''; width: 10px; height: 10px; background: var(--violet); }
+  .address { color: var(--violet-2); }
+
+  .cap { left: 72px; top: 150px; font-size: 60px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; white-space: nowrap; }
+  .cap.final { top: 134px; font-size: 92px; line-height: 1.06; }
+
+  .wires { left: 0; top: 0; width: 1600px; height: 900px; overflow: visible; }
+  .w-base { stroke: var(--wire); stroke-width: 3; }
+  .w-on { stroke: var(--violet); stroke-width: 3.5; stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+
+  .box { background: var(--bg); border: 2.5px solid var(--violet); border-radius: 22px; box-shadow: var(--lift); }
+  .lbl { font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: .08em; line-height: 1; color: var(--violet-2); text-align: center; }
+  .ic { fill: none; stroke: var(--violet); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+  /* the Bot */
+  #lbl-bot { left: 110px; width: 260px; top: 360px; }
+  .bot { left: 110px; top: 390px; width: 260px; height: 240px; }
+  .mascot { left: 170px; top: 449px; width: 140px; aspect-ratio: 1817 / 1601; transform-origin: 50% 100%; }
+  .mascot img, .mascot svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .lids .patch { fill: var(--bg); }
+  .lids .lid { fill: none; stroke: var(--mascot-shade); stroke-width: 46; stroke-linecap: round; }
+
+  /* the API with an allowlist */
+  .svc { left: 1140px; top: 379px; width: 360px; height: 262px; padding: 26px 28px 0; }
+  .svc-head { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .svc-head .ic { width: 30px; height: 32px; }
+  .svc-lbl { margin-top: 20px; font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: .08em; color: var(--dim); }
+  .row { position: relative; margin-top: 12px; height: 52px; display: flex; align-items: center; padding-left: 20px; border: 2px solid var(--line); border-radius: 12px; background: var(--raise); font-family: var(--font-mono); font-size: 22px; color: var(--paper); }
+  .row span { position: relative; }
+  .row-hl { position: absolute; inset: -2px; border: 2.5px solid var(--violet); border-radius: 12px; background: var(--tint); }
+  .row-tick { position: absolute; right: 16px; top: 50%; width: 26px; height: 26px; margin-top: -13px; stroke-width: 3; }
+
+  /* requests on the wire */
+  .pkt { left: 0; top: 486px; width: 210px; height: 48px; border-radius: 24px; display: flex; align-items: center; justify-content: center;
+         border: 2.5px solid var(--dim); background: var(--bg); color: var(--dim); font-family: var(--font-mono); font-size: 22px; font-weight: 600;
+         box-shadow: 0 8px 16px -10px color-mix(in srgb, var(--ground-shadow) 35%, transparent); }
+  .pkt.v { border-color: var(--violet); background: var(--tint); color: var(--violet-2); }
+
+  /* the proxy */
+  #lbl-proxy { left: 625px; width: 260px; top: 415px; }
+  .node { left: 625px; top: 445px; width: 260px; height: 130px; display: flex; align-items: center; justify-content: center;
+          font-family: var(--font-mono); font-size: 22px; font-weight: 600; color: var(--violet-2); }
+  .node-in { display: flex; align-items: center; gap: 14px; }
+  .node .ic { width: 40px; height: 40px; }
+
+  .badge { left: 948px; top: 424px; width: 154px; height: 46px; border-radius: 23px; display: flex; align-items: center; justify-content: center; gap: 8px;
+           border: 2.5px solid var(--dim); background: var(--bg); color: var(--dim); font-size: 22px; font-weight: 600; }
+  .badge svg, .status svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .badge.ok { border-color: var(--violet); background: var(--tint); color: var(--violet-2); }
+
+  /* the settings dialog */
+  .dlg { left: 505px; top: 375px; width: 500px; height: 270px; overflow: hidden; }
+  #dlg-in { padding: 26px 28px; width: 500px; }
+  .dlg h2 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+  .f-lbl { margin-top: 18px; font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: .08em; color: var(--dim); }
+  .input { margin-top: 10px; height: 56px; display: flex; align-items: center; padding-left: 18px; border: 2px solid var(--line); border-radius: 12px;
+           background: var(--raise); font-family: var(--font-mono); font-size: 24px; color: var(--paper); }
+  .typed { display: inline-block; overflow: hidden; white-space: nowrap; width: 17ch; }
+  .caret { display: inline-block; width: 3px; height: 30px; margin-left: 2px; background: var(--violet); }
+  .foot { position: relative; margin-top: 20px; height: 48px; display: flex; justify-content: flex-end; }
+  .status { position: absolute; left: 0; top: 12px; display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 19px; font-weight: 600; color: var(--dim); }
+  .st-ok { color: var(--violet-2); }
+  .save { position: relative; height: 48px; padding: 0 28px; display: flex; align-items: center; overflow: hidden;
+          border: 2.5px solid var(--violet); border-radius: 12px; color: var(--violet-2); font-size: 22px; font-weight: 600; }
+  .save b { position: relative; font-weight: 600; }
+  .press { position: absolute; inset: 0; background: var(--tint); }
+
+  .horizon { left: 72px; right: 72px; top: 768px; border-top: 1px solid var(--line); }
+  .footer { left: 72px; right: 72px; bottom: 43px; display: flex; justify-content: space-between; align-items: center; }
+  .footer p { font-size: 29px; font-weight: 500; }
+  .signature { display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 16px; color: var(--violet-2); }
+  .signature img { width: 25px; height: auto; }
+</style></head>
+<body>
+<main class="stage" role="img" aria-label="Some APIs only accept allowlisted IPs: a request from a Memoh Bot's default IP is blocked. Give your Bot an outbound proxy: the address 203.0.113.10:1080 is typed into the Outbound proxy dialog, saved and applied. Now it connects from your proxy's IP: the request passes through the proxy, leaves as 203.0.113.10, matches the allowlist and is allowed. Your agent. Your exit IP. Set it per Bot in Workspace settings.">
+  <header class="masthead"><span class="edition">OUTBOUND PROXY</span><span class="address">memoh.ai</span></header>
+
+  <p class="cap" id="c1">Some APIs only accept allowlisted IPs.</p>
+  <p class="cap" id="c2">Give your Bot an outbound proxy.</p>
+  <p class="cap" id="c3">Now it connects from your proxy’s IP.</p>
+  <h1 class="cap final" id="c4">Your agent. Your exit IP.</h1>
+
+  <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true">
+    <line class="w-base" x1="370" y1="510" x2="1140" y2="510"/>
+    <line class="w-on" id="wa" pathLength="1" x1="370" y1="510" x2="625" y2="510"/>
+    <line class="w-on" id="wb" pathLength="1" x1="885" y1="510" x2="1140" y2="510"/>
+  </svg>
+
+  <p class="lbl" id="lbl-bot">YOUR BOT</p>
+  <div class="box bot" aria-hidden="true"></div>
+  <div class="mascot" id="mascot" aria-hidden="true">
+    <img src="data:image/png;base64,{{MASCOT}}" alt="">
+    <svg class="lids" id="lids" viewBox="0 0 1817 1601">
+      <rect class="patch" x="-118" y="-88" width="236" height="176" rx="88" transform="translate(495.6 769.4) rotate(115.1)"/>
+      <rect class="patch" x="-118" y="-88" width="236" height="176" rx="88" transform="translate(1019.8 727.9) rotate(115.1)"/>
+      <path class="lid" d="M419.9 788.3 Q503.3 800.4 571.3 750.5"/>
+      <path class="lid" d="M944.1 746.8 Q1027.5 758.9 1095.5 709"/>
+    </svg>
+  </div>
+
+  <div class="box svc" aria-hidden="true">
+    <div class="svc-head"><svg class="ic" viewBox="0 0 30 32"><path d="M15 2 L27 7 V15.5 C27 22.5 21.8 27.5 15 30 C8.2 27.5 3 22.5 3 15.5 V7 Z"/></svg><span>Partner API</span></div>
+    <p class="svc-lbl">ALLOWLIST</p>
+    <div class="row"><span>192.0.2.44</span></div>
+    <div class="row"><i class="row-hl" id="row-hl"></i><span>203.0.113.10</span><svg class="ic row-tick" id="row-tick" viewBox="0 0 26 26"><path d="M5 13.5 L10.5 19 L21 7.5"/></svg></div>
+  </div>
+
+  <div class="pkt" id="p1" aria-hidden="true">default IP</div>
+  <div class="pkt" id="p2" aria-hidden="true">default IP</div>
+  <div class="pkt v" id="p3" aria-hidden="true">203.0.113.10</div>
+
+  <p class="lbl" id="lbl-proxy">YOUR PROXY</p>
+  <div class="box node" id="node" aria-hidden="true"><span class="node-in" id="node-in">
+    <svg class="ic" viewBox="0 0 40 40"><rect x="3" y="5" width="34" height="13" rx="4"/><rect x="3" y="22" width="34" height="13" rx="4"/><path d="M10 11.5 H10.1 M10 28.5 H10.1"/></svg>
+    <span>203.0.113.10</span>
+  </span></div>
+
+  <div class="badge" id="b-no" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 6.5 L17.5 17.5 M17.5 6.5 L6.5 17.5"/></svg>Blocked</div>
+  <div class="badge ok" id="b-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7"/></svg>Allowed</div>
+
+  <div class="box dlg" id="dlg" aria-hidden="true"><div id="dlg-in">
+    <h2>Outbound proxy</h2>
+    <p class="f-lbl">PROXY ADDRESS</p>
+    <div class="input"><span class="typed" id="typed">203.0.113.10:1080</span><i class="caret" id="caret"></i></div>
+    <div class="foot">
+      <span class="status" id="st-wait">Applying…</span>
+      <span class="status st-ok" id="st-ok"><svg viewBox="0 0 24 24"><path d="M5 12.5 L10 17.5 L19 7"/></svg>Applied</span>
+      <span class="save" id="save"><i class="press" id="press"></i><b>Save</b></span>
+    </div>
+  </div></div>
+
+  <div class="horizon" aria-hidden="true"></div>
+  <footer class="footer"><p id="fline">Set it per Bot in Workspace settings.</p><span class="signature"><img src="data:image/png;base64,{{SIGNATURE}}" alt="">Memoh</span></footer>
+</main>
+<script>
+  const stage = document.querySelector('.stage');
+  const fit = () => stage.style.setProperty('--s', Math.min(innerWidth / 1600, innerHeight / 900));
+  addEventListener('resize', fit); fit();
+
+  // One Web Animations track per element: [absolute ms, props, easing to the next keyframe].
+  const anims = [];
+  function track(id, frames) {
+    const t0 = frames[0][0], t1 = frames[frames.length - 1][0], dur = t1 - t0;
+    const keyframes = frames.map(([t, props, easing]) => ({ ...props, offset: (t - t0) / dur, easing: easing || 'linear' }));
+    const a = document.getElementById(id).animate(keyframes, { duration: dur, delay: t0, fill: 'both' });
+    a.pause();
+    anims.push(a);
+  }
+  const OUT = 'cubic-bezier(.16, 1, .3, 1)', IN = 'cubic-bezier(.5, 0, .75, 0)', POP = 'cubic-bezier(.3, 1.5, .5, 1)';
+  const MOVE = 'cubic-bezier(.45, 0, .25, 1)', GLIDE = 'cubic-bezier(.3, 0, .25, 1)';
+  const Y = (y, o = 1) => ({ opacity: o, transform: `translateY(${y}px)` });
+  const X = (x, o = 1) => ({ opacity: o, transform: `translateX(${x}px)` });
+  const S = (s, o = 1) => ({ opacity: o, transform: `scale(${s})` });
+  const O = o => ({ opacity: o });
+  const D = d => ({ strokeDashoffset: d });
+  const HOP = (y, sx, sy) => ({ transform: `translateY(${y}px) scale(${sx}, ${sy})` });
+
+  // captions
+  track('c1', [[0, Y(0)], [2200, Y(0), IN], [2450, Y(-24, 0)]]);
+  track('c2', [[2350, Y(28, 0), OUT], [2750, Y(0)], [5000, Y(0), IN], [5250, Y(-24, 0)]]);
+  track('c3', [[5150, Y(28, 0), OUT], [5550, Y(0)], [7300, Y(0), IN], [7550, Y(-24, 0)]]);
+  track('c4', [[7450, Y(36, 0), OUT], [7950, Y(0)]]);
+
+  // beat 1: default IP, blocked (pill x = centre - 105; start 380, arrival 920)
+  track('p1', [[250, X(380, 0)], [350, X(380), MOVE], [1250, X(920), 'ease-out'], [1300, X(909)], [1350, X(930)], [1400, X(913)], [1450, X(920)], [1900, X(920)], [2150, X(920, 0)]]);
+  track('b-no', [[1300, S(.6, 0), POP], [1500, S(1)], [2000, S(1)], [2200, S(1, 0)]]);
+
+  // beat 2: the dialog (it shrinks by layout, not scale, so at 260x130 it matches the node pixel for pixel and the swap is invisible)
+  const BOXD = (o, y, s, l, t, w, h) => ({ opacity: o, transform: `translateY(${y}px) scale(${s})`, left: `${l}px`, top: `${t}px`, width: `${w}px`, height: `${h}px` });
+  track('dlg', [[2400, BOXD(0, 14, .96, 505, 375, 500, 270), OUT], [2700, BOXD(1, 0, 1, 505, 375, 500, 270)],
+                [5050, BOXD(1, 0, 1, 505, 375, 500, 270), 'cubic-bezier(.6, 0, .3, 1)'], [5350, BOXD(1, 0, 1, 625, 445, 260, 130)], [5351, BOXD(0, 0, 1, 625, 445, 260, 130)]]);
+  track('dlg-in', [[4950, O(1)], [5100, O(0)]]);
+  track('typed', [[2800, { width: '0ch' }, 'steps(17, end)'], [3700, { width: '17ch' }]]);
+  track('caret', [[2700, O(0)], [2701, O(1)], [3700, O(1)], [3701, O(0)], [3830, O(0)], [3831, O(1)], [3960, O(1)], [3961, O(0)]]);
+  track('save', [[3950, S(1)], [4030, S(.95)], [4180, S(1)]]);
+  track('press', [[3950, O(0)], [4030, O(1)], [4300, O(1)], [4500, O(0)]]);
+  track('st-wait', [[4100, O(0)], [4200, O(1)], [4550, O(1)], [4650, O(0)]]);
+  track('st-ok', [[4600, Y(6, 0), OUT], [4780, Y(0)]]);
+
+  // beat 3: the emptied dialog shrinks to the node's size and is swapped for the node; the request goes in as the default IP and comes out as the proxy's IP
+  track('node', [[5350, O(0)], [5351, O(1)]]);
+  track('node-in', [[5420, S(.85, 0), OUT], [5650, S(1)]]);
+  track('lbl-proxy', [[5450, Y(8, 0), OUT], [5700, Y(0)]]);
+  track('p2', [[5550, X(380, 0)], [5650, X(380)], [6050, X(650)], [6080, X(650, 0)]]);
+  track('wa', [[5550, D(1)], [5650, D(0.9608)], [6013, D(0)]]);            // violet line trails p2's left edge
+  track('p3', [[6060, X(650, 0)], [6080, X(650)], [6100, X(650), GLIDE], [6550, X(920)]]);
+  track('wb', [[6100, D(1.098), GLIDE], [6550, D(0.0392)], [6600, D(0)]]); // trails p3's right edge, then closes the last 10px
+  track('row-hl', [[6550, O(0), OUT], [6750, O(1)]]);
+  track('row-tick', [[6600, S(.4, 0), POP], [6850, S(1)]]);
+  track('b-ok', [[6600, S(.6, 0), POP], [6850, S(1)]]);
+  track('mascot', [[6650, HOP(0, 1, 1), 'cubic-bezier(.3, .7, .4, 1)'], [6850, HOP(-14, 1, 1), 'cubic-bezier(.6, 0, .8, .4)'], [7030, HOP(0, 1.05, .94), 'ease-out'], [7150, HOP(0, 1, 1)]]);
+
+  // beat 4: the line, a blink, hold to 10 s
+  track('fline', [[7900, Y(10, 0), OUT], [8400, Y(0)]]);
+  track('lids', [[8800, O(0)], [8825, O(1)], [8915, O(1)], [8950, O(0)]]);
+
+  const play = () => anims.forEach(a => { a.currentTime = 0; a.play(); });
+  window.seek = ms => anims.forEach(a => { a.pause(); a.currentTime = ms; });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.fonts.ready.then(() => still ? seek(10000) : play());
+  stage.addEventListener('click', () => still ? seek(10000) : play());
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); still ? seek(10000) : play(); } });
+</script>
+</body></html>

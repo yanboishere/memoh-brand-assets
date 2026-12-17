@@ -18,7 +18,7 @@ const DARK_VARS = `:root {
   --paper: #f2f0fa; --dim: #8b8799; --live: #34d399;
 }`;
 
-const ONE_OFFS = ['gift-v2', 'x-1000', 'release', 'day-1024'];
+const ONE_OFFS = ['gift-v2', 'gift-en', 'gift-zh', 'x-1000', 'release', 'day-1024', 'byok-forecast', 'gateway-history', 'proxy', 'aqua-splash-post'];
 
 (async () => {
   const cardsDir = path.resolve(__dirname, 'cards');

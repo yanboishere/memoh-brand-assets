@@ -1,0 +1,153 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <script src="assets/js/prompts.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+  </style>
+  <!-- 02b Case 1, part 2 (28.5 s). VO: L4 0.3–9.7 · L5 10.05–14.35 · L6 14.7–22.5 · L7 22.85–27.55 -->
+  <div id="root" data-composition-id="s02b-flight" data-width="1920" data-height="1080" data-duration="28.5">
+    <div class="stage" id="s02b-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's02b-flight';
+      const stage = document.getElementById('s02b-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const ck = K.icon('check', 13, 2.6);
+        const plain = PROMPTS.flight.replace(/<[^>]+>/g, '');
+        const schedCard = (running) => `<div class="grp">Tasks</div><div class="sched"><div class="sched-h"><div><div class="sched-n">Fare check</div><div class="sched-d">Daily · 09:00, 21:00</div><div class="sched-d" style="position:relative;height:16px"><span class="nx1" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:${running ? 1 : 0}">Running now</span><span class="nx2" style="position:absolute;left:0;top:0;white-space:nowrap;opacity:${running ? 0 : 1}">Next run ${running ? 'Today 21:00' : 'Tomorrow 09:00'}</span></div></div><span class="switch" data-on="1"></span></div>
+            <div class="run rr" style="opacity:${running ? 1 : 0}"><span class="r-t">Today 09:00</span><span class="ti" style="position:relative;width:13px;height:13px"><span class="spin" style="position:absolute;inset:0">${K.icon('loader-circle', 13, 2.4)}</span><span class="done ok" style="position:absolute;inset:0;opacity:0">${ck}</span></span><span class="rs">Running</span><span class="rs2" style="position:absolute;left:133px;top:0;line-height:28px;opacity:0">Notified you</span></div></div>`;
+
+        /* app A: the setup session (prompt already pasted, same framing as the end of 02a) */
+        const LA = K.html('<div class="layer"></div>'); stage.appendChild(LA);
+        LA.innerHTML = K.app({
+          bot: 'Fare Watch', initials: 'FW', color: '#0284c7', view: 'chat',
+          sidebar: `<div class="pnl pS">${K.sessions([['Today', [['New Session', '', 1]]], ['Earlier', [['Trip budget notes', ''], ['Visa checklist', '']]]])}</div><div class="pnl pC" style="opacity:0">${schedCard(false)}</div>`,
+          tabs: K.tabs([['New Session', 'message-circle', 1]]),
+          chat: K.chat({ welcome: 'What are we working on today?', value: PROMPTS.flight, pasted: true, focus: true,
+            msgs: K.user(plain, 'mu') + K.tool('Create schedule', 'Fare check · <code>0 9,21 * * *</code>', 't1') + K.tool('Write', 'fare-watch/prices.csv', 't2') +
+              K.bot('<p>Done. <b>Fare check</b> runs every day at 9:00 and 21:00. Each run checks Shanghai → Milan and Paris for February, appends the fares to <code>fare-watch/prices.csv</code>, and compares them with yesterday.</p><p>If a fare drops under $650 or falls more than 10%, I’ll message you on Telegram with the booking link.</p>', 'mb') }),
+        });
+        const appA = K.q(LA, '.app'), chatA = K.q(LA, '.chat'), cw = K.q(LA, '.composer-wrap'), comp = K.q(LA, '.composer');
+        K.set(tl, K.q(comp, '.c-send'), { 'data-on': 1 }, 0);
+        gsap.set(cw, { position: 'absolute', left: 0, right: 0, top: 236 });
+        K.camSet(appA, 1.5);
+        const cp = K.pos(comp, appA);
+        gsap.set(appA, K.camVals(1.85, cp.cx, cp.cy - 30));
+        // L4: the three phrases light up as they are said
+        const hl = (sel, t) => tl.fromTo(K.q(comp, sel), { backgroundColor: 'rgba(118,75,229,0)', color: '#191816' }, { backgroundColor: 'rgba(118,75,229,0.16)', color: '#3b1a86', duration: 0.3 }, t);
+        hl('.hA', 2.1); hl('.hB', 4.7); hl('.hC', 7.0);
+        // send
+        const curA = K.cursor(appA);
+        const sb = K.pos(K.q(comp, '.c-send'), appA);
+        K.curAt(curA, sb.cx - 160, sb.cy + 110); gsap.set(curA, { scale: 0.8 });
+        tl.fromTo(curA, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 8.9);
+        K.curTo(tl, curA, sb.cx - 4, sb.cy - 2, 9.0, 0.7);
+        K.click(tl, curA, sb.cx - 4, sb.cy - 2, 9.85);
+        K.send(tl, comp, 9.9);
+        tl.to(K.q(chatA, '.welcome'), { opacity: 0, duration: 0.25 }, 9.95);
+        // composer drops to the bottom once it is empty
+        const val = K.q(comp, '.c-val'); val.style.display = 'none';
+        const smallH = cw.offsetHeight, chatH = chatA.offsetHeight; val.style.display = 'block';
+        tl.to(cw, { y: chatH - smallH - 236, duration: 0.5, ease: 'power3.inOut' }, 10.05);
+        K.camTo(tl, appA, 1.5, 640, 360, 10.0, 0.85);
+        tl.to(curA, { opacity: 0, duration: 0.2 }, 10.2);
+        K.in(tl, K.q(LA, '.mu'), 10.25, 0.35, 16);
+        K.toolRun(tl, K.q(LA, '.t1'), 10.85, 0.9);
+        K.toolRun(tl, K.q(LA, '.t2'), 11.9, 0.35);
+        K.stream(tl, K.q(LA, '.mb'), 12.4, 20);
+
+        // L6: open the Schedule panel
+        const curB = K.cursor(appA);
+        const nv = K.pos(K.q(LA, '[data-nav="schedule"]'), appA);
+        K.curAt(curB, 520, 420); gsap.set(curB, { scale: 0.9 });
+        tl.fromTo(curB, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 14.55);
+        K.curTo(tl, curB, nv.cx - 2, nv.cy - 2, 14.6, 0.65);
+        K.click(tl, curB, nv.cx - 2, nv.cy - 2, 15.3);
+        K.set(tl, K.q(LA, '[data-nav="chat"]'), { 'data-on': 0 }, 15.32);
+        K.set(tl, K.q(LA, '[data-nav="schedule"]'), { 'data-on': 1 }, 15.32);
+        tl.to(K.q(LA, '.pS'), { opacity: 0, duration: 0.15 }, 15.32);
+        tl.fromTo(K.q(LA, '.pC'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 15.38);
+        tl.to(curB, { opacity: 0, duration: 0.2 }, 15.8);
+        // time skip to 09:00 next morning
+        const clock = K.html(`<div class="chip-clock" style="left:872px;top:4px">${K.icon('alarm-clock', 26, 2)}<span>Next morning</span><span class="tt"><span>08:59</span><span>09:00</span></span></div>`);
+        stage.appendChild(clock);
+        K.in(tl, clock, 15.7, 0.35, -10);
+        tl.to(K.qa(clock, '.tt span'), { y: -32, duration: 0.3, ease: 'power2.inOut' }, 16.3);
+        tl.to(clock, { opacity: 0, duration: 0.3 }, 18.7);
+        tl.fromTo(K.q(LA, '.pC .rr'), { opacity: 0 }, { opacity: 1, duration: 0.25 }, 16.45);
+
+        /* app B: the 09:00 run session, with prices.csv open */
+        const rows = [
+          ['date,run,route,depart,return,price_usd', 'h'],
+          ['2026-12-12,21:00,PVG-MXP,2027-02-06,2027-02-20,<span class="pz">671</span>', ''],
+          ['2026-12-13,09:00,PVG-MXP,2027-02-06,2027-02-20,<span class="pz">669</span>', ''],
+          ['2026-12-13,21:00,PVG-MXP,2027-02-06,2027-02-20,<span class="pz p669">669</span>', ''],
+          ['2026-12-14,09:00,PVG-MXP,2027-02-06,2027-02-20,<span class="pz p589">589</span>', 'n'],
+        ];
+        const fview = `<div class="fhead">${K.icon('file-spreadsheet', 14)}<span>fare-watch/prices.csv</span><span class="grow"></span><span style="color:#777">CSV</span></div><div class="fview" style="padding-top:8px">${rows.map((r, i) => `<div class="ln ${r[1] === 'n' ? 'rnew' : ''}"><span class="no">${i + 1}</span><span style="${r[1] === 'h' ? 'color:#9a978f' : r[1] === 'n' ? 'color:#15803d;font-weight:700' : ''}">${r[0]}</span></div>`).join('')}</div>`;
+        const LB = K.html('<div class="layer"></div>'); stage.appendChild(LB);
+        LB.innerHTML = K.app({
+          bot: 'Fare Watch', initials: 'FW', color: '#0284c7', view: 'schedule',
+          sidebar: `<div class="pnl">${schedCard(true)}</div>`,
+          tabs: K.tabs([['Fare check · Today 09:00', 'calendar', 1]]),
+          chat: K.chat({ msgs: K.tool('Open web page', 'google.com/travel/flights', 'r1') + K.tool('Read', 'prices.csv', 'r2') + K.tool('Write', 'prices.csv', 'r3') + K.tool('Notified you', 'Telegram', 'r4') +
+            K.bot('<p>Lowest fare this morning: <b>PVG ⇄ MXP, $589</b>, down 12% from yesterday’s $669.</p><p>It’s under your $650 cap, so I sent you the alert with the booking link.</p>', 'rb') }),
+          ws: K.ws([['prices.csv', 'file-spreadsheet', 1], ['Browser', 'globe', 0], ['Terminal', 'square-terminal', 0]], fview),
+        });
+        const appB = K.q(LB, '.app');
+        K.camSet(appB, 1.5);
+        tl.fromTo(LB, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 16.7);
+        tl.set(LA, { opacity: 0 }, 17.0);
+        // run state in the sidebar card
+        const rr = K.q(LB, '.rr');
+        tl.fromTo(K.q(rr, '.spin'), { rotation: 0 }, { rotation: 1440, duration: 3.0, ease: 'none' }, 16.5);
+        tl.set(K.q(rr, '.spin'), { opacity: 0 }, 19.5);
+        tl.fromTo(K.q(rr, '.done'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 19.5);
+        tl.set(K.q(rr, '.rs'), { opacity: 0 }, 19.5);
+        tl.fromTo(K.q(rr, '.rs2'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 19.5);
+        tl.set(K.q(LB, '.nx1'), { opacity: 0 }, 19.5);
+        tl.fromTo(K.q(LB, '.nx2'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 19.5);
+        K.toolRun(tl, K.q(LB, '.r1'), 17.0, 0.9);
+        K.toolRun(tl, K.q(LB, '.r2'), 18.0, 0.35);
+        K.toolRun(tl, K.q(LB, '.r3'), 18.45, 0.35);
+        tl.fromTo(K.q(LB, '.rnew'), { opacity: 0, backgroundColor: 'rgba(22,163,74,0.14)' }, { opacity: 1, duration: 0.25 }, 18.8);
+        tl.to(K.q(LB, '.rnew'), { backgroundColor: 'rgba(22,163,74,0)', duration: 1.2 }, 19.3);
+        K.toolRun(tl, K.q(LB, '.r4'), 18.9, 0.35);
+        K.stream(tl, K.q(LB, '.rb'), 19.4, 20);
+        // the alert lands on the phone
+        const ph = K.html(K.phone({ name: 'Fare Watch', initials: 'FW', color: '#0284c7', time: '09:02', msgs: K.tgFare('09:02') }));
+        stage.appendChild(ph);
+        gsap.set(ph, { x: 1980, y: 76, scale: 1.1, transformOrigin: '0 0' });
+        tl.fromTo(ph, { x: 1980 }, { x: 1404, duration: 0.6, ease: 'power3.out' }, 19.2);
+        tl.fromTo(K.q(ph, '.tg-msg'), { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(1.5)' }, 19.75);
+        tl.to(ph, { x: 1980, duration: 0.5, ease: 'power2.in' }, 22.45);
+
+        // L7: yesterday's baseline is still on disk
+        const p669 = K.pos(K.q(LB, '.p669'), appB), p589 = K.pos(K.q(LB, '.p589'), appB);
+        K.camTo(tl, appB, 2.4, p589.cx - 170, p589.cy + 40, 22.75, 0.9);
+        const dim = K.html('<div style="position:absolute;left:0;top:0;width:720px;height:720px;background:#ffffff;z-index:30;pointer-events:none"></div>'); appB.appendChild(dim);
+        tl.fromTo(dim, { opacity: 0 }, { opacity: 0.72, duration: 0.6 }, 22.9);
+        const ov = K.svg(appB, 1280, 720); ov.style.zIndex = 40;
+        const ax = p589.cx - 300;
+        const lp1 = K.D.loop(ov, p669.cx, p669.cy, 21, 11, { strokeWidth: 2.4, stroke: '#7c3aed' });
+        const lp2 = K.D.loop(ov, p589.cx, p589.cy, 21, 11, { strokeWidth: 2.4, stroke: '#16a34a' });
+        const t1 = K.hw(appB, 'yesterday: $669', ax, p589.cy + 34, 22, '', 'z-index:41;color:#6d28d9');
+        const t2 = K.hw(appB, 'today: $589 (−12%)', ax, p589.cy + 70, 22, '', 'z-index:41;color:#15803d');
+        const ar1 = K.D.arrow(ov, ax + 170, p589.cy + 50, p669.cx - 26, p669.cy + 5, 0.3, { strokeWidth: 2, head: 9, stroke: '#7c3aed' });
+        const ar2 = K.D.arrow(ov, ax + 212, p589.cy + 86, p589.cx - 26, p589.cy + 7, 0.3, { strokeWidth: 2, head: 9, stroke: '#16a34a' });
+        K.draw(tl, lp1, 23.7, 0.45); K.write(tl, t1, 23.95, 0.6); K.draw(tl, ar1, 24.5, 0.4);
+        K.draw(tl, lp2, 25.1, 0.4); K.write(tl, t2, 25.35, 0.6); K.draw(tl, ar2, 25.9, 0.4);
+        tl.to({}, { duration: 0.01 }, 28.49);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

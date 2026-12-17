@@ -1,0 +1,148 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <script src="assets/js/prompts.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+  </style>
+  <!-- 04a Case 3, part 1 (39.5 s): edit a doc without the CLI. VO: L1 0.6–6.9 · L2 7.25–12.35 · L3 12.7–19.0 · L4 19.35–22.05 · L5 22.4–27.5 · L6 27.85–37.25 -->
+  <div id="root" data-composition-id="s04a-doc" data-width="1920" data-height="1080" data-duration="39.5">
+    <div class="stage" id="s04a-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's04a-doc';
+      const stage = document.getElementById('s04a-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const D = K.D;
+
+        /* L1: chapter */
+        const ch = K.chapter(stage, { no: 'Case 3', title: 'Docs & forms', tag: 'Hands-on', lineW: 760, pillW: 250 });
+        K.chapterIn(tl, ch, 0, false);
+        [ch.no, ch.title, ch.tag, ch.sticker].forEach((e) => tl.to(e, { opacity: 0, duration: 0.3 }, 6.95));
+        tl.to(ch.svg, { opacity: 0, duration: 0.3 }, 6.95);
+
+        /* L2: editing a doc through an API is a headache (7.25–12.35) */
+        const b2 = K.beat(ch.layer);
+        const doc = D.file(b2.sv, 330, 150, 210, 270, 6);
+        const docL = K.hw(b2.d, 'a Feishu / Lark doc', 435, 440, 42, '', 'transform:translateX(-50%)');
+        const head = [K.R(b2.sv, 'circle', [900, 270, 170]), K.R(b2.sv, 'path', ['M860 250 Q870 240 880 250']), K.R(b2.sv, 'path', ['M920 250 Q930 240 940 250']), K.R(b2.sv, 'path', ['M865 320 Q900 296 935 320'])];
+        const scrib = [K.R(b2.sv, 'path', ['M830 150 C 860 110 900 160 930 120 C 960 90 990 150 1000 130'], { stroke: '#dc2626', strokeWidth: 3.5, roughness: 2.4 }), K.R(b2.sv, 'path', ['M820 175 L 800 150 M 990 170 L 1015 145'], { stroke: '#dc2626', strokeWidth: 3.5 })];
+        const ar2 = D.arrow(b2.sv, 600, 280, 780, 280, -0.1, { strokeWidth: 3.2 });
+        const hd = K.hw(b2.d, 'edit it with AI = a headache', 1060, 240, 52, 'r');
+        K.draw(tl, doc, 7.3, 0.55, 0.03); K.write(tl, docL, 7.7, 0.6);
+        K.draw(tl, ar2, 8.4, 0.4); K.draw(tl, head, 8.8, 0.5, 0.06); K.draw(tl, scrib, 9.6, 0.5, 0.1); K.write(tl, hd, 10.0, 1.1);
+
+        /* L3: the usual setup steps (12.7–19.0) */
+        const steps = ['register an app', 'set up the CLI', 'OAuth scopes', 'API permissions'];
+        const sx = [150, 580, 1010, 1440], sw = 340;
+        const stepNodes = [], stepTxt = [];
+        steps.forEach((st, i) => {
+          stepNodes.push(D.box(b2.sv, sx[i], 610, sw, 120, { strokeWidth: 2.8 }));
+          stepTxt.push(K.hw(b2.d, st, sx[i] + sw / 2, 642, 42, '', 'transform:translateX(-50%)'));
+          if (i < 3) stepNodes.push(D.arrow(b2.sv, sx[i] + sw + 8, 670, sx[i + 1] - 10, 670, 0, { strokeWidth: 3, head: 18 }));
+        });
+        const stT = [13.2, 14.4, 15.7, 17.0];
+        steps.forEach((_, i) => { K.draw(tl, stepNodes[i * 2], stT[i], 0.4); K.write(tl, stepTxt[i], stT[i] + 0.2, 0.6); if (i < 3) K.draw(tl, stepNodes[i * 2 + 1], stT[i] + 0.7, 0.3); });
+        const sw2 = D.clock(b2.sv, 1446, 776, 32, 0, 30);
+        const swL = K.hw(b2.d, '~30 min of setup', 1490, 752, 40, 'm');
+        K.draw(tl, sw2, 17.9, 0.45, 0.05); K.write(tl, swL, 18.2, 0.6);
+
+        /* L4: skip all of it (19.35–22.05) */
+        const strike = [K.R(b2.sv, 'line', [120, 676, 1810, 664], { stroke: '#7c3aed', strokeWidth: 9, roughness: 2 })];
+        const skip = K.hw(b2.d, 'with Memoh: skip the CLI', 960, 800, 72, 'v', 'transform:translateX(-50%)');
+        K.draw(tl, strike, 19.45, 0.5); K.write(tl, skip, 19.9, 0.9);
+        tl.to(ch.layer, { opacity: 0, duration: 0.35 }, 22.05);
+
+        /* the app: Ops Desk (from 22.05) */
+        const L = K.html('<div class="layer"></div>'); stage.appendChild(L);
+        L.innerHTML = K.app({
+          bot: 'Ops Desk', initials: 'OD', color: '#059669', view: 'chat',
+          sidebar: K.sessions([['Today', [['New Session', '', 1], ['Arrival card for Feb trip', '11:20']]], ['This week', [['Release notes draft', ''], ['Vendor invoices', '']]]]),
+          tabs: K.tabs([['New Session', 'message-circle', 1]]),
+          chat: K.chat({ welcome: 'What are we working on today?', value: PROMPTS.doc,
+            msgs: K.userLong(K.unhl(PROMPTS.doc), 'mu') +
+              K.tool('Open web page', 'memoh.feishu.cn/docx/Wk3pR…', 'q0') + K.tool('Read page content', '', 'q1') + K.tool('Click', '“Weekly Progress”', 'q2') +
+              K.tool('Fill', 'Payments restored → Completed', 'q3') + K.tool('Type', 'Note', 'q4') + K.tool('Type', 'About Memoh (EN)', 'q5') + K.tool('Press key', '<code>⌘S</code>', 'q6') +
+              K.bot('<p>Done. In <b>Weekly Progress</b>, payments are now <b>Completed</b>, the Memoh Pay note is added, and the English blurb under it reads more naturally. Saved.</p>', 'mb') }),
+          ws: K.ws([['Browser', 'globe', 1], ['Terminal', 'square-terminal', 0]], K.browser('<span class="u">memoh.feishu.cn/docx/Wk3pR…</span>', `<div class="pg" style="position:absolute;inset:0">${K.docPage(false)}</div><div class="doc-hl h1"></div><div class="doc-hl h2"></div>`)),
+        });
+        const app = K.q(L, '.app'), chat = K.q(L, '.chat'), cw = K.q(L, '.composer-wrap'), comp = K.q(L, '.composer'), val = K.q(comp, '.c-val'), ws = K.q(L, '.ws');
+        K.camSet(app, 1.5);
+        gsap.set(cw, { position: 'absolute', left: 0, right: 0, top: 236 });
+        // measure the browser page with the pane open, then the composer with it closed
+        const page = K.q(L, '.page');
+        const sec = K.q(L, '.d-sec'), note = K.q(L, '.doc-note'), blurb = K.q(L, '.d-old').parentNode;
+        const pSec = K.pos(sec, page), pNote = K.pos(note, page), pBl = K.pos(blurb, page), pagePos = K.pos(page, app), pageW = page.offsetWidth;
+        gsap.set(ws, { width: 0, overflow: 'hidden', borderLeftWidth: 0 });
+        val.style.display = 'block'; const cpBig = K.pos(comp, app); const sb = K.pos(K.q(comp, '.c-send'), app);
+        val.style.display = 'none'; const smallH = cw.offsetHeight; const chatH = chat.offsetHeight;
+        tl.fromTo(L, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 22.05);
+
+        /* L5: paste the link and the instructions (22.4–27.5) */
+        gsap.set(app, K.camVals(1.85, cpBig.cx, cpBig.cy + 10));
+        K.paste(tl, comp, 22.8);
+        tl.fromTo(K.q(comp, '.hA'), { backgroundColor: 'rgba(118,75,229,0)', color: '#191816' }, { backgroundColor: 'rgba(118,75,229,0.16)', color: '#3b1a86', duration: 0.3 }, 23.6);
+        const cur = K.cursor(app);
+        K.curAt(cur, sb.cx - 150, sb.cy + 90); gsap.set(cur, { scale: 0.8 });
+        tl.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 26.2);
+        K.curTo(tl, cur, sb.cx - 4, sb.cy - 2, 26.3, 0.5);
+        K.click(tl, cur, sb.cx - 4, sb.cy - 2, 26.9);
+        K.send(tl, comp, 26.95);
+        tl.to(cur, { opacity: 0, duration: 0.2 }, 27.15);
+        tl.to(K.q(chat, '.welcome'), { opacity: 0, duration: 0.25 }, 27.0);
+        tl.to(cw, { y: chatH - smallH - 236, duration: 0.5, ease: 'power3.inOut' }, 27.1);
+        K.camTo(tl, app, 1.5, 640, 360, 27.05, 0.8);
+        K.in(tl, K.q(L, '.mu'), 27.3, 0.35, 16);
+
+        /* L6: the cloud computer's browser opens the doc and edits it (27.85–37.25) */
+        tl.to(ws, { width: 560, borderLeftWidth: 1.2, duration: 0.6, ease: 'power3.inOut' }, 27.6);
+        K.toolRun(tl, K.q(L, '.q0'), 27.9, 0.7);
+        const u = K.q(L, '.url .u');
+        K.type(tl, u, 28.0, 40);
+        tl.fromTo(K.q(L, '.pg'), { opacity: 0 }, { opacity: 1, duration: 0.3 }, 28.6);
+        K.toolRun(tl, K.q(L, '.q1'), 28.75, 0.45);
+        K.camTo(tl, app, 1.9, pagePos.x + pSec.x + 260, pagePos.y + pSec.y + 120, 29.2, 0.9);
+        // while zoomed on the doc the empty composer would sit under the subtitles; it is off-topic here, so let it fade
+        tl.to(cw, { opacity: 0, duration: 0.45 }, 29.3); tl.to(cw, { opacity: 1, duration: 0.45 }, 35.5);
+        K.toolRun(tl, K.q(L, '.q2'), 29.35, 0.35);
+        const hlb = K.q(L, '.doc-hl.h1'), hlb2 = K.q(L, '.doc-hl.h2');
+        gsap.set(hlb, { left: 24, top: pSec.y - 8, width: pageW - 48, height: pNote.y + pNote.h - pSec.y + 16 });
+        gsap.set(hlb2, { left: 24, top: pBl.y - 28, width: pageW - 48, height: pBl.h + 36 });
+        tl.fromTo(hlb, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3 }, 29.75);
+        // status chip
+        K.toolRun(tl, K.q(L, '.q3'), 30.25, 0.4);
+        tl.to(K.q(L, '.d-wip'), { opacity: 0, duration: 0.15 }, 30.7);
+        tl.fromTo(K.q(L, '.d-ok'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 30.75);
+        // note
+        K.toolRun(tl, K.q(L, '.q4'), 31.3, 1.1);
+        const dn = K.q(L, '.d-note');
+        K.stream(tl, dn, 31.45, 9);
+        // blurb rewrite
+        tl.to(hlb, { opacity: 0, duration: 0.25 }, 32.6);
+        tl.fromTo(hlb2, { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.3 }, 32.7);
+        K.toolRun(tl, K.q(L, '.q5'), 32.6, 1.7);
+        const old = K.q(L, '.d-old'), nw = K.q(L, '.d-new');
+        tl.set(old, { textDecoration: 'line-through', textDecorationColor: '#e5484d', color: '#8f959e' }, 32.75);
+        tl.to(old, { opacity: 0, duration: 0.3 }, 33.3);
+        K.stream(tl, nw, 33.5, 14);
+        // save
+        K.toolRun(tl, K.q(L, '.q6'), 34.9, 0.3);
+        tl.to(hlb2, { opacity: 0, duration: 0.3 }, 35.0);
+        tl.fromTo(K.q(L, '.doc-saved'), { opacity: 0 }, { opacity: 1, duration: 0.25 }, 35.25);
+        tl.to(K.q(L, '.d-meta-b'), { opacity: 0, duration: 0.2 }, 35.25);
+        tl.fromTo(K.q(L, '.d-meta-a'), { opacity: 0 }, { opacity: 1, duration: 0.25 }, 35.3);
+        K.camTo(tl, app, 1.5, 640, 360, 35.4, 0.8);
+        K.stream(tl, K.q(L, '.mb'), 35.8, 20);
+        tl.to({}, { duration: 0.01 }, 39.49);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

@@ -1,0 +1,197 @@
+<template>
+  <link rel="stylesheet" href="assets/css/kit.css" />
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/rough.js"></script>
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/kit.js"></script>
+  <style>
+    @font-face { font-family: 'Smiley Sans'; src: url('assets/fonts/SmileySans-Oblique.ttf'); font-weight: 100 900; font-style: normal; }
+    #root { position: absolute; inset: 0; background: #ffffff; }
+  </style>
+  <!-- 01 Hook (38 s). VO: L1 0.6–7.7 · L2 8.05–15.85 · L3 16.2–22.9 · L4 23.25–29.55 · L5 29.9–35.4 -->
+  <div id="root" data-composition-id="s01-hook" data-width="1920" data-height="1080" data-duration="38">
+    <div class="stage" id="s01-stage"></div>
+  </div>
+  <script>
+    (function () {
+      const ID = 's01-hook';
+      const stage = document.getElementById('s01-stage');
+      K.ready(() => {
+        const tl = gsap.timeline({ paused: true });
+        const ck = K.icon('check', 13, 2.6);
+
+        /* ---------- paper 1: chatbot vs agent cloud computer (0–8.5) ---------- */
+        const P1 = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P1);
+        const s1 = K.svg(P1);
+        const win = K.D.window(s1, 230, 300, 540, 360);
+        const b1 = K.D.bubble(s1, 268, 366, 330, 70, true), b2 = K.D.bubble(s1, 404, 464, 330, 70, false), b3 = K.D.bubble(s1, 268, 562, 300, 66, true);
+        const t1 = K.hw(P1, 'hi! how can I help?', 292, 382, 31, 'l'), t2 = K.hw(P1, 'find me cheap flights', 428, 480, 31, 'l'), t3 = K.hw(P1, 'sure, try searching…', 292, 576, 31, 'l');
+        const capA = K.hw(P1, 'a chatbot', 340, 712, 62), subA = K.hw(P1, 'it talks back', 346, 792, 40, 'l m');
+        const vs = K.hw(P1, 'vs', 908, 452, 84, 'v');
+        const mon = K.D.monitor(s1, 1150, 300, 520);
+        const term = K.hw(P1, '>_', 1196, 330, 44, 'l');
+        const glb = [K.R(s1, 'circle', [1345, 465, 92]), K.R(s1, 'ellipse', [1345, 465, 40, 92], { strokeWidth: 2.4 }), K.R(s1, 'line', [1299, 465, 1391, 465], { strokeWidth: 2.4 })];
+        const fol = K.D.folder(s1, 1430, 428, 96, 74);
+        const clk = K.D.clock(s1, 1590, 466, 40, 9, 0);
+        const cld = K.D.cloud(s1, 1730, 262, 170, { strokeWidth: 2.6 });
+        const mas = K.html('<img class="sticker" src="assets/img/logo-solid.png" style="left:1328px;top:186px;width:164px">'); P1.appendChild(mas);
+        const capB = K.hw(P1, 'an agent cloud computer', 1086, 712, 60), subB = K.hw(P1, 'it works on its own computer', 1092, 822, 40, 'l m');
+        const loopB = K.D.loop(s1, 1436, 746, 400, 54);
+
+        K.draw(tl, win, 0.15, 0.55, 0.05);
+        K.draw(tl, b1, 0.55, 0.35); K.write(tl, t1, 0.75, 0.45);
+        K.draw(tl, b2, 1.05, 0.35); K.write(tl, t2, 1.25, 0.45);
+        K.draw(tl, b3, 1.55, 0.35); K.write(tl, t3, 1.75, 0.45);
+        K.write(tl, capA, 1.2, 0.55); K.write(tl, subA, 1.7, 0.5);
+        K.write(tl, vs, 2.5, 0.35);
+        K.draw(tl, mon, 2.9, 0.55, 0.08);
+        K.write(tl, term, 3.35, 0.3);
+        K.draw(tl, glb, 3.5, 0.4, 0.05); K.draw(tl, fol, 3.75, 0.4); K.draw(tl, clk, 3.95, 0.4, 0.05); K.draw(tl, cld, 4.15, 0.45);
+        tl.fromTo(mas, { opacity: 0, y: -30, rotation: -10 }, { opacity: 1, y: 0, rotation: 4, duration: 0.55, ease: 'back.out(2)' }, 3.85);
+        K.write(tl, capB, 4.4, 0.75); K.write(tl, subB, 5.1, 0.65);
+        K.draw(tl, loopB, 6.0, 0.55);
+        // zoom into the monitor, cut to the real app
+        gsap.set(P1, { transformOrigin: '1410px 461px' });
+        tl.to(P1, { scale: 3.4, duration: 0.75, ease: 'power3.in' }, 7.75);
+        tl.to(P1, { opacity: 0, duration: 0.3 }, 8.2);
+
+        /* ---------- app montage: three running Bots (8.2–23.8) ---------- */
+        const mk = (cfg) => { const L = K.html('<div class="layer"></div>'); L.innerHTML = K.app(cfg); stage.appendChild(L); const app = K.q(L, '.app'); K.camSet(app); gsap.set(L, { opacity: 0 }); return { L, app }; };
+        // Bot 1: Fare Watch — schedule panel + prices.csv
+        const priceRows = [
+          ['date,run,route,depart,return,price_usd', 'd'],
+          ['2026-12-12,21:00,PVG-MXP,2027-02-06,2027-02-20,671', ''],
+          ['2026-12-13,09:00,PVG-MXP,2027-02-06,2027-02-20,669', ''],
+          ['2026-12-13,21:00,PVG-MXP,2027-02-06,2027-02-20,669', ''],
+          ['2026-12-14,09:00,PVG-MXP,2027-02-06,2027-02-20,589', 'g'],
+        ];
+        const fview = `<div class="fhead">${K.icon('file-spreadsheet', 14)}<span>fare-watch/prices.csv</span><span class="grow"></span><span style="color:#777">CSV</span></div><div class="fview" style="padding-top:8px">${priceRows.map((r, i) => `<div class="ln"><span class="no">${i + 1}</span><span class="${r[1] === 'g' ? 'g' : ''}" style="${r[1] === 'd' ? 'color:#9a978f' : r[1] === 'g' ? 'color:#15803d;font-weight:700' : ''}">${r[0]}</span></div>`).join('')}</div>`;
+        const A1 = mk({
+          bot: 'Fare Watch', initials: 'FW', color: '#0284c7', view: 'schedule',
+          sidebar: `<div class="grp">Tasks</div><div class="sched"><div class="sched-h"><div><div class="sched-n">Fare check</div><div class="sched-d">Daily · 09:00, 21:00</div><div class="sched-d">Next run Today 21:00</div></div><span class="switch" data-on="1"></span></div>
+            <div class="run"><span class="r-t">Today 09:00</span><span class="ok">${ck}</span><span>Notified you</span></div>
+            <div class="run"><span class="r-t">Yesterday 21:00</span><span class="ok">${ck}</span><span>No change</span></div>
+            <div class="run"><span class="r-t">Yesterday 09:00</span><span class="ok">${ck}</span><span>No change</span></div>
+            <div class="run"><span class="r-t">Dec 12 21:00</span><span class="ok">${ck}</span><span>Notified you</span></div>
+            <div class="run"><span class="r-t">Dec 12 09:00</span><span class="ok">${ck}</span><span>No change</span></div></div>`,
+          tabs: K.tabs([['Fare check · Today 09:00', 'calendar', 1]]),
+          chat: K.chat({ msgs: K.tool('Open web page', 'google.com/travel/flights', 'done1') + K.tool('Read', 'prices.csv', 'done1') + K.tool('Write', 'prices.csv', 'done1') + K.tool('Notified you', '', 'done1') +
+            K.bot('<p>Lowest fare this morning: <b>PVG ⇄ MXP, $589</b>, down 12% from yesterday’s $669.</p><p>It’s under your $650 cap, so I sent you the alert with the booking link.</p>') }),
+          ws: K.ws([['prices.csv', 'file-spreadsheet', 1], ['Browser', 'globe', 0], ['Terminal', 'square-terminal', 0]], fview),
+        });
+        // Bot 2: News Desk — listener in the terminal
+        const termLines = [
+          '<span class="p">$</span> tail -f /data/news-bot/logs/listener.log',
+          '<span class="d">[01:58:05]</span> poll ok · 12 headlines · top score 44',
+          '<span class="d">[01:58:35]</span> poll ok · 9 headlines · top score 38',
+          '<span class="d">[01:59:05]</span> poll ok · 14 headlines · top score 51',
+          '<span class="d">[01:59:35]</span> poll ok · 7 headlines · top score 29',
+          '<span class="d">[02:00:05]</span> poll ok · 11 headlines · top score 47',
+          '<span class="d">[02:00:35]</span> poll ok · 10 headlines · top score 40',
+          '<span class="d">[02:01:05]</span> <span class="y">⚑ 82 A bullish</span> <span class="w">Iran says oil tanker hit a sea mine…</span>',
+          '<span class="d">[02:01:05]</span> <span class="g">→ telegram sent</span> · archived signals/2026-12-12.jsonl',
+          '<span class="d">[02:01:35]</span> poll ok · 13 headlines · top score 35',
+        ];
+        const A2 = mk({
+          bot: 'News Desk', initials: 'ND', color: '#d97706', view: 'chat',
+          sidebar: K.sessions([['Today', [['Start the news listener', '', 1], ['Signal review', '09:12'], ['Tune the scorer', '08:40']]], ['Yesterday', [['Backtest notes', ''], ['Import from old agent', '']]]]),
+          tabs: K.tabs([['Start the news listener', 'message-circle', 1]]),
+          chat: K.chat({ msgs: K.user('Status?') + K.tool('Background status', 'listener.py', 'done2') +
+            K.bot('<p>The listener has been running for <b>14 days</b> with no restarts. Today it polled the feed 2,016 times; 3 headlines scored 80 or higher and went to your Telegram.</p>') }),
+          ws: K.ws([['listener.log', 'square-terminal', 1], ['Files', 'folder', 0]], `<div class="term">${termLines.map((l) => `<div class="tl2">${l}</div>`).join('')}</div>`),
+        });
+        // Bot 3: Ops Desk — doc edited in the browser
+        const A3 = mk({
+          bot: 'Ops Desk', initials: 'OD', color: '#059669', view: 'chat',
+          sidebar: K.sessions([['Today', [['Update the roadmap doc', '', 1], ['Arrival card for Feb trip', '11:20']]], ['This week', [['Release notes draft', ''], ['Vendor invoices', '']]]]),
+          tabs: K.tabs([['Update the roadmap doc', 'message-circle', 1]]),
+          chat: K.chat({ msgs: K.tool('Open web page', 'memoh.feishu.cn/docx/…', 'done3') + K.tool('Fill', 'Weekly Progress', 'done3') + K.tool('Type', 'About Memoh (EN)', 'done3') +
+            K.bot('<p>Done. In <b>Weekly Progress</b>: payments are now <b>Completed</b>, the Memoh Pay note is added, and the English blurb is polished. Saved.</p>') }),
+          ws: K.ws([['Browser', 'globe', 1], ['Terminal', 'square-terminal', 0]], K.browser('memoh.feishu.cn/docx/Wk3pR…', K.docPage(true))),
+        });
+        // Bot 1 again: the original prompt, with copy
+        const flightPrompt = 'Set up a flight price monitor for round-trip flights from Shanghai to Milan or Paris next February, with a budget cap of $650. Create a recurring schedule to check prices automatically every day at 9 AM and 9 PM, and log the results locally to track price history. If the price drops below $650 or falls by more than 10% compared to yesterday, notify me immediately with the booking link.';
+        const A4 = mk({
+          bot: 'Fare Watch', initials: 'FW', color: '#0284c7', view: 'chat',
+          sidebar: K.sessions([['Pinned', [['Set up the fare monitor', '', 1]]], ['Schedule runs', [['Fare check · Today 09:00', ''], ['Fare check · Yesterday 21:00', ''], ['Fare check · Yesterday 09:00', '']]]]),
+          tabs: K.tabs([['Set up the fare monitor', 'message-circle', 1]]),
+          chat: K.chat({ msgs: K.user(flightPrompt, 'mu4') + `<div class="acts" style="display:flex;justify-content:flex-end;gap:6px;margin:-8px 4px 10px;color:#8b8984"><span class="cp" style="width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:#f4f3f1">${K.icon('copy', 14)}</span><span style="width:26px;height:26px;display:grid;place-items:center">${K.icon('square-pen', 14)}</span></div>` +
+            K.tool('Create schedule', 'Fare check · daily 09:00, 21:00', 'done4') + K.bot('<p>Done. <b>Fare check</b> runs every day at 9:00 and 21:00.</p>') }),
+        });
+
+        // montage timing
+        const showApp = (o, t, d = 0.3) => tl.fromTo(o.L, { opacity: 0 }, { opacity: 1, duration: d, ease: 'power1.out' }, t);
+        const hideApp = (o, t, d = 0.25) => tl.to(o.L, { opacity: 0, duration: d }, t);
+        // Bot 1
+        tl.fromTo(A1.L, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.45, ease: 'power2.out' }, 8.05);
+        K.qa(A1.L, '.done1').forEach((r, i) => K.toolRun(tl, r, 8.35 + i * 0.32, 0.25));
+        K.stream(tl, K.q(A1.L, '.m-bot'), 9.75, 22);
+        tl.fromTo(A1.app.parentNode, { scale: 1 }, { scale: 1.035, duration: 4.0, ease: 'sine.inOut' }, 8.4);
+        hideApp(A1, 12.2);
+        // Bot 2
+        showApp(A2, 12.15);
+        K.toolRun(tl, K.q(A2.L, '.done2'), 12.5, 0.4);
+        K.stream(tl, K.q(A2.L, '.m-bot'), 13.0, 22);
+        K.qa(A2.L, '.tl2').forEach((l, i) => tl.fromTo(l, { opacity: 0 }, { opacity: 1, duration: 0.05 }, 12.3 + i * 0.36));
+        tl.fromTo(A2.app.parentNode, { scale: 1 }, { scale: 1.035, duration: 3.9, ease: 'sine.inOut' }, 12.3);
+        hideApp(A2, 16.05);
+        // Bot 3
+        showApp(A3, 16.0);
+        K.qa(A3.L, '.done3').forEach((r, i) => K.toolRun(tl, r, 16.25 + i * 0.3, 0.25));
+        K.stream(tl, K.q(A3.L, '.m-bot'), 17.25, 24);
+        tl.fromTo(A3.app.parentNode, { scale: 1 }, { scale: 1.035, duration: 3.2, ease: 'sine.inOut' }, 16.1);
+        hideApp(A3, 19.25);
+        // Bot 1: the prompt itself, then copy
+        showApp(A4, 19.2);
+        K.toolRun(tl, K.q(A4.L, '.done4'), 19.2, 0.01);
+        const cp = K.q(A4.L, '.cp');
+        const bub = K.pos(K.q(A4.L, '.mu4 .bubble'), A4.app), cpp = K.pos(cp, A4.app);
+        K.camTo(tl, A4.app, 2.0, bub.cx, bub.cy + 20, 19.45, 1.0, 'power2.inOut');
+        const cur = K.cursor(A4.app); K.curAt(cur, cpp.cx - 120, cpp.cy + 120); gsap.set(cur, { scale: 0.8 });
+        tl.fromTo(cur, { opacity: 0 }, { opacity: 1, duration: 0.2 }, 20.4);
+        K.curTo(tl, cur, cpp.cx - 4, cpp.cy - 3, 20.5, 0.8);
+        K.click(tl, cur, cpp.cx - 4, cpp.cy - 3, 21.4);
+        const tip = K.html(`<div style="position:absolute;left:${cpp.cx - 40}px;top:${cpp.y + cpp.h + 6}px;height:24px;padding:0 9px;border-radius:7px;background:#191816;color:#fff;font:600 11.5px Inter,sans-serif;display:flex;align-items:center;gap:5px;z-index:60">${K.icon('check', 12, 2.6)}Copied</div>`);
+        A4.app.appendChild(tip); K.in(tl, tip, 21.45, 0.2, 4);
+        K.set(tl, cp, { style: 'width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:#e5e2e0;color:#191816' }, 21.4);
+        hideApp(A4, 23.45, 0.35);
+
+        /* ---------- paper 2: tried Grok Bot first → switched; roadmap (23.5–38) ---------- */
+        const P2 = K.html('<div class="layer"><div class="paper"></div></div>'); stage.appendChild(P2);
+        tl.fromTo(P2, { opacity: 0 }, { opacity: 1, duration: 0.35 }, 23.5);
+        const s2 = K.svg(P2);
+        const h1 = K.hw(P2, 'I tried all of these on', 200, 186, 46, 'l');
+        const gk = K.hw(P2, 'Grok Bot', 250, 258, 98);
+        const gkBox = K.D.box(s2, 218, 256, 448, 132);
+        const sw = K.hw(P2, 'then switched to', 780, 222, 40, 'l m');
+        const arr = K.D.arrow(s2, 726, 330, 1172, 322, -0.2, { strokeWidth: 4 });
+        const m2 = K.html('<img class="sticker" src="assets/img/logo-solid.png" style="left:1214px;top:196px;width:232px">'); P2.appendChild(m2);
+        const mm = K.hw(P2, 'Memoh', 1478, 262, 98, 'v');
+        K.write(tl, h1, 23.9, 0.6);
+        K.write(tl, gk, 24.45, 0.55); K.draw(tl, gkBox, 24.7, 0.5);
+        K.draw(tl, arr, 26.0, 0.6); K.write(tl, sw, 26.2, 0.55);
+        tl.fromTo(m2, { opacity: 0, scale: 0.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.55, ease: 'back.out(1.8)' }, 26.7);
+        K.write(tl, mm, 27.0, 0.55);
+        // roadmap
+        const rl = [K.R(s2, 'line', [230, 760, 1700, 760], { strokeWidth: 3 })];
+        const xs = [330, 760, 1190, 1610];
+        const labs = [['Case 1', 'flight monitor'], ['Case 2', 'news trading bot'], ['Case 3', 'docs & forms'], ['Why I switched', 'BYOK + pricing']];
+        const dots = xs.map((x, i) => K.R(s2, 'circle', [x, 760, 26], { fill: i === 3 ? '#7c3aed' : '#1d1b24', fillStyle: 'solid', strokeWidth: 2 }));
+        const L1 = labs.map(([a], i) => K.hw(P2, a, xs[i], 800, 44, i === 3 ? 'v' : '', 'transform:translateX(-50%)'));
+        const L2 = labs.map(([, b], i) => K.hw(P2, b, xs[i], 856, 34, 'l m', 'transform:translateX(-50%)'));
+        K.draw(tl, rl, 29.95, 0.7);
+        dots.forEach((d, i) => tl.fromTo(d, { opacity: 0, scale: 0.2, svgOrigin: `${xs[i]} 760` }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2.5)' }, 30.2 + i * 0.45));
+        L1.forEach((e, i) => K.write(tl, e, 30.35 + i * 0.45, 0.4));
+        L2.forEach((e, i) => K.write(tl, e, 30.6 + i * 0.45, 0.4));
+        const lp = K.D.loop(s2, 1610, 834, 200, 78);
+        K.draw(tl, lp, 32.7, 0.6);
+        const arr2 = K.D.arrow(s2, 1420, 610, 1560, 720, 0.25, { stroke: '#7c3aed', strokeWidth: 3.5 });
+        const endT = K.hw(P2, 'at the end', 1290, 560, 40, 'v l');
+        K.write(tl, endT, 33.3, 0.5); K.draw(tl, arr2, 33.55, 0.45);
+        tl.to({}, { duration: 0.01 }, 37.99);
+
+        (window.__timelines = window.__timelines || {})[ID] = tl;
+      });
+    })();
+  </script>
+</template>

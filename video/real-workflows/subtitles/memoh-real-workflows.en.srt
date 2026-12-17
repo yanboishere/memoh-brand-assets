@@ -1,0 +1,511 @@
+1
+00:00:00,600 --> 00:00:03,617
+A lot of people ask what actually separates
+
+2
+00:00:03,617 --> 00:00:08,017
+an agent cloud computer like Memoh from a regular chatbot.
+
+3
+00:00:08,050 --> 00:00:09,917
+Instead of talking theory,
+
+4
+00:00:09,917 --> 00:00:12,917
+I’m going to break down the real workflows
+
+5
+00:00:12,917 --> 00:00:16,167
+I’ve been running for the past few weeks—
+
+6
+00:00:16,200 --> 00:00:20,417
+and I’ll show you the exact prompts I sent to Memoh
+
+7
+00:00:20,417 --> 00:00:23,217
+so you can copy them directly.
+
+8
+00:00:23,250 --> 00:00:27,300
+I actually tried building all of these on Grok Bot first
+
+9
+00:00:27,300 --> 00:00:29,867
+before switching over to Memoh.
+
+10
+00:00:29,900 --> 00:00:32,033
+At the end of the video,
+
+11
+00:00:32,033 --> 00:00:35,800
+I’ll break down why I made the switch.
+
+12
+00:00:38,600 --> 00:00:41,183
+First up is my flight monitor bot,
+
+13
+00:00:41,183 --> 00:00:44,017
+which has been running for weeks.
+
+14
+00:00:44,050 --> 00:00:47,500
+For price tracking, reliable scheduling is everything—
+
+15
+00:00:47,500 --> 00:00:51,467
+you don’t want to manually prompt an AI every single day.
+
+16
+00:00:51,500 --> 00:00:54,300
+Look at the prompt I sent:
+
+17
+00:00:54,800 --> 00:00:57,933
+I told Memoh to set a recurring schedule
+
+18
+00:00:57,933 --> 00:00:59,350
+for 9 AM and 9 PM,
+
+19
+00:00:59,350 --> 00:01:01,150
+log the prices locally,
+
+20
+00:01:01,150 --> 00:01:04,517
+and compare them against previous days.
+
+21
+00:01:04,550 --> 00:01:05,800
+Once you send that,
+
+22
+00:01:05,800 --> 00:01:09,167
+Memoh sets up the cron schedule automatically.
+
+23
+00:01:09,200 --> 00:01:12,100
+On cue, it wakes up, checks the routes,
+
+24
+00:01:12,100 --> 00:01:14,700
+compares against the saved history,
+
+25
+00:01:14,700 --> 00:01:17,317
+and pings me if there’s a drop.
+
+26
+00:01:17,350 --> 00:01:19,917
+Because everything lives in one persistent VM,
+
+27
+00:01:19,917 --> 00:01:22,450
+it never forgets yesterday’s baseline.
+
+28
+00:01:23,600 --> 00:01:26,767
+The second case is a bit more hardcore:
+
+29
+00:01:26,767 --> 00:01:28,617
+a news trading bot.
+
+30
+00:01:28,650 --> 00:01:31,150
+It hooks into a live news feed API,
+
+31
+00:01:31,150 --> 00:01:33,933
+scores breaking headlines in real time,
+
+32
+00:01:33,933 --> 00:01:35,967
+and sends trade signals.
+
+33
+00:01:36,000 --> 00:01:38,717
+The biggest risk here is downtime.
+
+34
+00:01:38,750 --> 00:01:40,617
+Run this on your Mac,
+
+35
+00:01:40,617 --> 00:01:44,567
+and it dies the moment you close the lid.
+
+36
+00:01:44,600 --> 00:01:46,867
+Try it in a standard chat UI,
+
+37
+00:01:46,867 --> 00:01:51,617
+and it can’t stay online polling an API around the clock.
+
+38
+00:01:51,650 --> 00:01:54,967
+With Memoh, you get an always-on cloud computer—
+
+39
+00:01:55,000 --> 00:01:58,017
+even while my laptop is off and I’m asleep,
+
+40
+00:01:58,017 --> 00:01:59,983
+it’s still watching the feed
+
+41
+00:01:59,983 --> 00:02:03,600
+and pushing alerts the second something moves.
+
+42
+00:02:04,400 --> 00:02:07,450
+This also highlights one of my favorite features:
+
+43
+00:02:07,450 --> 00:02:09,017
+Memoh’s File System.
+
+44
+00:02:09,050 --> 00:02:11,867
+I actually started building this trading bot
+
+45
+00:02:11,867 --> 00:02:13,267
+on another agent.
+
+46
+00:02:13,300 --> 00:02:14,383
+When I moved over,
+
+47
+00:02:14,383 --> 00:02:17,583
+I simply imported all the existing automation scripts
+
+48
+00:02:17,583 --> 00:02:20,250
+along with my previous conversation memories
+
+49
+00:02:20,250 --> 00:02:22,617
+straight into Memoh’s file system.
+
+50
+00:02:22,650 --> 00:02:26,300
+Memoh read them and picked up right where I left off—
+
+51
+00:02:26,300 --> 00:02:28,550
+zero starting from scratch.
+
+52
+00:02:33,400 --> 00:02:35,933
+Going forward, I can also have it log
+
+53
+00:02:35,933 --> 00:02:38,050
+every historical trading signal
+
+54
+00:02:38,050 --> 00:02:41,517
+directly into the file system for easy review.
+
+55
+00:02:41,550 --> 00:02:43,333
+And we really encourage you
+
+56
+00:02:43,333 --> 00:02:46,650
+to import your existing memories from other agents
+
+57
+00:02:46,650 --> 00:02:48,367
+into Memoh’s file system
+
+58
+00:02:48,400 --> 00:02:53,100
+so all your past context stays portable and ready to use.
+
+59
+00:02:54,100 --> 00:02:57,717
+The third workflow is my favorite for day-to-day work,
+
+60
+00:02:57,717 --> 00:03:00,717
+and it’s all about hands-on operability.
+
+61
+00:03:00,750 --> 00:03:04,767
+Normally, getting an AI to edit a Feishu or Lark doc
+
+62
+00:03:04,767 --> 00:03:06,167
+is a headache—
+
+63
+00:03:06,200 --> 00:03:09,250
+you have to register an app, wrestle with CLIs,
+
+64
+00:03:09,250 --> 00:03:12,817
+configure OAuth scopes, and debug API permissions.
+
+65
+00:03:12,850 --> 00:03:15,867
+With Memoh, I skip the CLI completely.
+
+66
+00:03:15,900 --> 00:03:19,250
+I just drop the doc link and my instructions
+
+67
+00:03:19,250 --> 00:03:21,317
+straight into the chat.
+
+68
+00:03:21,350 --> 00:03:24,917
+Because Memoh lives inside a full cloud computer,
+
+69
+00:03:24,917 --> 00:03:28,567
+it opens the page, navigates to the right section,
+
+70
+00:03:28,567 --> 00:03:31,150
+makes the edits, and saves it.
+
+71
+00:03:33,400 --> 00:03:35,900
+And here’s a bonus side case I love:
+
+72
+00:03:35,900 --> 00:03:39,617
+auto-filling digital arrival cards before a trip.
+
+73
+00:03:39,650 --> 00:03:42,800
+Typing out your passport number, flight details,
+
+74
+00:03:42,800 --> 00:03:46,267
+and hotel address every time you fly is tedious.
+
+75
+00:03:46,300 --> 00:03:50,117
+Since I already keep my personal info stored locally
+
+76
+00:03:50,117 --> 00:03:51,517
+inside my Memoh VM,
+
+77
+00:03:51,517 --> 00:03:55,217
+I just drop the arrival card link in the chat—
+
+78
+00:03:55,250 --> 00:03:58,983
+Memoh opens the page, fills out every field automatically,
+
+79
+00:03:58,983 --> 00:04:01,633
+and sends me a screenshot to double-check
+
+80
+00:04:01,633 --> 00:04:03,450
+before hitting submit.
+
+81
+00:04:05,400 --> 00:04:08,067
+Now, you might be wondering about privacy—
+
+82
+00:04:08,067 --> 00:04:12,017
+and that’s the whole point of a dedicated cloud computer.
+
+83
+00:04:12,050 --> 00:04:15,467
+Every account gets its own isolated virtual machine.
+
+84
+00:04:15,500 --> 00:04:16,983
+Your sensitive info stays
+
+85
+00:04:16,983 --> 00:04:18,833
+inside your private environment
+
+86
+00:04:18,833 --> 00:04:20,517
+instead of being handed over
+
+87
+00:04:20,517 --> 00:04:22,917
+to random third-party form fillers.
+
+88
+00:04:22,950 --> 00:04:24,200
+You get full automation
+
+89
+00:04:24,200 --> 00:04:26,450
+without compromising your privacy.
+
+90
+00:04:28,100 --> 00:04:31,633
+Now, back to what I mentioned at the beginning:
+
+91
+00:04:31,633 --> 00:04:35,117
+I tried building all of these on Grok Bot.
+
+92
+00:04:35,150 --> 00:04:37,283
+Why did I switch to Memoh?
+
+93
+00:04:37,283 --> 00:04:41,367
+It comes down to two things: BYOK and pricing.
+
+94
+00:04:41,400 --> 00:04:44,717
+First, BYOK—Bring Your Own Key.
+
+95
+00:04:44,750 --> 00:04:47,467
+Different tasks call for different models.
+
+96
+00:04:47,500 --> 00:04:50,483
+For writing backend scripts or complex logic,
+
+97
+00:04:50,483 --> 00:04:51,967
+I might want Claude;
+
+98
+00:04:52,000 --> 00:04:54,017
+for writing, I prefer Gemini—
+
+99
+00:04:54,017 --> 00:04:58,067
+in fact, this very video script was written with Gemini;
+
+100
+00:04:58,100 --> 00:05:00,050
+and for high-frequency polling
+
+101
+00:05:00,050 --> 00:05:02,450
+like flight checks or news filtering,
+
+102
+00:05:02,450 --> 00:05:04,717
+a lightweight model is plenty.
+
+103
+00:05:04,750 --> 00:05:07,667
+Memoh lets you plug in your own API keys
+
+104
+00:05:07,667 --> 00:05:10,133
+and switch models freely per task—
+
+105
+00:05:10,133 --> 00:05:11,850
+no vendor lock-in.
+
+106
+00:05:12,900 --> 00:05:14,717
+Second, the cost.
+
+107
+00:05:14,750 --> 00:05:18,567
+If you only chat occasionally, you might not notice.
+
+108
+00:05:18,600 --> 00:05:21,567
+But the moment you run 24/7 always-on bots
+
+109
+00:05:21,567 --> 00:05:23,250
+and recurring schedules,
+
+110
+00:05:23,250 --> 00:05:25,617
+Grok Bot gets expensive fast.
+
+111
+00:05:25,650 --> 00:05:28,717
+Pairing Memoh’s cloud computer with your own API keys
+
+112
+00:05:28,717 --> 00:05:32,350
+makes long-term automation dramatically more affordable.
+
+113
+00:05:34,600 --> 00:05:37,717
+If you want an AI that doesn’t just chat,
+
+114
+00:05:37,717 --> 00:05:41,367
+but actually runs schedules, monitors APIs 24/7,
+
+115
+00:05:41,367 --> 00:05:44,100
+manages your files, edits your docs,
+
+116
+00:05:44,100 --> 00:05:46,600
+and even fills out forms for you,
+
+117
+00:05:46,600 --> 00:05:48,217
+give Memoh a try.
+
+118
+00:05:48,250 --> 00:05:51,033
+At Memoh, we want to keep you out of
+
+119
+00:05:51,033 --> 00:05:53,350
+complex settings and UI menus—
+
+120
+00:05:53,350 --> 00:05:56,283
+a single prompt should be all it takes
+
+121
+00:05:56,283 --> 00:05:58,367
+to get everything done.
+
+122
+00:05:58,400 --> 00:06:01,183
+We’ve also included plenty of ready-to-use
+
+123
+00:06:01,183 --> 00:06:03,033
+prompt examples in our docs,
+
+124
+00:06:03,033 --> 00:06:06,150
+along with all the templates from today’s video
+
+125
+00:06:06,150 --> 00:06:07,717
+in the description.
+
+126
+00:06:07,750 --> 00:06:09,233
+Go give it a try,
+
+127
+00:06:09,233 --> 00:06:13,483
+let me know what you’re building in the comments,
+
+128
+00:06:13,483 --> 00:06:16,750
+and I’ll see you in the next one.
