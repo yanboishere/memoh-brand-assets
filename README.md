@@ -31,7 +31,7 @@
 | [产品问答系列](#产品问答系列) | 问答卡片第 0 到 13 张 | `cards/`、`output/light/`、`output/dark/` |
 | [海报](#海报) | 节日、版本更新和活动的单张海报 | `cards/`、`output/light/`、`output/poster/` |
 | [梗图](#梗图) | 吉祥物换头和梗图改图 | `meme/`、`output/meme/` |
-| [动画和视频](#动画和视频) | 短动画和真实工作流长片 | `video/`、`output/video/` |
+| [动画和视频](#动画和视频) | 短动画、剪报宣传短片和真实工作流长片 | `video/`、`output/video/` |
 | [产品截图](#产品截图) | Memoh App 的界面截图 | `output/real/` |
 | [已弃用](#已弃用) | 第一代卡片，不要再发布 | `cards-v1/`、`output/v1/` |
 
@@ -124,12 +124,13 @@
 
 ### 动画和视频
 
-全部为 1920×1080、60 fps、无声。上线推文串的演示 GIF 见[上线推文串](#上线推文串)。
+除特别注明外，均为 1920×1080、60 fps、无声。上线推文串的演示 GIF 见[上线推文串](#上线推文串)。
 
 | 视频 | 制作日期 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|---|
 | Memoh Pay 恢复支付 | 2026-12-10 | 3 秒：点击银行卡、打勾、出现收据。“Memoh Pay, powered by Stripe.” | [`video/pay-back/`](video/pay-back/)：`memoh-pay-back.html`（单文件，可直接打开）、`src/`（模板和 `build.py`） | [`output/video/memoh-pay-back.mp4`](output/video/memoh-pay-back.mp4)<br>[`output/video/memoh-pay-back.png`](output/video/memoh-pay-back.png)（最后一帧） |
 | 出站代理解说 | 2026-12-11 | 10 秒：讲清每个 Bot 的出站代理是做什么的。 | [`video/proxy-explainer/`](video/proxy-explainer/)：`memoh-proxy-explainer.html`（单文件，可直接打开）、`src/` | [`output/video/memoh-proxy-explainer.mp4`](output/video/memoh-proxy-explainer.mp4)<br>[`output/video/memoh-proxy-explainer-final.png`](output/video/memoh-proxy-explainer-final.png)（最后一帧） |
+| Memoh 剪报 | 2026-12-15 | 21 秒：报纸剪报风格的快剪，每张剪报里的 “Memoh” 都用黄色荧光笔划出（“Memoh did it at the buffet”“Memoh wins for the third time” 等），最后落在 THE MEMOH TIMES 头版的 “Memoh is live”。1920×1080、30 fps，带鼓点配乐。 | — | [`output/video/memoh-clippings-web.mp4`](output/video/memoh-clippings-web.mp4) |
 | 真实工作流长片 | 2026-12-16 | 6 分 20 秒，配合“Memoh 真实工作流”脚本：机票价格监控、新闻交易 Bot、飞书文档修改和入境卡填写，最后讲为什么从 Grok Bot 换到 Memoh（BYOK 和价格）。亮色主题的 Memoh 界面模拟，加手绘讲解。 | [`video/real-workflows/`](video/real-workflows/)：HyperFrames 工程、[`VO-cue-sheet.md`](video/real-workflows/VO-cue-sheet.md)（配音提示表）、[`subtitles/`](video/real-workflows/subtitles/)（中英 `.ass`、`.srt` 和 `make_subs.py`） | [`output/video/memoh-real-workflows-1080p60.mp4`](output/video/memoh-real-workflows-1080p60.mp4)（无字幕）<br>[`output/video/memoh-real-workflows-1080p60-zh-en-subs.mp4`](output/video/memoh-real-workflows-1080p60-zh-en-subs.mp4)（中英字幕已烧录，得意黑字体） |
 
 ### 产品截图
