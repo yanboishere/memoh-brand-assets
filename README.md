@@ -111,7 +111,7 @@
 | Gateway 模式 | 2026-12-05 | “Lost your chat history and memory in gateway mode? Let Memoh handle it.” 前后对比。 | [`cards/gateway-history.html`](cards/gateway-history.html) | [`output/light/gateway-history-light.png`](output/light/gateway-history-light.png) |
 | 出站代理 | 2026-12-11 | “Your agent. Your exit IP.” 每个 Bot 可以单独设置出站代理，在工作区设置里配置。10 秒解说动画见[动画和视频](#动画和视频)。 | [`cards/proxy.html`](cards/proxy.html) | [`output/light/proxy-light.png`](output/light/proxy-light.png)<br>[`copy/egress-proxy-tweet.md`](copy/egress-proxy-tweet.md) |
 | Aqua Splash | 2026-12-02 | “Pantone picked Aqua Splash for 2027. Memoh took a dip.” 色卡和 Aqua 配色的吉祥物。 | [`cards/aqua-splash-post.html`](cards/aqua-splash-post.html) | [`output/light/aqua-splash-post-light.png`](output/light/aqua-splash-post-light.png) |
-| GTA VI 致敬海报 | 2026-11-20（16:9）<br>2026-11-21（4:5） | 仿封面拼贴：六个场景围绕着 MEMOH 叠在 AI 上的标志。16:9 为 3200×1800，4:5 为 2160×2700。 | [`cards/gta-poster.html`](cards/gta-poster.html)<br>[`cards/gta-poster-4x5.html`](cards/gta-poster-4x5.html) | [`output/poster/gta-poster.png`](output/poster/gta-poster.png)<br>[`output/poster/gta-poster-4x5.png`](output/poster/gta-poster-4x5.png) |
+| 拼贴海报 | 2026-11-20（16:9）<br>2026-11-21（4:5） | 六个场景拼贴在一起，围绕着叠在 AI 上的 MEMOH 标志。16:9 为 3200×1800，4:5 为 2160×2700。 | [`cards/gta-poster.html`](cards/gta-poster.html)<br>[`cards/gta-poster-4x5.html`](cards/gta-poster-4x5.html) | [`output/poster/gta-poster.png`](output/poster/gta-poster.png)<br>[`output/poster/gta-poster-4x5.png`](output/poster/gta-poster-4x5.png) |
 
 ### 梗图
 
@@ -122,7 +122,7 @@
 | Once again asking | 2026-10-07\* | 吉祥物版的 “once again asking” 梗图。 | [`meme/once-again.html`](meme/once-again.html) | [`output/meme/once-again-asking.png`](output/meme/once-again-asking.png) |
 | 健身兄弟 | 2026-10-11 | 视频：把吉祥物的头跟踪贴到 “remember your gym bro” 挥剑片段上。 | — | [`output/meme/gym-bro-memoh.mp4`](output/meme/gym-bro-memoh.mp4) |
 | SSS 档位表 | 2026-10-11 | 订阅服务档位表，新加一行 SSS：Memoh，5 美元。 | — | [`output/meme/tier-list-sss-memoh.png`](output/meme/tier-list-sss-memoh.png) |
-| MCP 钟形曲线 | 2026-12-03 | Model Context Protocol 钟形曲线梗图，把 Grok Bot 换成 Memoh，两端都写着 “Im just use Memoh”。logo-only 版只换了图标。1080×1080。 | — | [`output/meme/bell-curve-memoh.png`](output/meme/bell-curve-memoh.png)<br>[`output/meme/bell-curve-memoh-logo-only.png`](output/meme/bell-curve-memoh-logo-only.png) |
+| MCP 钟形曲线 | 2026-12-03 | Model Context Protocol 钟形曲线梗图，两端都写着 “Im just use Memoh”。1080×1080。`bell-curve-memoh-logo-only.png` 只换了图标、图上的字没改，不要发。 | — | [`output/meme/bell-curve-memoh.png`](output/meme/bell-curve-memoh.png)<br>[`output/meme/bell-curve-memoh-logo-only.png`](output/meme/bell-curve-memoh-logo-only.png) |
 
 ### 动画和视频
 
@@ -173,7 +173,7 @@ node render-cards.js qa-9-take-over   # 只渲染指定的卡片
 node record.js                        # 上线推文的演示 GIF
 ```
 
-GTA 海报不在 `render-cards.js` 里：按 1600×900（16:9）或 1080×1350（4:5）打开页面，用 2 倍分辨率截图。
+拼贴海报不在 `render-cards.js` 里：按 1600×900（16:9）或 1080×1350（4:5）打开页面，用 2 倍分辨率截图。
 
 动画：`python3 video/pay-back/src/build.py` 和 `python3 video/proxy-explainer/src/build.py` 会重新生成单文件 HTML（需要 fontTools 和 Pillow，并把 SpaceGrotesk.ttf、JetBrainsMono.ttf 放在 `~/.fonts` 或 `FONTS_DIR` 指定的目录里）。页面提供 `window.seek(ms)`，MP4 是按 60 fps 逐帧截图导出的。
 
