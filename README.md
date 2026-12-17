@@ -27,7 +27,7 @@
 |---|---|---|
 | [吉祥物和图标](#吉祥物和图标) | 吉祥物 PNG、Aqua Splash 配色版、App 图标 | `assets/`、`icon/`、`output/icon/` |
 | [上线推文串](#上线推文串) | 上线时的 8 条推文配图和演示 GIF | `cards/`、`gifs/`、`output/light/`、`output/dark/` |
-| [公告](#公告) | 里程碑、维护通知、Pro 赠送活动、问答白板 | `cards/`、`output/light/` |
+| [公告](#公告) | 里程碑、维护通知、Pro 赠送活动、问答白板第 1 到 3 期 | `cards/`、`output/light/` |
 | [产品问答系列](#产品问答系列) | 问答卡片第 0 到 13 张 | `cards/`、`output/light/`、`output/dark/` |
 | [海报](#海报) | 节日、版本更新和活动的单张海报 | `cards/`、`output/light/`、`output/poster/` |
 | [梗图](#梗图) | 吉祥物换头和梗图改图 | `meme/`、`output/meme/` |
@@ -46,7 +46,7 @@
 
 ### 上线推文串
 
-`render.js` 把 `cards/card1.html` … `card16.html` 渲染成 `output/light/thread-N-light.png` 和 `output/dark/thread-N-dark.png`。演示 GIF 由 `record.js` 从 `gifs/gifN.html` 录制，逐帧序列在 `frames/N/`。配套的 App 截图见[产品截图](#产品截图)。
+`render.js` 把 `cards/card1.html` … `card18.html` 渲染成 `output/light/thread-N-light.png` 和 `output/dark/thread-N-dark.png`。演示 GIF 由 `record.js` 从 `gifs/gifN.html` 录制，逐帧序列在 `frames/N/`。配套的 App 截图见[产品截图](#产品截图)。
 
 | 推文 | 制作日期 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|---|
@@ -62,7 +62,7 @@
 
 ### 公告
 
-`render.js` 同样会渲染第 9 到 16 张卡（输出为 `thread-9` … `thread-16`），下表里的 PNG 按主题命名。
+`render.js` 同样会渲染第 9 到 18 张卡（输出为 `thread-9` … `thread-18`），下表里的 PNG 按主题命名。
 
 | 素材 | 制作日期 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|---|
@@ -73,7 +73,9 @@
 | 名额重新开放 | 2026-09-27 | “Now boarding the waitlist.” 登机牌样式。`export/access-pass-card/` 是带独立渲染图的单独副本，`onboard.zip` 打包了其中的 HTML 和 logo。 | [`cards/card13.html`](cards/card13.html)<br>[`export/access-pass-card/`](export/access-pass-card/) | [`output/light/reopen-light.png`](output/light/reopen-light.png) |
 | 查收邮件 | 2026-10-07\* | “check the email plz”：吉祥物拿着信封。 | [`cards/card14.html`](cards/card14.html) | [`output/light/check-email-light.png`](output/light/check-email-light.png) |
 | Pro 赠送活动 | 2026-10-07\* | “Share your Memoh story. We'd give you Pro.” 引用这条推文即可参加，10 月 14 日截止。`giveaway-light-v1.png` 是早期版本。 | [`cards/card15.html`](cards/card15.html) | [`output/light/giveaway-light.png`](output/light/giveaway-light.png)<br>[`output/light/giveaway-light-v1.png`](output/light/giveaway-light-v1.png)<br>[`copy/pro-giveaway-tweet.md`](copy/pro-giveaway-tweet.md) |
-| 问答白板 | 2026-10-11\* | 白板问答：“What is a Bot? How many can I create?” 另有空白的白板和黑板版本，可以填新问题。 | [`cards/card16.html`](cards/card16.html) | [`output/light/qa-bot-light.png`](output/light/qa-bot-light.png)<br>[`output/light/qa-blank-light.png`](output/light/qa-blank-light.png)<br>[`output/light/qa-blank-blackboard-light.png`](output/light/qa-blank-blackboard-light.png)<br>[`copy/qa-bot-tweet.md`](copy/qa-bot-tweet.md) |
+| 问答白板 #1 | 2026-10-11\* | 白板问答：“What is a Bot? How many can I create?” 另有空白的白板和黑板版本，可以填新问题。 | [`cards/card16.html`](cards/card16.html) | [`output/light/qa-bot-light.png`](output/light/qa-bot-light.png)<br>[`output/light/qa-blank-light.png`](output/light/qa-blank-light.png)<br>[`output/light/qa-blank-blackboard-light.png`](output/light/qa-blank-blackboard-light.png)<br>[`copy/qa-bot-tweet.md`](copy/qa-bot-tweet.md) |
+| 问答白板 #2 | 2026-10-28 | 白板问答：“How do I watch or take over the agent’s desktop?” | [`cards/card17.html`](cards/card17.html) | [`output/light/qa-desktop-light.png`](output/light/qa-desktop-light.png)<br>[`copy/qa-desktop-tweet.md`](copy/qa-desktop-tweet.md) |
+| 问答白板 #3 | 2026-11-04 | 白板问答：“How do I install packages and apps for my agent?” | [`cards/card18.html`](cards/card18.html) | [`output/light/qa-packages-light.png`](output/light/qa-packages-light.png)<br>[`copy/qa-packages-tweet.md`](copy/qa-packages-tweet.md) |
 
 ### 产品问答系列
 
@@ -164,7 +166,7 @@
 
 ```bash
 npm i
-node render.js                        # card1..16
+node render.js                        # card1..18
 node render-cards.js                  # 产品问答 + 单张海报，亮色
 THEME=dark node render-cards.js       # 暗色版
 node render-cards.js qa-9-take-over   # 只渲染指定的卡片
