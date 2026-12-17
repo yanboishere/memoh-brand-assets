@@ -1,168 +1,168 @@
 # memoh-brand-assets
 
-Brand visuals for [Memoh](https://memoh.ai): post cards, posters, memes, animations, videos and the mascot.
+[Memoh](https://memoh.ai) 的品牌素材：推文配图、海报、梗图、动画、视频和吉祥物。
 
-Cards are 1600×900 HTML pages built on `cards/brand.css` (Space Grotesk and JetBrains Mono, both SIL OFL), rendered at 2× to 3200×1800 PNG. A row says so when an asset has another size.
+卡片是 1600×900 的 HTML 页面，样式基于 `cards/brand.css`（字体为 Space Grotesk 和 JetBrains Mono，均为 SIL OFL 授权），按 2 倍渲染成 3200×1800 的 PNG。尺寸不同的素材会在对应行里注明。
 
-## Asset index
+## 素材目录
 
-| Section | What's in it | Main folders |
+| 分类 | 内容 | 主要文件夹 |
 |---|---|---|
-| [Mascot and icons](#mascot-and-icons) | Mascot PNGs, the Aqua Splash recolour, app icons | `assets/`, `icon/`, `output/icon/` |
-| [Launch thread](#launch-thread) | The eight launch posts and their demo GIFs | `cards/`, `gifs/`, `output/light/`, `output/dark/` |
-| [Announcements](#announcements) | Milestones, a service notice, the Pro giveaway, the Q&A board | `cards/`, `output/light/` |
-| [Product Q&A](#product-qa) | Q&A cards 0 to 13 | `cards/`, `output/light/`, `output/dark/` |
-| [Posters](#posters) | One-off posters for holidays, releases and campaigns | `cards/`, `output/light/`, `output/poster/` |
-| [Memes](#memes) | Mascot head swaps and meme edits | `meme/`, `output/meme/` |
-| [Animations and videos](#animations-and-videos) | Short animations and the real-workflows film | `video/`, `output/video/` |
-| [App screenshots](#app-screenshots) | Screenshots of the Memoh app | `output/real/` |
-| [Deprecated](#deprecated) | First-generation cards, not for publishing | `cards-v1/`, `output/v1/` |
+| [吉祥物和图标](#吉祥物和图标) | 吉祥物 PNG、Aqua Splash 配色版、App 图标 | `assets/`、`icon/`、`output/icon/` |
+| [上线推文串](#上线推文串) | 上线时的 8 条推文配图和演示 GIF | `cards/`、`gifs/`、`output/light/`、`output/dark/` |
+| [公告](#公告) | 里程碑、维护通知、Pro 赠送活动、问答白板 | `cards/`、`output/light/` |
+| [产品问答系列](#产品问答系列) | 问答卡片第 0 到 13 张 | `cards/`、`output/light/`、`output/dark/` |
+| [海报](#海报) | 节日、版本更新和活动的单张海报 | `cards/`、`output/light/`、`output/poster/` |
+| [梗图](#梗图) | 吉祥物换头和梗图改图 | `meme/`、`output/meme/` |
+| [动画和视频](#动画和视频) | 短动画和真实工作流长片 | `video/`、`output/video/` |
+| [产品截图](#产品截图) | Memoh App 的界面截图 | `output/real/` |
+| [已弃用](#已弃用) | 第一代卡片，不要再发布 | `cards-v1/`、`output/v1/` |
 
-### Mascot and icons
+### 吉祥物和图标
 
-| Asset | What it is | Source | Files |
+| 素材 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|
-| Mascot | The purple Memoh mascot, 1817×1601. `logo-solid.png` has a white screen and is the one to use in compositions. `logo.png` has a transparent screen and is only for footer signatures. | — | [`assets/logo-solid.png`](assets/logo-solid.png)<br>[`assets/logo.png`](assets/logo.png) |
-| Mascot in Aqua Splash | The mascot recoloured in PANTONE 14-4812 Aqua Splash, Pantone's Color of the Year 2027: #85CED1 (screen value), shade #57ABBA. Same shape as the purple one. | — | [`assets/memoh-logo-aqua-splash.png`](assets/memoh-logo-aqua-splash.png)<br>[`assets/memoh-logo-aqua-splash-transparent-screen.png`](assets/memoh-logo-aqua-splash-transparent-screen.png) |
-| App icon | Rounded-square app icon with the mascot, 256 to 2048 px. | [`icon/icon.html`](icon/icon.html) | [`output/icon/`](output/icon/) `memoh-icon-256.png` … `memoh-icon-2048.png` |
-| App icon in Aqua Splash | The app icon in Aqua Splash colours, 256 to 2048 px. | [`icon/icon-aqua-splash.html`](icon/icon-aqua-splash.html) | [`output/icon/`](output/icon/) `memoh-icon-aqua-splash-256.png` … `memoh-icon-aqua-splash-2048.png` |
+| 吉祥物 | 紫色的 Memoh 吉祥物，1817×1601。`logo-solid.png` 的屏幕是白色的，合成画面时用它；`logo.png` 的屏幕是透明的，只用于页脚署名。 | — | [`assets/logo-solid.png`](assets/logo-solid.png)<br>[`assets/logo.png`](assets/logo.png) |
+| 吉祥物（Aqua Splash 配色） | 用 Pantone 2027 年度代表色 PANTONE 14-4812 Aqua Splash 重新上色的吉祥物：#85CED1（屏幕显示值），暗部 #57ABBA。造型和紫色版完全一样。 | — | [`assets/memoh-logo-aqua-splash.png`](assets/memoh-logo-aqua-splash.png)<br>[`assets/memoh-logo-aqua-splash-transparent-screen.png`](assets/memoh-logo-aqua-splash-transparent-screen.png) |
+| App 图标 | 带吉祥物的圆角方形 App 图标，256 到 2048 px。 | [`icon/icon.html`](icon/icon.html) | [`output/icon/`](output/icon/) `memoh-icon-256.png` … `memoh-icon-2048.png` |
+| App 图标（Aqua Splash 配色） | Aqua Splash 配色的 App 图标，256 到 2048 px。 | [`icon/icon-aqua-splash.html`](icon/icon-aqua-splash.html) | [`output/icon/`](output/icon/) `memoh-icon-aqua-splash-256.png` … `memoh-icon-aqua-splash-2048.png` |
 
-### Launch thread
+### 上线推文串
 
-`render.js` renders `cards/card1.html` … `card16.html` to `output/light/thread-N-light.png` and `output/dark/thread-N-dark.png`. The demo GIFs are recorded from `gifs/gifN.html` by `record.js`, with frame sequences in `frames/N/`. Screenshots of the app that went with the thread are under [App screenshots](#app-screenshots).
+`render.js` 把 `cards/card1.html` … `card16.html` 渲染成 `output/light/thread-N-light.png` 和 `output/dark/thread-N-dark.png`。演示 GIF 由 `record.js` 从 `gifs/gifN.html` 录制，逐帧序列在 `frames/N/`。配套的 App 截图见[产品截图](#产品截图)。
 
-| Post | What it is | Source | Files |
+| 推文 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|
-| 1 | Launch post: "Now officially live." Every agent gets its own computer. | [`cards/card1.html`](cards/card1.html) | [`output/light/thread-1-light.png`](output/light/thread-1-light.png)<br>[`output/dark/thread-1-dark.png`](output/dark/thread-1-dark.png) |
-| 2 | "Deploy Claude Code & Codex" on a Memoh cloud computer through ACP. The card is a still of the demo animation. | [`cards/card2.html`](cards/card2.html)<br>[`gifs/gif2.html`](gifs/gif2.html) | [`output/light/thread-2-light.png`](output/light/thread-2-light.png)<br>[`output/dark/thread-2-dark.png`](output/dark/thread-2-dark.png)<br>[`output/light/thread-2-demo-light.gif`](output/light/thread-2-demo-light.gif)<br>[`output/dark/thread-2-demo-dark.gif`](output/dark/thread-2-demo-dark.gif) |
-| 3 | "Bring your own agent." Claude Code or Codex through ACP, on your own subscription or on models from Memoh. | [`cards/card3.html`](cards/card3.html) | [`output/light/thread-3-light.png`](output/light/thread-3-light.png)<br>[`output/dark/thread-3-dark.png`](output/dark/thread-3-dark.png) |
-| 3, animated | "What can a cloud agent actually do? Watch it work." A visible desktop and a headed browser. Animation only. | [`gifs/gif3.html`](gifs/gif3.html) | [`output/light/thread-3-demo-light.gif`](output/light/thread-3-demo-light.gif)<br>[`output/dark/thread-3-demo-dark.gif`](output/dark/thread-3-demo-dark.gif) |
-| 4 | "Agents that never sleep." The same agent on Telegram, Discord, WeChat and the web. The card is a still of the demo animation. | [`cards/card4.html`](cards/card4.html)<br>[`gifs/gif4.html`](gifs/gif4.html) | [`output/light/thread-4-light.png`](output/light/thread-4-light.png)<br>[`output/dark/thread-4-dark.png`](output/dark/thread-4-dark.png)<br>[`output/light/thread-4-demo-light.gif`](output/light/thread-4-demo-light.gif)<br>[`output/dark/thread-4-demo-dark.gif`](output/dark/thread-4-demo-dark.gif) |
-| 5 | Pricing: Memoh Cloud from $5/mo, with an 8-core CPU, 16 GB RAM and 40 GB of storage. | [`cards/card5.html`](cards/card5.html)<br>[`gifs/gif5.html`](gifs/gif5.html) | [`output/light/thread-5-light.png`](output/light/thread-5-light.png)<br>[`output/dark/thread-5-dark.png`](output/dark/thread-5-dark.png)<br>[`output/light/thread-5-demo-light.gif`](output/light/thread-5-demo-light.gif) |
-| 6 | "Why is it this cheap? No tricks." Own data centers, automated operations, efficient server reuse. | [`cards/card6.html`](cards/card6.html) | [`output/light/thread-6-light.png`](output/light/thread-6-light.png)<br>[`output/dark/thread-6-dark.png`](output/dark/thread-6-dark.png) |
-| 7 | "Need more power? Two bigger machines." Pro ($60/mo) and Premium ($150/mo) side by side. | [`cards/card7.html`](cards/card7.html) | [`output/light/thread-7-light.png`](output/light/thread-7-light.png)<br>[`output/dark/thread-7-dark.png`](output/dark/thread-7-dark.png) |
-| 8 | "Join the waitlist." Early access: log in to join. | [`cards/card8.html`](cards/card8.html) | [`output/light/thread-8-light.png`](output/light/thread-8-light.png) |
+| 1 | 上线公告：“Now officially live.” 每个 Agent 都有自己的电脑。 | [`cards/card1.html`](cards/card1.html) | [`output/light/thread-1-light.png`](output/light/thread-1-light.png)<br>[`output/dark/thread-1-dark.png`](output/dark/thread-1-dark.png) |
+| 2 | “Deploy Claude Code & Codex”：通过 ACP 把 Claude Code 和 Codex 部署到 Memoh 云电脑上。这张卡是演示动画的静帧。 | [`cards/card2.html`](cards/card2.html)<br>[`gifs/gif2.html`](gifs/gif2.html) | [`output/light/thread-2-light.png`](output/light/thread-2-light.png)<br>[`output/dark/thread-2-dark.png`](output/dark/thread-2-dark.png)<br>[`output/light/thread-2-demo-light.gif`](output/light/thread-2-demo-light.gif)<br>[`output/dark/thread-2-demo-dark.gif`](output/dark/thread-2-demo-dark.gif) |
+| 3 | “Bring your own agent.” 通过 ACP 接入 Claude Code 或 Codex，用你自己的订阅，或者用 Memoh 提供的模型。 | [`cards/card3.html`](cards/card3.html) | [`output/light/thread-3-light.png`](output/light/thread-3-light.png)<br>[`output/dark/thread-3-dark.png`](output/dark/thread-3-dark.png) |
+| 3（动画） | “What can a cloud agent actually do? Watch it work.” 可视化桌面和有界面的浏览器。只有动画版。 | [`gifs/gif3.html`](gifs/gif3.html) | [`output/light/thread-3-demo-light.gif`](output/light/thread-3-demo-light.gif)<br>[`output/dark/thread-3-demo-dark.gif`](output/dark/thread-3-demo-dark.gif) |
+| 4 | “Agents that never sleep.” 同一个 Agent 同时在 Telegram、Discord、微信和网页上。这张卡是演示动画的静帧。 | [`cards/card4.html`](cards/card4.html)<br>[`gifs/gif4.html`](gifs/gif4.html) | [`output/light/thread-4-light.png`](output/light/thread-4-light.png)<br>[`output/dark/thread-4-dark.png`](output/dark/thread-4-dark.png)<br>[`output/light/thread-4-demo-light.gif`](output/light/thread-4-demo-light.gif)<br>[`output/dark/thread-4-demo-dark.gif`](output/dark/thread-4-demo-dark.gif) |
+| 5 | 价格：Memoh Cloud 每月 5 美元起，8 核 CPU、16 GB 内存、40 GB 存储。 | [`cards/card5.html`](cards/card5.html)<br>[`gifs/gif5.html`](gifs/gif5.html) | [`output/light/thread-5-light.png`](output/light/thread-5-light.png)<br>[`output/dark/thread-5-dark.png`](output/dark/thread-5-dark.png)<br>[`output/light/thread-5-demo-light.gif`](output/light/thread-5-demo-light.gif) |
+| 6 | “Why is it this cheap? No tricks.” 自建数据中心、自动化运维、服务器高效复用。 | [`cards/card6.html`](cards/card6.html) | [`output/light/thread-6-light.png`](output/light/thread-6-light.png)<br>[`output/dark/thread-6-dark.png`](output/dark/thread-6-dark.png) |
+| 7 | “Need more power? Two bigger machines.” Pro（每月 60 美元）和 Premium（每月 150 美元）的配置对比。 | [`cards/card7.html`](cards/card7.html) | [`output/light/thread-7-light.png`](output/light/thread-7-light.png)<br>[`output/dark/thread-7-dark.png`](output/dark/thread-7-dark.png) |
+| 8 | “Join the waitlist.” 抢先体验：登录即可加入等候名单。 | [`cards/card8.html`](cards/card8.html) | [`output/light/thread-8-light.png`](output/light/thread-8-light.png) |
 
-### Announcements
+### 公告
 
-`render.js` also covers cards 9 to 16 (as `thread-9` … `thread-16`); the PNGs here are named by topic.
+`render.js` 同样会渲染第 9 到 16 张卡（输出为 `thread-9` … `thread-16`），下表里的 PNG 按主题命名。
 
-| Asset | What it is | Source | Files |
+| 素材 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|
-| Telegram 1,000 | Our Telegram community reached 1,000 members. | [`cards/card9.html`](cards/card9.html) | [`output/light/tg-1000-light.png`](output/light/tg-1000-light.png) |
-| Maintenance notice | Service notice: daily maintenance from 04:00 to 04:30 GMT+8. | [`cards/card10.html`](cards/card10.html) | [`output/light/maintenance-light.png`](output/light/maintenance-light.png) |
-| Premium subscribers | "We have Premium subscribers." A thank-you to the first subscribers. | [`cards/card11.html`](cards/card11.html) | [`output/light/premium-light.png`](output/light/premium-light.png) |
-| Twitter 1,000 | "One thousand of you." 1,000 followers on X, as a counter. | [`cards/card12.html`](cards/card12.html) | [`output/light/twitter-1000-light.png`](output/light/twitter-1000-light.png) |
-| Access reopens | "Now boarding the waitlist." Boarding-pass style. `export/access-pass-card/` is a standalone copy with its own render; `onboard.zip` packs its HTML and logos. | [`cards/card13.html`](cards/card13.html)<br>[`export/access-pass-card/`](export/access-pass-card/) | [`output/light/reopen-light.png`](output/light/reopen-light.png) |
-| Check your email | "check the email plz": the mascot with an envelope. | [`cards/card14.html`](cards/card14.html) | [`output/light/check-email-light.png`](output/light/check-email-light.png) |
-| Pro giveaway | "Share your Memoh story. We'd give you Pro." Quote the post to enter; entries closed Oct 14. `giveaway-light-v1.png` is the earlier version. | [`cards/card15.html`](cards/card15.html) | [`output/light/giveaway-light.png`](output/light/giveaway-light.png)<br>[`output/light/giveaway-light-v1.png`](output/light/giveaway-light-v1.png)<br>[`copy/pro-giveaway-tweet.md`](copy/pro-giveaway-tweet.md) |
-| Q&A board | Whiteboard Q&A: "What is a Bot? How many can I create?" Blank whiteboard and blackboard versions for new questions. | [`cards/card16.html`](cards/card16.html) | [`output/light/qa-bot-light.png`](output/light/qa-bot-light.png)<br>[`output/light/qa-blank-light.png`](output/light/qa-blank-light.png)<br>[`output/light/qa-blank-blackboard-light.png`](output/light/qa-blank-blackboard-light.png)<br>[`copy/qa-bot-tweet.md`](copy/qa-bot-tweet.md) |
+| Telegram 1000 人 | Telegram 社群成员达到 1000 人。 | [`cards/card9.html`](cards/card9.html) | [`output/light/tg-1000-light.png`](output/light/tg-1000-light.png) |
+| 维护通知 | 服务通知：每天 04:00 到 04:30（GMT+8）例行维护。 | [`cards/card10.html`](cards/card10.html) | [`output/light/maintenance-light.png`](output/light/maintenance-light.png) |
+| Premium 订阅用户 | “We have Premium subscribers.” 感谢第一批订阅用户。 | [`cards/card11.html`](cards/card11.html) | [`output/light/premium-light.png`](output/light/premium-light.png) |
+| Twitter 1000 关注 | “One thousand of you.” X 上的关注数达到 1000，计数器样式。 | [`cards/card12.html`](cards/card12.html) | [`output/light/twitter-1000-light.png`](output/light/twitter-1000-light.png) |
+| 名额重新开放 | “Now boarding the waitlist.” 登机牌样式。`export/access-pass-card/` 是带独立渲染图的单独副本，`onboard.zip` 打包了其中的 HTML 和 logo。 | [`cards/card13.html`](cards/card13.html)<br>[`export/access-pass-card/`](export/access-pass-card/) | [`output/light/reopen-light.png`](output/light/reopen-light.png) |
+| 查收邮件 | “check the email plz”：吉祥物拿着信封。 | [`cards/card14.html`](cards/card14.html) | [`output/light/check-email-light.png`](output/light/check-email-light.png) |
+| Pro 赠送活动 | “Share your Memoh story. We'd give you Pro.” 引用这条推文即可参加，10 月 14 日截止。`giveaway-light-v1.png` 是早期版本。 | [`cards/card15.html`](cards/card15.html) | [`output/light/giveaway-light.png`](output/light/giveaway-light.png)<br>[`output/light/giveaway-light-v1.png`](output/light/giveaway-light-v1.png)<br>[`copy/pro-giveaway-tweet.md`](copy/pro-giveaway-tweet.md) |
+| 问答白板 | 白板问答：“What is a Bot? How many can I create?” 另有空白的白板和黑板版本，可以填新问题。 | [`cards/card16.html`](cards/card16.html) | [`output/light/qa-bot-light.png`](output/light/qa-bot-light.png)<br>[`output/light/qa-blank-light.png`](output/light/qa-blank-light.png)<br>[`output/light/qa-blank-blackboard-light.png`](output/light/qa-blank-blackboard-light.png)<br>[`copy/qa-bot-tweet.md`](copy/qa-bot-tweet.md) |
 
-### Product Q&A
+### 产品问答系列
 
-The cards share `cards/qa.css` and are rendered by `render-cards.js`. Answers are condensed from the Memoh Help Center. Thread copy for cards 0 to 7: [`copy/product-qa-thread.md`](copy/product-qa-thread.md).
+卡片共用 `cards/qa.css`，由 `render-cards.js` 渲染，答案整理自 Memoh 帮助中心。第 0 到 7 张的推文串文案见 [`copy/product-qa-thread.md`](copy/product-qa-thread.md)。
 
-| Card | Question → answer | Source | Files |
+| 卡片 | 问题 → 回答 | 源文件 | 成品文件 |
 |---|---|---|---|
-| 0 | Cover: "New to Memoh? Start here. Seven questions, answered." | [`cards/qa-0-cover.html`](cards/qa-0-cover.html) | [`output/light/qa-0-cover-light.png`](output/light/qa-0-cover-light.png)<br>[`output/dark/qa-0-cover-dark.png`](output/dark/qa-0-cover-dark.png) |
-| 1 | How is this different from renting a VPS? → It comes with an agent inside. | [`cards/qa-1-vps.html`](cards/qa-1-vps.html) | [`output/light/qa-1-vps-light.png`](output/light/qa-1-vps-light.png)<br>[`output/dark/qa-1-vps-dark.png`](output/dark/qa-1-vps-dark.png) |
-| 2 | Does my agent stop when I close my laptop? → No. It runs in the cloud. | [`cards/qa-2-always-on.html`](cards/qa-2-always-on.html) | [`output/light/qa-2-always-on-light.png`](output/light/qa-2-always-on-light.png)<br>[`output/dark/qa-2-always-on-dark.png`](output/dark/qa-2-always-on-dark.png) |
-| 3 | Where can I talk to my agent? → Wherever you already chat. | [`cards/qa-3-channels.html`](cards/qa-3-channels.html) | [`output/light/qa-3-channels-light.png`](output/light/qa-3-channels-light.png)<br>[`output/dark/qa-3-channels-dark.png`](output/dark/qa-3-channels-dark.png) |
-| 4 | Can I use my own Claude Code or Codex? → Yes. Bring your own agent. | [`cards/qa-4-byo-agent.html`](cards/qa-4-byo-agent.html) | [`output/light/qa-4-byo-agent-light.png`](output/light/qa-4-byo-agent-light.png)<br>[`output/dark/qa-4-byo-agent-dark.png`](output/dark/qa-4-byo-agent-dark.png) |
-| 5 | Will my files survive updates and rebuilds? → Yes, if they're in /data. | [`cards/qa-5-data.html`](cards/qa-5-data.html) | [`output/light/qa-5-data-light.png`](output/light/qa-5-data-light.png)<br>[`output/dark/qa-5-data-dark.png`](output/dark/qa-5-data-dark.png) |
-| 6 | What happens when I run out of credits? → Nothing is lost. | [`cards/qa-6-credits.html`](cards/qa-6-credits.html) | [`output/light/qa-6-credits-light.png`](output/light/qa-6-credits-light.png)<br>[`output/dark/qa-6-credits-dark.png`](output/dark/qa-6-credits-dark.png) |
-| 7 | Can one Bot see another Bot's files? → No. Every Bot is walled off. | [`cards/qa-7-isolation.html`](cards/qa-7-isolation.html) | [`output/light/qa-7-isolation-light.png`](output/light/qa-7-isolation-light.png)<br>[`output/dark/qa-7-isolation-dark.png`](output/dark/qa-7-isolation-dark.png) |
-| 8 | What's inside an agent's cloud computer? → A whole computer, its own. | [`cards/qa-8-inside.html`](cards/qa-8-inside.html) | [`output/light/qa-8-inside-light.png`](output/light/qa-8-inside-light.png) |
-| 9 | How do I watch or take over the agent's desktop? → Watch it work. Take over anytime. | [`cards/qa-9-take-over.html`](cards/qa-9-take-over.html) | [`output/light/qa-9-take-over-light.png`](output/light/qa-9-take-over-light.png) |
-| 10 | How do I install packages and apps for my agent? → Open the Supermarket. | [`cards/qa-10-supermarket.html`](cards/qa-10-supermarket.html) | [`output/light/qa-10-supermarket-light.png`](output/light/qa-10-supermarket-light.png) |
-| 11 | Where are my files stored? → In each Bot's own workspace. | [`cards/qa-11-files.html`](cards/qa-11-files.html) | [`output/light/qa-11-files-light.png`](output/light/qa-11-files-light.png) |
-| 12 | What does the persistent disk size refer to? → Just /data, not the rootfs. | [`cards/qa-12-disk-size.html`](cards/qa-12-disk-size.html) | [`output/light/qa-12-disk-size-light.png`](output/light/qa-12-disk-size-light.png) |
-| 13 | Can I use the rootfs as persistent storage? → No. The rootfs is disposable. | [`cards/qa-13-rootfs.html`](cards/qa-13-rootfs.html) | [`output/light/qa-13-rootfs-light.png`](output/light/qa-13-rootfs-light.png) |
+| 0 | 封面：“New to Memoh? Start here. Seven questions, answered.” | [`cards/qa-0-cover.html`](cards/qa-0-cover.html) | [`output/light/qa-0-cover-light.png`](output/light/qa-0-cover-light.png)<br>[`output/dark/qa-0-cover-dark.png`](output/dark/qa-0-cover-dark.png) |
+| 1 | 和租一台 VPS 有什么区别？→ 里面自带一个 Agent。 | [`cards/qa-1-vps.html`](cards/qa-1-vps.html) | [`output/light/qa-1-vps-light.png`](output/light/qa-1-vps-light.png)<br>[`output/dark/qa-1-vps-dark.png`](output/dark/qa-1-vps-dark.png) |
+| 2 | 合上笔记本，我的 Agent 会停吗？→ 不会，它运行在云端。 | [`cards/qa-2-always-on.html`](cards/qa-2-always-on.html) | [`output/light/qa-2-always-on-light.png`](output/light/qa-2-always-on-light.png)<br>[`output/dark/qa-2-always-on-dark.png`](output/dark/qa-2-always-on-dark.png) |
+| 3 | 在哪里和我的 Agent 对话？→ 在你已经在用的聊天工具里。 | [`cards/qa-3-channels.html`](cards/qa-3-channels.html) | [`output/light/qa-3-channels-light.png`](output/light/qa-3-channels-light.png)<br>[`output/dark/qa-3-channels-dark.png`](output/dark/qa-3-channels-dark.png) |
+| 4 | 能用我自己的 Claude Code 或 Codex 吗？→ 可以，自带 Agent。 | [`cards/qa-4-byo-agent.html`](cards/qa-4-byo-agent.html) | [`output/light/qa-4-byo-agent-light.png`](output/light/qa-4-byo-agent-light.png)<br>[`output/dark/qa-4-byo-agent-dark.png`](output/dark/qa-4-byo-agent-dark.png) |
+| 5 | 更新或重建后，我的文件还在吗？→ 在，只要放在 /data 里。 | [`cards/qa-5-data.html`](cards/qa-5-data.html) | [`output/light/qa-5-data-light.png`](output/light/qa-5-data-light.png)<br>[`output/dark/qa-5-data-dark.png`](output/dark/qa-5-data-dark.png) |
+| 6 | credits 额度用完了会怎样？→ 什么都不会丢。 | [`cards/qa-6-credits.html`](cards/qa-6-credits.html) | [`output/light/qa-6-credits-light.png`](output/light/qa-6-credits-light.png)<br>[`output/dark/qa-6-credits-dark.png`](output/dark/qa-6-credits-dark.png) |
+| 7 | 一个 Bot 能看到另一个 Bot 的文件吗？→ 不能，每个 Bot 都相互隔离。 | [`cards/qa-7-isolation.html`](cards/qa-7-isolation.html) | [`output/light/qa-7-isolation-light.png`](output/light/qa-7-isolation-light.png)<br>[`output/dark/qa-7-isolation-dark.png`](output/dark/qa-7-isolation-dark.png) |
+| 8 | Agent 的云电脑里有什么？→ 一整台属于它自己的电脑。 | [`cards/qa-8-inside.html`](cards/qa-8-inside.html) | [`output/light/qa-8-inside-light.png`](output/light/qa-8-inside-light.png) |
+| 9 | 怎么旁观或接管 Agent 的桌面？→ 你能实时旁观，也能随时接管。 | [`cards/qa-9-take-over.html`](cards/qa-9-take-over.html) | [`output/light/qa-9-take-over-light.png`](output/light/qa-9-take-over-light.png) |
+| 10 | 怎么给 Agent 安装软件包和应用？→ 打开 Supermarket。 | [`cards/qa-10-supermarket.html`](cards/qa-10-supermarket.html) | [`output/light/qa-10-supermarket-light.png`](output/light/qa-10-supermarket-light.png) |
+| 11 | 我的文件存在哪里？→ 存在每个 Bot 自己的工作区里。 | [`cards/qa-11-files.html`](cards/qa-11-files.html) | [`output/light/qa-11-files-light.png`](output/light/qa-11-files-light.png) |
+| 12 | 持久化磁盘大小指的是什么？→ 只算 /data，不含 rootfs。 | [`cards/qa-12-disk-size.html`](cards/qa-12-disk-size.html) | [`output/light/qa-12-disk-size-light.png`](output/light/qa-12-disk-size-light.png) |
+| 13 | 能把 rootfs 当持久化存储用吗？→ 不能，rootfs 是临时的，要保留的东西放在 /data。 | [`cards/qa-13-rootfs.html`](cards/qa-13-rootfs.html) | [`output/light/qa-13-rootfs-light.png`](output/light/qa-13-rootfs-light.png) |
 
-### Posters
+### 海报
 
-| Poster | What it is | Source | Files |
+| 海报 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|
-| Programmers' Day | October 24: "To everyone who builds." 1024 on key caps. | [`cards/day-1024.html`](cards/day-1024.html) | [`output/light/day-1024-light.png`](output/light/day-1024-light.png) |
-| Release notes | "UPDATE": Grok Build as a first-party agent, copy and paste on the cloud desktop, cleaner task sessions, more cache hits. | [`cards/release.html`](cards/release.html) | [`output/light/release-light.png`](output/light/release-light.png)<br>[`copy/release-tweet.md`](copy/release-tweet.md) |
-| Feedback gift | "Now tell us what's broken. You can get:" one extra month for September subscribers, and a month of Go for up to 50 useful critiques. | [`cards/gift-v2.html`](cards/gift-v2.html) | [`output/light/gift-v2-light.png`](output/light/gift-v2-light.png)<br>[`output/dark/gift-v2-dark.png`](output/dark/gift-v2-dark.png)<br>[`copy/feedback-gift-tweet.md`](copy/feedback-gift-tweet.md) |
-| Feedback gift, first version | The first English and Chinese versions of the same post ("Thank you. Now tell us what's broken." / 谢谢你们，也请批评我们。). Replaced by gift-v2. | [`cards/gift-en.html`](cards/gift-en.html)<br>[`cards/gift-zh.html`](cards/gift-zh.html) | [`output/light/gift-en-light.png`](output/light/gift-en-light.png)<br>[`output/dark/gift-en-dark.png`](output/dark/gift-en-dark.png)<br>[`output/light/gift-zh-light.png`](output/light/gift-zh-light.png)<br>[`output/dark/gift-zh-dark.png`](output/dark/gift-zh-dark.png) |
-| 1,000 followers on X | "@memoh_ai just passed 1,000 followers on X." Rosette badge. | [`cards/x-1000.html`](cards/x-1000.html) | [`output/light/x-1000-light.png`](output/light/x-1000-light.png)<br>[`output/dark/x-1000-dark.png`](output/dark/x-1000-dark.png) |
-| BYOK forecast | "Locked into one model? Forecast: scattered nerfs." A model's week as a weather forecast, next to a rack of API keys (OpenAI, Anthropic, Google, DeepSeek). | [`cards/byok-forecast.html`](cards/byok-forecast.html) | [`output/light/byok-forecast-light.png`](output/light/byok-forecast-light.png)<br>[`copy/byok-tweet.md`](copy/byok-tweet.md) |
-| Gateway mode | "Lost your chat history and memory in gateway mode? Let Memoh handle it." Before and after. | [`cards/gateway-history.html`](cards/gateway-history.html) | [`output/light/gateway-history-light.png`](output/light/gateway-history-light.png) |
-| Outbound proxy | "Your agent. Your exit IP." A per-Bot outbound proxy, set in Workspace settings. The 10 s explainer is under [Animations and videos](#animations-and-videos). | [`cards/proxy.html`](cards/proxy.html) | [`output/light/proxy-light.png`](output/light/proxy-light.png)<br>[`copy/egress-proxy-tweet.md`](copy/egress-proxy-tweet.md) |
-| Aqua Splash | "Pantone picked Aqua Splash for 2027. Memoh took a dip." A paint chip and the aqua mascot. | [`cards/aqua-splash-post.html`](cards/aqua-splash-post.html) | [`output/light/aqua-splash-post-light.png`](output/light/aqua-splash-post-light.png) |
-| GTA VI homage | Cover-art collage: six scenes around a MEMOH-over-AI logo. 16:9 at 3200×1800 and 4:5 at 2160×2700. | [`cards/gta-poster.html`](cards/gta-poster.html)<br>[`cards/gta-poster-4x5.html`](cards/gta-poster-4x5.html) | [`output/poster/gta-poster.png`](output/poster/gta-poster.png)<br>[`output/poster/gta-poster-4x5.png`](output/poster/gta-poster-4x5.png) |
+| 程序员节 | 10 月 24 日：“To everyone who builds.” 键帽拼出 1024。 | [`cards/day-1024.html`](cards/day-1024.html) | [`output/light/day-1024-light.png`](output/light/day-1024-light.png) |
+| 版本更新 | “UPDATE”：Grok Build 成为官方支持的 Agent，云桌面支持复制粘贴，任务会话更清爽，缓存命中更多。 | [`cards/release.html`](cards/release.html) | [`output/light/release-light.png`](output/light/release-light.png)<br>[`copy/release-tweet.md`](copy/release-tweet.md) |
+| 反馈有礼 | “Now tell us what's broken. You can get:” 9 月订阅用户多送一个月，最多 50 位提出有价值批评的用户各得一个月 Go 套餐。 | [`cards/gift-v2.html`](cards/gift-v2.html) | [`output/light/gift-v2-light.png`](output/light/gift-v2-light.png)<br>[`output/dark/gift-v2-dark.png`](output/dark/gift-v2-dark.png)<br>[`copy/feedback-gift-tweet.md`](copy/feedback-gift-tweet.md) |
+| 反馈有礼（第一版） | 同一条公告最早的英文版和中文版（“Thank you. Now tell us what's broken.” / “谢谢你们，也请批评我们。”），已被 gift-v2 取代。 | [`cards/gift-en.html`](cards/gift-en.html)<br>[`cards/gift-zh.html`](cards/gift-zh.html) | [`output/light/gift-en-light.png`](output/light/gift-en-light.png)<br>[`output/dark/gift-en-dark.png`](output/dark/gift-en-dark.png)<br>[`output/light/gift-zh-light.png`](output/light/gift-zh-light.png)<br>[`output/dark/gift-zh-dark.png`](output/dark/gift-zh-dark.png) |
+| X 关注 1000 | “@memoh_ai just passed 1,000 followers on X.” 徽章样式。 | [`cards/x-1000.html`](cards/x-1000.html) | [`output/light/x-1000-light.png`](output/light/x-1000-light.png)<br>[`output/dark/x-1000-dark.png`](output/dark/x-1000-dark.png) |
+| BYOK 天气预报 | “Locked into one model? Forecast: scattered nerfs.” 把只用一个模型的一周画成天气预报，旁边是一排 API Key（OpenAI、Anthropic、Google、DeepSeek）。 | [`cards/byok-forecast.html`](cards/byok-forecast.html) | [`output/light/byok-forecast-light.png`](output/light/byok-forecast-light.png)<br>[`copy/byok-tweet.md`](copy/byok-tweet.md) |
+| Gateway 模式 | “Lost your chat history and memory in gateway mode? Let Memoh handle it.” 前后对比。 | [`cards/gateway-history.html`](cards/gateway-history.html) | [`output/light/gateway-history-light.png`](output/light/gateway-history-light.png) |
+| 出站代理 | “Your agent. Your exit IP.” 每个 Bot 可以单独设置出站代理，在工作区设置里配置。10 秒解说动画见[动画和视频](#动画和视频)。 | [`cards/proxy.html`](cards/proxy.html) | [`output/light/proxy-light.png`](output/light/proxy-light.png)<br>[`copy/egress-proxy-tweet.md`](copy/egress-proxy-tweet.md) |
+| Aqua Splash | “Pantone picked Aqua Splash for 2027. Memoh took a dip.” 色卡和 Aqua 配色的吉祥物。 | [`cards/aqua-splash-post.html`](cards/aqua-splash-post.html) | [`output/light/aqua-splash-post-light.png`](output/light/aqua-splash-post-light.png) |
+| GTA VI 致敬海报 | 仿封面拼贴：六个场景围绕着 MEMOH 叠在 AI 上的标志。16:9 为 3200×1800，4:5 为 2160×2700。 | [`cards/gta-poster.html`](cards/gta-poster.html)<br>[`cards/gta-poster-4x5.html`](cards/gta-poster-4x5.html) | [`output/poster/gta-poster.png`](output/poster/gta-poster.png)<br>[`output/poster/gta-poster-4x5.png`](output/poster/gta-poster-4x5.png) |
 
-### Memes
+### 梗图
 
-| Meme | What it is | Source | Files |
+| 梗图 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|
-| Band | A band photo with every head swapped for the mascot. | — | [`output/meme/band-memoh.png`](output/meme/band-memoh.png) |
-| Say it again for $5 | Head swap with a "say it again for only $5!" caption. | — | [`output/meme/billie-memoh.png`](output/meme/billie-memoh.png) |
-| Once again asking | The mascot on the "once again asking" meme. | [`meme/once-again.html`](meme/once-again.html) | [`output/meme/once-again-asking.png`](output/meme/once-again-asking.png) |
-| Gym bro | Video: the mascot head tracked onto the "remember your gym bro" sword clip. | — | [`output/meme/gym-bro-memoh.mp4`](output/meme/gym-bro-memoh.mp4) |
-| SSS tier list | A subscription tier list with a new SSS row: Memoh at $5. | — | [`output/meme/tier-list-sss-memoh.png`](output/meme/tier-list-sss-memoh.png) |
-| MCP bell curve | The Model Context Protocol bell-curve meme with Grok Bot swapped for Memoh: both ends read "Im just use Memoh". The logo-only version swaps only the icon. 1080×1080. | — | [`output/meme/bell-curve-memoh.png`](output/meme/bell-curve-memoh.png)<br>[`output/meme/bell-curve-memoh-logo-only.png`](output/meme/bell-curve-memoh-logo-only.png) |
+| 乐队 | 乐队合照，每个人的头都换成了吉祥物。 | — | [`output/meme/band-memoh.png`](output/meme/band-memoh.png) |
+| 再说一遍只要 5 美元 | 换头图，配文 “say it again for only $5!”。 | — | [`output/meme/billie-memoh.png`](output/meme/billie-memoh.png) |
+| Once again asking | 吉祥物版的 “once again asking” 梗图。 | [`meme/once-again.html`](meme/once-again.html) | [`output/meme/once-again-asking.png`](output/meme/once-again-asking.png) |
+| 健身兄弟 | 视频：把吉祥物的头跟踪贴到 “remember your gym bro” 挥剑片段上。 | — | [`output/meme/gym-bro-memoh.mp4`](output/meme/gym-bro-memoh.mp4) |
+| SSS 档位表 | 订阅服务档位表，新加一行 SSS：Memoh，5 美元。 | — | [`output/meme/tier-list-sss-memoh.png`](output/meme/tier-list-sss-memoh.png) |
+| MCP 钟形曲线 | Model Context Protocol 钟形曲线梗图，把 Grok Bot 换成 Memoh，两端都写着 “Im just use Memoh”。logo-only 版只换了图标。1080×1080。 | — | [`output/meme/bell-curve-memoh.png`](output/meme/bell-curve-memoh.png)<br>[`output/meme/bell-curve-memoh-logo-only.png`](output/meme/bell-curve-memoh-logo-only.png) |
 
-### Animations and videos
+### 动画和视频
 
-All are 1920×1080 at 60 fps, without sound. The launch demo GIFs are listed under [Launch thread](#launch-thread).
+全部为 1920×1080、60 fps、无声。上线推文串的演示 GIF 见[上线推文串](#上线推文串)。
 
-| Video | What it is | Source | Files |
+| 视频 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|
-| Memoh Pay is back | 3 s: a card tap, a tick, then the receipt. "Memoh Pay, powered by Stripe." | [`video/pay-back/`](video/pay-back/): `memoh-pay-back.html` (self-contained), `src/` (template and `build.py`) | [`output/video/memoh-pay-back.mp4`](output/video/memoh-pay-back.mp4)<br>[`output/video/memoh-pay-back.png`](output/video/memoh-pay-back.png) (last frame) |
-| Outbound proxy explainer | 10 s: what the per-Bot outbound proxy does. | [`video/proxy-explainer/`](video/proxy-explainer/): `memoh-proxy-explainer.html` (self-contained), `src/` | [`output/video/memoh-proxy-explainer.mp4`](output/video/memoh-proxy-explainer.mp4)<br>[`output/video/memoh-proxy-explainer-final.png`](output/video/memoh-proxy-explainer-final.png) (last frame) |
-| Real workflows film | 6:20 film for the "real Memoh workflows" script: a flight-price monitor, a news-trading bot, a Feishu doc edit and an arrival card, then why the presenter moved from Grok Bot to Memoh (BYOK and pricing). A mock Memoh app in the light theme plus hand-drawn explainers. | [`video/real-workflows/`](video/real-workflows/): HyperFrames project, [`VO-cue-sheet.md`](video/real-workflows/VO-cue-sheet.md), [`subtitles/`](video/real-workflows/subtitles/) (ZH/EN `.ass`, `.srt`, `make_subs.py`) | [`output/video/memoh-real-workflows-1080p60.mp4`](output/video/memoh-real-workflows-1080p60.mp4) (clean)<br>[`output/video/memoh-real-workflows-1080p60-zh-en-subs.mp4`](output/video/memoh-real-workflows-1080p60-zh-en-subs.mp4) (Chinese and English subtitles burned in, Smiley Sans / 得意黑) |
+| Memoh Pay 恢复支付 | 3 秒：点击银行卡、打勾、出现收据。“Memoh Pay, powered by Stripe.” | [`video/pay-back/`](video/pay-back/)：`memoh-pay-back.html`（单文件，可直接打开）、`src/`（模板和 `build.py`） | [`output/video/memoh-pay-back.mp4`](output/video/memoh-pay-back.mp4)<br>[`output/video/memoh-pay-back.png`](output/video/memoh-pay-back.png)（最后一帧） |
+| 出站代理解说 | 10 秒：讲清每个 Bot 的出站代理是做什么的。 | [`video/proxy-explainer/`](video/proxy-explainer/)：`memoh-proxy-explainer.html`（单文件，可直接打开）、`src/` | [`output/video/memoh-proxy-explainer.mp4`](output/video/memoh-proxy-explainer.mp4)<br>[`output/video/memoh-proxy-explainer-final.png`](output/video/memoh-proxy-explainer-final.png)（最后一帧） |
+| 真实工作流长片 | 6 分 20 秒，配合“Memoh 真实工作流”脚本：机票价格监控、新闻交易 Bot、飞书文档修改和入境卡填写，最后讲为什么从 Grok Bot 换到 Memoh（BYOK 和价格）。亮色主题的 Memoh 界面模拟，加手绘讲解。 | [`video/real-workflows/`](video/real-workflows/)：HyperFrames 工程、[`VO-cue-sheet.md`](video/real-workflows/VO-cue-sheet.md)（配音提示表）、[`subtitles/`](video/real-workflows/subtitles/)（中英 `.ass`、`.srt` 和 `make_subs.py`） | [`output/video/memoh-real-workflows-1080p60.mp4`](output/video/memoh-real-workflows-1080p60.mp4)（无字幕）<br>[`output/video/memoh-real-workflows-1080p60-zh-en-subs.mp4`](output/video/memoh-real-workflows-1080p60-zh-en-subs.mp4)（中英字幕已烧录，得意黑字体） |
 
-### App screenshots
+### 产品截图
 
-| Set | What it is | Source | Files |
+| 素材 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|
-| Launch thread screenshots | The Memoh app in the dark theme: chat, desktop, agents, channels, schedule, container, overview, and the Pro and Premium plans. | [`shots.js`](shots.js) | [`output/real/`](output/real/) `thread1-chat.png` … `thread7b-premium.png` |
-| Page inventory | Screenshots of app pages taken while choosing the shots above. | [`probe.js`](probe.js), [`probe2.js`](probe2.js) | [`output/real/probe/`](output/real/probe/) |
+| 上线推文串截图 | 暗色主题的 Memoh App：对话、桌面、Agents、渠道、定时任务、容器、概览，以及 Pro 和 Premium 套餐。 | [`shots.js`](shots.js) | [`output/real/`](output/real/) `thread1-chat.png` … `thread7b-premium.png` |
+| 页面盘点 | 挑选上面那些截图时拍下的各页面截图。 | [`probe.js`](probe.js)、[`probe2.js`](probe2.js) | [`output/real/probe/`](output/real/probe/) |
 
-### Deprecated
+### 已弃用
 
-| Asset | What it is | Source | Files |
+| 素材 | 内容 | 源文件 | 成品文件 |
 |---|---|---|---|
-| First-generation launch cards | The first version of the launch thread. It uses SF Pro and Apple emoji, so don't publish it. | [`cards-v1/`](cards-v1/), [`render-v1.js`](render-v1.js) | [`output/v1/`](output/v1/) `thread-1-v1.png` … `thread-7-v1.png` |
+| 第一代上线卡片 | 上线推文串的第一版，用了 SF Pro 字体和 Apple emoji，不要再发布。 | [`cards-v1/`](cards-v1/)、[`render-v1.js`](render-v1.js) | [`output/v1/`](output/v1/) `thread-1-v1.png` … `thread-7-v1.png` |
 
-## Folders
+## 文件夹说明
 
-- `cards/`: card sources plus shared CSS: `brand.css` (design tokens), `qa.css` (Product Q&A), `gift.css` (feedback gift)
-- `icon/`, `meme/`: sources for the app icons and the once-again meme
-- `gifs/`, `frames/`: animated launch cards and their frame sequences
-- `video/`: animations and videos (self-contained HTML with build scripts, and the HyperFrames project for the film)
-- `assets/`: mascot PNGs. `home.html` and `site.css` are a saved copy of the memoh.ai page shell and its CSS, kept for reference.
-- `output/light/`, `output/dark/`: card renders, ready to post
-- `output/icon/`, `output/meme/`, `output/poster/`, `output/video/`: icons, memes, art posters and videos
-- `output/real/`: app screenshots. `output/v1/`: deprecated renders.
-- `copy/`: post copy, alt text and notes
-- `export/access-pass-card/`: standalone copy of the "Access reopens" card
-- `diag.js`, `diag2.js` and the `.txt` files at the root are debugging leftovers from the first build.
+- `cards/`：卡片源文件和共用样式：`brand.css`（设计 token）、`qa.css`（产品问答）、`gift.css`（反馈有礼）
+- `icon/`、`meme/`：App 图标和 once-again 梗图的源文件
+- `gifs/`、`frames/`：上线推文的动画卡片和逐帧序列
+- `video/`：动画和视频的源文件（可直接打开的单文件 HTML 和构建脚本，以及长片的 HyperFrames 工程）
+- `assets/`：吉祥物 PNG。`home.html` 和 `site.css` 是 memoh.ai 页面框架和 CSS 的存档，留作参考。
+- `output/light/`、`output/dark/`：卡片成品图，可以直接发
+- `output/icon/`、`output/meme/`、`output/poster/`、`output/video/`：图标、梗图、艺术海报和视频
+- `output/real/`：App 截图。`output/v1/`：已弃用的成品图。
+- `copy/`：推文文案、替代文本（alt text）和备注
+- `export/access-pass-card/`：“名额重新开放”卡片的单独副本
+- 根目录的 `diag.js`、`diag2.js` 和几个 `.txt` 文件是第一次搭建时留下的调试文件。
 
-## Render
+## 渲染
 
 ```bash
 npm i
 node render.js                        # card1..16
-node render-cards.js                  # Product Q&A + named one-off cards, light
-THEME=dark node render-cards.js       # dark versions
-node render-cards.js qa-9-take-over   # just the cards you list
-node record.js                        # launch demo GIFs
+node render-cards.js                  # 产品问答 + 单张海报，亮色
+THEME=dark node render-cards.js       # 暗色版
+node render-cards.js qa-9-take-over   # 只渲染指定的卡片
+node record.js                        # 上线推文的演示 GIF
 ```
 
-The GTA posters aren't in `render-cards.js`: open them at 1600×900 (16:9) or 1080×1350 (4:5) and screenshot at 2×.
+GTA 海报不在 `render-cards.js` 里：按 1600×900（16:9）或 1080×1350（4:5）打开页面，用 2 倍分辨率截图。
 
-Animations: `python3 video/pay-back/src/build.py` and `python3 video/proxy-explainer/src/build.py` rebuild the self-contained HTML (needs fontTools and Pillow, with SpaceGrotesk.ttf and JetBrainsMono.ttf in `~/.fonts` or `FONTS_DIR`). Each page has `window.seek(ms)`; the MP4s were captured frame by frame at 60 fps.
+动画：`python3 video/pay-back/src/build.py` 和 `python3 video/proxy-explainer/src/build.py` 会重新生成单文件 HTML（需要 fontTools 和 Pillow，并把 SpaceGrotesk.ttf、JetBrainsMono.ttf 放在 `~/.fonts` 或 `FONTS_DIR` 指定的目录里）。页面提供 `window.seek(ms)`，MP4 是按 60 fps 逐帧截图导出的。
 
-Real workflows film ([HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.40; Inter and JetBrains Mono must be installed, Smiley Sans ships in the project):
+真实工作流长片（[HyperFrames](https://github.com/heygen-com/hyperframes) 0.10.40；本机需要装有 Inter 和 JetBrains Mono，得意黑已经放在工程里）：
 
 ```bash
 cd video/real-workflows
-npx --yes hyperframes@0.10.40 preview                                         # live preview
-npx --yes hyperframes@0.10.40 render -c compositions/s01-hook.html --fps 60   # one scene; render all 12, join them in index.html order
-python3 subtitles/make_subs.py                                                # rebuild the ZH/EN .ass and .srt
+npx --yes hyperframes@0.10.40 preview                                         # 实时预览
+npx --yes hyperframes@0.10.40 render -c compositions/s01-hook.html --fps 60   # 渲染一个场景；12 个场景都渲染后，按 index.html 的顺序拼接
+python3 subtitles/make_subs.py                                                # 重新生成中英 .ass 和 .srt
 ffmpeg -i film.mp4 -vf "ass=subtitles/memoh-real-workflows.zh-en.ass:fontsdir=assets/fonts" film-subs.mp4
 ```
